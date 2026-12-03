@@ -786,14 +786,14 @@
     "href": "resources.html#recommended-references",
     "title": "Resources",
     "section": "Recommended references",
-    "text": "Recommended references\n\nThe Epidemiologist R Handbook: R for applied epidemiology. Each week page links the chapters that go with that topic. Especially useful:\n\nTransition to R (coming from SAS, Stata, or Excel)\nCommon errors\nGetting help\n\nR Cookbook\nR Graphics Cookbook\nText Mining with R (for the text analysis week)"
+    "text": "Recommended references\n\nThe Epidemiologist R Handbook: R for applied epidemiology. Each week page links the chapters that go with that topic. Especially useful:\n\nTransition to R (coming from SAS, Stata, or Excel)\nCommon errors\nGetting help\n\nR Cookbook\nR Graphics Cookbook\nText Mining with R (for the text analysis week)\nTidy Modeling with R (optional: where to go after this course for prediction modeling)"
   },
   {
     "objectID": "resources.html#course-datasets",
     "href": "resources.html#course-datasets",
     "title": "Resources",
     "section": "Course datasets",
-    "text": "Course datasets\n\nNHANES: US National Health and Nutrition Examination Survey\nmedicaldata: teaching datasets from published medical studies\noutbreaks: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)\nmosaicData: includes the Whickham smoking study\ntidyr::who2, tidyr::population: WHO tuberculosis surveillance\nU.S. Surgeon General advisories: public-domain text for the text analysis week (provided as files)\n\ninstall.packages(c(\"tidyverse\", \"NHANES\", \"medicaldata\", \"outbreaks\", \"mosaicData\",\n                   \"janitor\", \"broom\", \"gtsummary\", \"tidytext\"))"
+    "text": "Course datasets\n\nNHANES: US National Health and Nutrition Examination Survey\nmedicaldata: teaching datasets from published medical studies\noutbreaks: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)\nmosaicData: includes the Whickham smoking study\ntidyr::who2, tidyr::population: WHO tuberculosis surveillance\nU.S. Surgeon General advisories: public-domain text for the text analysis week (provided as files)\n\ninstall.packages(c(\"tidyverse\", \"NHANES\", \"medicaldata\", \"outbreaks\", \"mosaicData\",\n                   \"janitor\", \"broom\", \"gtsummary\", \"infer\", \"tidytext\"))"
   },
   {
     "objectID": "resources.html#acknowledgement-and-license",
@@ -898,7 +898,7 @@
     "href": "labs/group-comparisons.html#learning-goals",
     "title": "Lab: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning goals",
-    "text": "Learning goals\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value"
+    "text": "Learning goals\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe\nReport results with an estimate, CI, and p-value"
   },
   {
     "objectID": "labs/group-comparisons.html#exercises",
@@ -1102,7 +1102,7 @@
     "href": "homework/group-comparisons.html#what-this-assignment-practices",
     "title": "Assignment: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value",
+    "text": "What this assignment practices\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe\nReport results with an estimate, CI, and p-value",
     "crumbs": [
       "Home",
       "Assignments",
@@ -1542,11 +1542,11 @@
     ]
   },
   {
-    "objectID": "cheatsheets/group-comparisons.html#t.test-formula-syntax",
-    "href": "cheatsheets/group-comparisons.html#t.test-formula-syntax",
+    "objectID": "cheatsheets/group-comparisons.html#infert_test-formula-and-order",
+    "href": "cheatsheets/group-comparisons.html#infert_test-formula-and-order",
     "title": "Cheat sheet: Comparing groups: Table 1, t-tests, chi-square & correlation",
-    "section": "t.test() formula syntax",
-    "text": "t.test() formula syntax\n\nTo come.",
+    "section": "infer::t_test(): formula and order =",
+    "text": "infer::t_test(): formula and order =\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -1554,11 +1554,23 @@
     ]
   },
   {
-    "objectID": "cheatsheets/group-comparisons.html#chisq.test-and-table",
-    "href": "cheatsheets/group-comparisons.html#chisq.test-and-table",
+    "objectID": "cheatsheets/group-comparisons.html#inferchisq_test",
+    "href": "cheatsheets/group-comparisons.html#inferchisq_test",
     "title": "Cheat sheet: Comparing groups: Table 1, t-tests, chi-square & correlation",
-    "section": "chisq.test() and table()",
-    "text": "chisq.test() and table()\n\nTo come.",
+    "section": "infer::chisq_test()",
+    "text": "infer::chisq_test()\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Comparing groups: Table 1, t-tests, chi-square & correlation"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/group-comparisons.html#reading-the-output-tibble",
+    "href": "cheatsheets/group-comparisons.html#reading-the-output-tibble",
+    "title": "Cheat sheet: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "section": "Reading the output tibble",
+    "text": "Reading the output tibble\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -2063,6 +2075,18 @@
     "title": "Cheat sheet: Logistic regression: odds ratios",
     "section": "Questions to ask about bias",
     "text": "Questions to ask about bias\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Logistic regression: odds ratios"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/logistic-regression.html#where-to-go-next-tidymodels",
+    "href": "cheatsheets/logistic-regression.html#where-to-go-next-tidymodels",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
+    "section": "Where to go next: tidymodels",
+    "text": "Where to go next: tidymodels\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -2742,7 +2766,7 @@
     "href": "slides/group-comparisons.html#learning-objectives",
     "title": "Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value"
+    "text": "Learning objectives\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe\nReport results with an estimate, CI, and p-value"
   },
   {
     "objectID": "slides/group-comparisons.html#practice",
@@ -3184,7 +3208,7 @@
     "href": "weeks/week-11.html#topics",
     "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Topics",
-    "text": "Topics\n\nDescriptive ‘Table 1’ with gtsummary\nCorrelation between two numeric variables\nComparing two group means: the t-test\nComparing proportions: the chi-square test\nReporting a result in one sentence",
+    "text": "Topics\n\nDescriptive ‘Table 1’ with gtsummary\nCorrelation between two numeric variables\nComparing two group means: t_test() with the infer package\nComparing proportions: chisq_test() with the infer package\nReporting a result in one sentence",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3196,7 +3220,7 @@
     "href": "weeks/week-11.html#learning-objectives",
     "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe\nReport results with an estimate, CI, and p-value",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3268,7 +3292,7 @@
     "href": "weeks/week-13.html#topics",
     "title": "Week 13: Logistic regression: odds ratios",
     "section": "Topics",
-    "text": "Topics\n\nYes/no outcomes and odds\nFitting glm(family = binomial)\nOdds ratios with confidence intervals\nCrude vs. adjusted odds ratios\nEthics: algorithmic bias in health prediction",
+    "text": "Topics\n\nYes/no outcomes and odds\nFitting glm(family = binomial)\nOdds ratios with confidence intervals\nCrude vs. adjusted odds ratios\nEthics: algorithmic bias in health prediction\nLooking ahead: the same model in tidymodels (one slide, not assessed)",
     "crumbs": [
       "Home",
       "Weeks",
