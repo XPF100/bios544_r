@@ -7,7 +7,7 @@ title: "Lab: Comparing groups: Table 1, t-tests, chi-square & correlation"
 ## Learning goals
 - Build a Table 1 stratified by a grouping variable
 - Choose a test that matches the variable types
-- Run and interpret cor.test(), t.test(), chisq.test()
+- Run and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe
 - Report results with an estimate, CI, and p-value
 
 ## Exercises

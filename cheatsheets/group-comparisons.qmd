@@ -21,13 +21,19 @@ To come.
 To come.
 :::
 
-## t.test() formula syntax
+## infer::t_test(): formula and order =
 
 ::: stub
 To come.
 :::
 
-## chisq.test() and table()
+## infer::chisq_test()
+
+::: stub
+To come.
+:::
+
+## Reading the output tibble
 
 ::: stub
 To come.

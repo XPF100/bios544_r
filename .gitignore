@@ -6,3 +6,4 @@ instructor/
 /.quarto/
 **/*.quarto_ipynb
 __pycache__/
+_freeze/

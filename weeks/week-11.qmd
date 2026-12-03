@@ -15,8 +15,8 @@ title: "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
 ## Topics
 - Descriptive 'Table 1' with gtsummary
 - Correlation between two numeric variables
-- Comparing two group means: the t-test
-- Comparing proportions: the chi-square test
+- Comparing two group means: t_test() with the infer package
+- Comparing proportions: chisq_test() with the infer package
 - Reporting a result in one sentence
 
 ## Learning objectives
@@ -24,7 +24,7 @@ By the end of this module you should be able to:
 
 - Build a Table 1 stratified by a grouping variable
 - Choose a test that matches the variable types
-- Run and interpret cor.test(), t.test(), chisq.test()
+- Run and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe
 - Report results with an estimate, CI, and p-value
 
 ## Data

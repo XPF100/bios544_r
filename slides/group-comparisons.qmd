@@ -14,7 +14,7 @@ execute:
 
 - Build a Table 1 stratified by a grouping variable
 - Choose a test that matches the variable types
-- Run and interpret cor.test(), t.test(), chisq.test()
+- Run and interpret cor.test(), infer::t_test(), and infer::chisq_test() in a pipe
 - Report results with an estimate, CI, and p-value
 
 # Descriptive 'Table 1' with gtsummary
@@ -29,13 +29,13 @@ Slides to come.
 Slides to come.
 :::
 
-# Comparing two group means: the t-test
+# Comparing two group means: t_test() with the infer package
 
 ::: stub
 Slides to come.
 :::
 
-# Comparing proportions: the chi-square test
+# Comparing proportions: chisq_test() with the infer package
 
 ::: stub
 Slides to come.

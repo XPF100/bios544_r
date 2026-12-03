@@ -47,6 +47,12 @@ Slides to come.
 Slides to come.
 :::
 
+# Looking ahead: the same model in tidymodels (one slide, not assessed)
+
+::: stub
+Slides to come.
+:::
+
 ## Practice
 
 - [Lab](../labs/logistic-regression.html)

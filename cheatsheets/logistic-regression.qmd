@@ -38,3 +38,9 @@ To come.
 ::: stub
 To come.
 :::
+
+## Where to go next: tidymodels
+
+::: stub
+To come.
+:::

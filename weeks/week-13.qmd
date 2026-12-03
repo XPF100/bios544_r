@@ -18,6 +18,7 @@ title: "Week 13: Logistic regression: odds ratios"
 - Odds ratios with confidence intervals
 - Crude vs. adjusted odds ratios
 - Ethics: algorithmic bias in health prediction
+- Looking ahead: the same model in tidymodels (one slide, not assessed)
 
 ## Learning objectives
 By the end of this module you should be able to:

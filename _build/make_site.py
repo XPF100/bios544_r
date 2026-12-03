@@ -234,6 +234,7 @@ title: "Resources"
 - [R Cookbook](https://rc2e.com/)
 - [R Graphics Cookbook](https://r-graphics.org/)
 - [Text Mining with R](https://www.tidytextmining.com/) (for the text analysis week)
+- [Tidy Modeling with R](https://www.tmwr.org/) (optional: where to go after this course for prediction modeling)
 
 ## Course datasets
 - `NHANES`: US National Health and Nutrition Examination Survey
@@ -245,7 +246,7 @@ title: "Resources"
 
 ```r
 install.packages(c("tidyverse", "NHANES", "medicaldata", "outbreaks", "mosaicData",
-                   "janitor", "broom", "gtsummary", "tidytext"))
+                   "janitor", "broom", "gtsummary", "infer", "tidytext"))
 ```
 
 ## Acknowledgement and license
@@ -401,5 +402,5 @@ AlwaysSaveHistory: No
 
 BuildType: Website
 """)
-w(".gitignore", "_site/\n.quarto/\n.Rproj.user/\n*_files/\ninstructor/\n/.quarto/\n**/*.quarto_ipynb\n__pycache__/\n", always=True)
+w(".gitignore", "_site/\n.quarto/\n.Rproj.user/\n*_files/\ninstructor/\n/.quarto/\n**/*.quarto_ipynb\n__pycache__/\n_freeze/\n", always=True)
 print("done")
