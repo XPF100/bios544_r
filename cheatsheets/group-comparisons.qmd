@@ -33,12 +33,6 @@ To come.
 To come.
 :::
 
-## broom::tidy()
-
-::: stub
-To come.
-:::
-
 ## Writing up a result
 
 ::: stub

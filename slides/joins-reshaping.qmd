@@ -23,7 +23,7 @@ execute:
 Slides to come.
 :::
 
-# left_join(), inner_join(), anti_join()
+# left_join() and anti_join()
 
 ::: stub
 Slides to come.
@@ -42,12 +42,6 @@ Slides to come.
 :::
 
 # De-duplication: one row per person
-
-::: stub
-Slides to come.
-:::
-
-# Stretch: age-standardized rates
 
 ::: stub
 Slides to come.

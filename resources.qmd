@@ -13,6 +13,7 @@ title: "Resources"
   - [Getting help](https://epirhandbook.com/en/new_pages/help.html)
 - [R Cookbook](https://rc2e.com/)
 - [R Graphics Cookbook](https://r-graphics.org/)
+- [Text Mining with R](https://www.tidytextmining.com/) (for the text analysis week)
 
 ## Course datasets
 - `NHANES`: US National Health and Nutrition Examination Survey
@@ -20,11 +21,11 @@ title: "Resources"
 - `outbreaks`: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)
 - `mosaicData`: includes the Whickham smoking study
 - `tidyr::who2`, `tidyr::population`: WHO tuberculosis surveillance
-- CDC PLACES: county-level chronic disease estimates (provided as CSV files)
+- U.S. Surgeon General advisories: public-domain text for the text analysis week (provided as files)
 
 ```r
 install.packages(c("tidyverse", "NHANES", "medicaldata", "outbreaks", "mosaicData",
-                   "janitor", "readxl", "broom", "gtsummary", "rsample"))
+                   "janitor", "broom", "gtsummary", "tidytext"))
 ```
 
 ## Acknowledgement and license

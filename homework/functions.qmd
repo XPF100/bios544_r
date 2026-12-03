@@ -1,0 +1,16 @@
+---
+title: "Assignment: Writing your own functions"
+---
+
+**Data:** NHANES
+
+## What this assignment practices
+- Write a short function that replaces repeated code
+- Give a function sensible default arguments
+- Apply one summary to several columns with across()
+
+## Instructions
+
+::: stub
+Questions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.
+:::

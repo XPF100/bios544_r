@@ -1,5 +1,5 @@
 ---
-title: "Cheat sheet: Functions & iteration"
+title: "Cheat sheet: Writing your own functions"
 toc: false
 ---
 
@@ -15,19 +15,19 @@ To come.
 To come.
 :::
 
+## Default arguments
+
+::: stub
+To come.
+:::
+
 ## across() patterns
 
 ::: stub
 To come.
 :::
 
-## map(), map_dbl(), list_rbind()
-
-::: stub
-To come.
-:::
-
-## Reading many files
+## Debugging: reading error messages
 
 ::: stub
 To come.

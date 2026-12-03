@@ -8,7 +8,7 @@ title: "Lab: Comparing groups: Table 1, t-tests, chi-square & correlation"
 - Build a Table 1 stratified by a grouping variable
 - Choose a test that matches the variable types
 - Run and interpret cor.test(), t.test(), chisq.test()
-- Report results in a sentence with estimate, CI, and p-value
+- Report results with an estimate, CI, and p-value
 
 ## Exercises
 

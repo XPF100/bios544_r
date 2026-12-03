@@ -13,8 +13,8 @@ execute:
 ## Learning objectives
 
 - Produce a polished, fully reproducible Quarto report
-- Render one report template for several counties or states
-- Organize a project so someone else can rerun it
+- Add formatted tables and captioned figures
+- Organize a project folder that renders from scratch
 
 # Writing a reproducible analysis report in Quarto
 
@@ -22,19 +22,13 @@ execute:
 Slides to come.
 :::
 
-# Tables (gtsummary) and figure captions
+# Publication-ready tables (gtsummary) and figure captions
 
 ::: stub
 Slides to come.
 :::
 
-# Parameterized reports: one template, many reports
-
-::: stub
-Slides to come.
-:::
-
-# Project organization and package versions (renv)
+# Organizing a project so someone else can rerun it
 
 ::: stub
 Slides to come.

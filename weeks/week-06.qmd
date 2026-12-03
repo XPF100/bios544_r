@@ -14,11 +14,10 @@ title: "Week 6: Data wrangling II: joins, reshaping & de-duplication"
 
 ## Topics
 - Working with multiple data frames
-- left_join(), inner_join(), anti_join()
+- left_join() and anti_join()
 - pivot_longer() and pivot_wider()
 - Calculating rates per population
 - De-duplication: one row per person
-- Stretch: age-standardized rates
 
 ## Learning objectives
 By the end of this module you should be able to:
@@ -35,7 +34,6 @@ WHO tuberculosis data (`tidyr::who2`, `tidyr::population`); `medicaldata::covid_
 - [Joining data](https://epirhandbook.com/en/new_pages/joining_matching.html)
 - [Pivoting data](https://epirhandbook.com/en/new_pages/pivoting.html)
 - [De-duplication](https://epirhandbook.com/en/new_pages/deduplication.html)
-- [Standardised rates](https://epirhandbook.com/en/new_pages/standardization.html)
 
 ## Adapted from Data Science in a Box
 - [`u2-d08-multi-df`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d08-multi-df)

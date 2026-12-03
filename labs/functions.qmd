@@ -1,0 +1,17 @@
+---
+title: "Lab: Writing your own functions"
+---
+
+**Data:** NHANES
+
+## Learning goals
+- Write a short function that replaces repeated code
+- Give a function sensible default arguments
+- Apply one summary to several columns with across()
+
+## Exercises
+
+::: stub
+Guided exercises to come. Each exercise gets a **Use:** box naming exact columns and values,
+plus a hint, a solution, and a check.
+:::

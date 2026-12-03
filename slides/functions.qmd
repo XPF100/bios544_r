@@ -1,0 +1,46 @@
+---
+title: "Writing your own functions"
+subtitle: "BIOS 544"
+format:
+  revealjs:
+    slide-number: true
+    code-copy: true
+    footer: "BIOS 544 · Writing your own functions"
+execute:
+  echo: true
+---
+
+## Learning objectives
+
+- Write a short function that replaces repeated code
+- Give a function sensible default arguments
+- Apply one summary to several columns with across()
+
+# Why write functions: stop copying and pasting
+
+::: stub
+Slides to come.
+:::
+
+# Function anatomy: name, arguments, body, defaults
+
+::: stub
+Slides to come.
+:::
+
+# Doing the same thing to many columns with across()
+
+::: stub
+Slides to come.
+:::
+
+# Midterm (in class)
+
+::: stub
+Slides to come.
+:::
+
+## Practice
+
+- [Lab](../labs/functions.html)
+- [Cheat sheet](../cheatsheets/functions.html)

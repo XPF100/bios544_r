@@ -14,28 +14,27 @@ title: "Week 14: Reproducible reporting & final projects"
 
 ## Topics
 - Writing a reproducible analysis report in Quarto
-- Tables (gtsummary) and figure captions
-- Parameterized reports: one template, many reports
-- Project organization and package versions (renv)
+- Publication-ready tables (gtsummary) and figure captions
+- Organizing a project so someone else can rerun it
 - Final project presentations
 
 ## Learning objectives
 By the end of this module you should be able to:
 
 - Produce a polished, fully reproducible Quarto report
-- Render one report template for several counties or states
-- Organize a project so someone else can rerun it
+- Add formatted tables and captioned figures
+- Organize a project folder that renders from scratch
 
 ## Data
-CDC PLACES county estimates (parameterized report); each team's project data
+Each team's project data
 
 ## Project
 
 **Final presentations; written report due finals week**
 
 ## Further reading: The Epidemiologist R Handbook
-- [Organizing routine reports](https://epirhandbook.com/en/new_pages/reportfactory.html)
 - [Tables for presentation](https://epirhandbook.com/en/new_pages/tables_presentation.html)
+- [Reports with R Markdown](https://epirhandbook.com/en/new_pages/rmarkdown.html)
 
 ## Adapted from Data Science in a Box
 - [`u2-d17-doing-data-science`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d17-doing-data-science)

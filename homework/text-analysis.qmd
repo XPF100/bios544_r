@@ -1,0 +1,17 @@
+---
+title: "Assignment: Qualitative data in R: analyzing text"
+---
+
+**Data:** U.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses
+
+## What this assignment practices
+- Explain how computer-assisted text analysis differs from interpretive qualitative analysis
+- Tokenize text and count the most common words, without stop words
+- Compare word use between two groups or documents
+- Apply a simple codebook to open-ended responses and count themes
+
+## Instructions
+
+::: stub
+Questions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.
+:::

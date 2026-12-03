@@ -1,0 +1,18 @@
+---
+title: "Lab: Qualitative data in R: analyzing text"
+---
+
+**Data:** U.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses
+
+## Learning goals
+- Explain how computer-assisted text analysis differs from interpretive qualitative analysis
+- Tokenize text and count the most common words, without stop words
+- Compare word use between two groups or documents
+- Apply a simple codebook to open-ended responses and count themes
+
+## Exercises
+
+::: stub
+Guided exercises to come. Each exercise gets a **Use:** box naming exact columns and values,
+plus a hint, a solution, and a check.
+:::

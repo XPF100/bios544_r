@@ -1,13 +1,14 @@
 ---
-title: "Lab: Linear regression I"
+title: "Lab: Linear regression: crude and adjusted"
 ---
 
-**Data:** NHANES: systolic BP ~ age
+**Data:** NHANES: systolic BP ~ age, then + BMI + sex
 
 ## Learning goals
-- Fit a model with lm() and interpret its coefficients
+- Fit a model with lm() and interpret its coefficients in words
 - Visualize the fitted line and residuals
-- Explain what R-squared does and does not tell you
+- Adjust for a confounder and explain how the estimate changed
+- Present crude and adjusted estimates in one table
 
 ## Exercises
 

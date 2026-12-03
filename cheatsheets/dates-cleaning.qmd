@@ -15,13 +15,13 @@ To come.
 To come.
 :::
 
-## Date arithmetic in days
+## Days between two dates
 
 ::: stub
 To come.
 :::
 
-## floor_date() for weekly/monthly counts
+## floor_date() for weekly counts
 
 ::: stub
 To come.
@@ -40,12 +40,6 @@ To come.
 :::
 
 ## janitor::clean_names()
-
-::: stub
-To come.
-:::
-
-## case_when() and forcats basics
 
 ::: stub
 To come.

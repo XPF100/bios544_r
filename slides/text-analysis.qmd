@@ -1,0 +1,65 @@
+---
+title: "Qualitative data in R: analyzing text"
+subtitle: "BIOS 544"
+format:
+  revealjs:
+    slide-number: true
+    code-copy: true
+    footer: "BIOS 544 · Qualitative data in R: analyzing text"
+execute:
+  echo: true
+---
+
+## Learning objectives
+
+- Explain how computer-assisted text analysis differs from interpretive qualitative analysis
+- Tokenize text and count the most common words, without stop words
+- Compare word use between two groups or documents
+- Apply a simple codebook to open-ended responses and count themes
+
+# What R can and can't do for qualitative research
+
+::: stub
+Slides to come.
+:::
+
+# Turning text into words: tidytext and unnest_tokens()
+
+::: stub
+Slides to come.
+:::
+
+# Stop words and word counts
+
+::: stub
+Slides to come.
+:::
+
+# Comparing words across groups or documents
+
+::: stub
+Slides to come.
+:::
+
+# Dictionary-based sentiment
+
+::: stub
+Slides to come.
+:::
+
+# Coding open-ended responses with a codebook: str_detect() + case_when()
+
+::: stub
+Slides to come.
+:::
+
+# Ethics: consent and quoting participants
+
+::: stub
+Slides to come.
+:::
+
+## Practice
+
+- [Lab](../labs/text-analysis.html)
+- [Cheat sheet](../cheatsheets/text-analysis.html)

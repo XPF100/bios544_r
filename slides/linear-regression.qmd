@@ -1,40 +1,47 @@
 ---
-title: "Linear regression I"
+title: "Linear regression: crude and adjusted"
 subtitle: "BIOS 544"
 format:
   revealjs:
     slide-number: true
     code-copy: true
-    footer: "BIOS 544 · Linear regression I"
+    footer: "BIOS 544 · Linear regression: crude and adjusted"
 execute:
   echo: true
 ---
 
 ## Learning objectives
 
-- Fit a model with lm() and interpret its coefficients
+- Fit a model with lm() and interpret its coefficients in words
 - Visualize the fitted line and residuals
-- Explain what R-squared does and does not tell you
+- Adjust for a confounder and explain how the estimate changed
+- Present crude and adjusted estimates in one table
 
-# The language of models
-
-::: stub
-Slides to come.
-:::
-
-# Fitting a simple linear regression
+# The language of models: outcome and predictors
 
 ::: stub
 Slides to come.
 :::
 
-# Interpreting slope and intercept
+# Fitting a line with lm() and interpreting the slope
 
 ::: stub
 Slides to come.
 :::
 
-# Residuals and R-squared
+# Checking the fit with a residual plot
+
+::: stub
+Slides to come.
+:::
+
+# Adding a confounder or a categorical predictor
+
+::: stub
+Slides to come.
+:::
+
+# Crude vs. adjusted estimates side by side
 
 ::: stub
 Slides to come.

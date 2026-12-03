@@ -1,33 +1,37 @@
 ---
-title: "Week 9: Study design, confounding & Simpson's paradox"
+title: "Week 9: Qualitative data in R: analyzing text"
 ---
 
 ```{=html}
-<span class="unit-badge" style="background:#198754">Making rigorous conclusions</span>
+<span class="unit-badge" style="background:#0d6efd">Exploring data</span>
 <p class="material-links" style="margin-top:1rem">
-<a href="../slides/confounding.html" target="_blank" rel="noopener">Slides &#8599;</a>
-<a href="../labs/confounding.html">Lab</a>
-<a href="../cheatsheets/confounding.html">Cheat sheet</a>
-<a href="../homework/confounding.html">Assignment (HW 08)</a>
+<a href="../slides/text-analysis.html" target="_blank" rel="noopener">Slides &#8599;</a>
+<a href="../labs/text-analysis.html">Lab</a>
+<a href="../cheatsheets/text-analysis.html">Cheat sheet</a>
+<a href="../homework/text-analysis.html">Assignment (HW 08)</a>
 </p>
 ```
 
 ## Topics
-- Observational studies vs. experiments
-- Confounding variables
-- Simpson's paradox
-- Correlation is not causation
+- What R can and can't do for qualitative research
+- Turning text into words: tidytext and unnest_tokens()
+- Stop words and word counts
+- Comparing words across groups or documents
+- Dictionary-based sentiment
+- Coding open-ended responses with a codebook: str_detect() + case_when()
+- Ethics: consent and quoting participants
 
 ## Learning objectives
 By the end of this module you should be able to:
 
-- Classify a study as observational or experimental
-- Identify a potential confounder in a public health question
-- Show Simpson's paradox with a grouped summary
+- Explain how computer-assisted text analysis differs from interpretive qualitative analysis
+- Tokenize text and count the most common words, without stop words
+- Compare word use between two groups or documents
+- Apply a simple codebook to open-ended responses and count themes
 
 ## Data
-Whickham smoking & mortality (`mosaicData::Whickham`)
+U.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses
 
 ## Adapted from Data Science in a Box
-- [`u2-d15-studies-confounding`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d15-studies-confounding)
-- [`u2-d16-simpsons-paradox`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d16-simpsons-paradox)
+- [`u5-d01-text-analysis`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u5-d01-text-analysis)
+- [`u5-d02-comparing-texts`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u5-d02-comparing-texts)

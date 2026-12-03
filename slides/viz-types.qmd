@@ -14,10 +14,10 @@ execute:
 
 - Choose an appropriate plot for one or two variables
 - Build an age-sex pyramid
-- Improve a plot's readability (scales, themes, labels)
+- Improve a plot's readability (labels, scales, themes)
 - Recognize misleading axes and cherry-picked comparisons
 
-# Histograms, density plots, boxplots, scatterplots
+# Histograms, boxplots, and scatterplots
 
 ::: stub
 Slides to come.
@@ -35,13 +35,7 @@ Slides to come.
 Slides to come.
 :::
 
-# Principles of effective visualization
-
-::: stub
-Slides to come.
-:::
-
-# Ethics: misrepresentation with graphs
+# Ethics: misleading graphs and how to spot them
 
 ::: stub
 Slides to come.

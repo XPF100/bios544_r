@@ -1,41 +1,39 @@
 ---
-title: "Week 8: Functions & iteration"
+title: "Week 8: Writing your own functions"
 ---
 
 ```{=html}
 <span class="unit-badge" style="background:#0d6efd">Exploring data</span>
 <p class="material-links" style="margin-top:1rem">
-<a href="../slides/functions-iteration.html" target="_blank" rel="noopener">Slides &#8599;</a>
-<a href="../labs/functions-iteration.html">Lab</a>
-<a href="../cheatsheets/functions-iteration.html">Cheat sheet</a>
-<a href="../homework/functions-iteration.html">Assignment (HW 07)</a>
+<a href="../slides/functions.html" target="_blank" rel="noopener">Slides &#8599;</a>
+<a href="../labs/functions.html">Lab</a>
+<a href="../cheatsheets/functions.html">Cheat sheet</a>
+<a href="../homework/functions.html">Assignment (HW 07)</a>
 </p>
 ```
 
 ## Topics
-- Why write functions
-- Function arguments and defaults
-- Iterating with across() and purrr::map()
-- Reading and combining many files
+- Why write functions: stop copying and pasting
+- Function anatomy: name, arguments, body, defaults
+- Doing the same thing to many columns with across()
+- Midterm (in class)
 
 ## Learning objectives
 By the end of this module you should be able to:
 
-- Write a function that removes repeated code
-- Apply a summary across many columns with across()
-- Read a folder of files into one data frame
+- Write a short function that replaces repeated code
+- Give a function sensible default arguments
+- Apply one summary to several columns with across()
 
 ## Data
-NHANES; CDC PLACES county estimates split into one file per state (built for the course)
+NHANES
 
 ## Project
 
-**Project proposal due**
+**Midterm (in class, handwritten); project proposal due**
 
 ## Further reading: The Epidemiologist R Handbook
 - [Writing functions](https://epirhandbook.com/en/new_pages/writing_functions.html)
-- [Iteration, loops, and lists](https://epirhandbook.com/en/new_pages/iteration.html)
 
 ## Adapted from Data Science in a Box
 - [`u2-d21-functions`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d21-functions)
-- [`u2-d22-iteration`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u2-d22-iteration)

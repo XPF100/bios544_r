@@ -1,13 +1,13 @@
 ---
-title: "Lab: Logistic regression & model validation"
+title: "Lab: Logistic regression: odds ratios"
 ---
 
 **Data:** NHANES: diabetes ~ age + BMI + physical activity
 
 ## Learning goals
 - Fit a logistic regression and report odds ratios with CIs
+- Interpret an odds ratio in a sentence
 - Present crude and adjusted ORs side by side
-- Evaluate predictions on held-out data
 - Describe how a prediction model can treat groups unfairly
 
 ## Exercises

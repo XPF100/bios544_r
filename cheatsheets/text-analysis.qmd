@@ -1,0 +1,46 @@
+---
+title: "Cheat sheet: Qualitative data in R: analyzing text"
+toc: false
+---
+
+## unnest_tokens()
+
+::: stub
+To come.
+:::
+
+## anti_join(stop_words)
+
+::: stub
+To come.
+:::
+
+## count(word, sort = TRUE)
+
+::: stub
+To come.
+:::
+
+## Word bar chart recipe
+
+::: stub
+To come.
+:::
+
+## Sentiment with get_sentiments()
+
+::: stub
+To come.
+:::
+
+## str_detect() codebook with case_when()
+
+::: stub
+To come.
+:::
+
+## Quoting responses responsibly
+
+::: stub
+To come.
+:::

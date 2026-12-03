@@ -1,37 +1,43 @@
 ---
-title: "Week 11: Linear regression I"
+title: "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
 ---
 
 ```{=html}
 <span class="unit-badge" style="background:#198754">Making rigorous conclusions</span>
 <p class="material-links" style="margin-top:1rem">
-<a href="../slides/linear-regression.html" target="_blank" rel="noopener">Slides &#8599;</a>
-<a href="../labs/linear-regression.html">Lab</a>
-<a href="../cheatsheets/linear-regression.html">Cheat sheet</a>
-<a href="../homework/linear-regression.html">Assignment (HW 10)</a>
+<a href="../slides/group-comparisons.html" target="_blank" rel="noopener">Slides &#8599;</a>
+<a href="../labs/group-comparisons.html">Lab</a>
+<a href="../cheatsheets/group-comparisons.html">Cheat sheet</a>
+<a href="../homework/group-comparisons.html">Assignment (HW 10)</a>
 </p>
 ```
 
 ## Topics
-- The language of models
-- Fitting a simple linear regression
-- Interpreting slope and intercept
-- Residuals and R-squared
+- Descriptive 'Table 1' with gtsummary
+- Correlation between two numeric variables
+- Comparing two group means: the t-test
+- Comparing proportions: the chi-square test
+- Reporting a result in one sentence
 
 ## Learning objectives
 By the end of this module you should be able to:
 
-- Fit a model with lm() and interpret its coefficients
-- Visualize the fitted line and residuals
-- Explain what R-squared does and does not tell you
+- Build a Table 1 stratified by a grouping variable
+- Choose a test that matches the variable types
+- Run and interpret cor.test(), t.test(), chisq.test()
+- Report results with an estimate, CI, and p-value
 
 ## Data
-NHANES: systolic BP ~ age
+NHANES: blood pressure by sex, smoking x diabetes, BMI vs. BP
+
+## Project
+
+**Project data analysis checkpoint**
 
 ## Further reading: The Epidemiologist R Handbook
-- [Univariate and multivariable regression](https://epirhandbook.com/en/new_pages/regression.html)
+- [Descriptive tables](https://epirhandbook.com/en/new_pages/tables_descriptive.html)
+- [Simple statistical tests](https://epirhandbook.com/en/new_pages/stat_tests.html)
 
 ## Adapted from Data Science in a Box
-- [`u4-d01-language-of-models`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d01-language-of-models)
-- [`u4-d02-fitting-interpreting-models`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d02-fitting-interpreting-models)
-- [`u4-d03-modeling-nonlinear-relationships`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d03-modeling-nonlinear-relationships)
+- [`u4-d12-hypothesis-testing`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d12-hypothesis-testing)
+- [`u4-d13-inference-overview`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d13-inference-overview)

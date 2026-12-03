@@ -15,19 +15,13 @@ To come.
 To come.
 :::
 
-## Quarto parameters
-
-::: stub
-To come.
-:::
-
 ## Project folder layout
 
 ::: stub
 To come.
 :::
 
-## renv basics
+## Render-from-scratch checklist
 
 ::: stub
 To come.

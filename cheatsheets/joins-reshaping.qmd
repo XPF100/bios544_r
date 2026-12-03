@@ -39,7 +39,7 @@ To come.
 To come.
 :::
 
-## distinct() and slice_min() for de-duplication
+## distinct() for de-duplication
 
 ::: stub
 To come.

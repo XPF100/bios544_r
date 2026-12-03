@@ -1,11 +1,11 @@
 ---
-title: "Logistic regression & model validation"
+title: "Logistic regression: odds ratios"
 subtitle: "BIOS 544"
 format:
   revealjs:
     slide-number: true
     code-copy: true
-    footer: "BIOS 544 · Logistic regression & model validation"
+    footer: "BIOS 544 · Logistic regression: odds ratios"
 execute:
   echo: true
 ---
@@ -13,11 +13,11 @@ execute:
 ## Learning objectives
 
 - Fit a logistic regression and report odds ratios with CIs
+- Interpret an odds ratio in a sentence
 - Present crude and adjusted ORs side by side
-- Evaluate predictions on held-out data
 - Describe how a prediction model can treat groups unfairly
 
-# Binary outcomes and log odds
+# Yes/no outcomes and odds
 
 ::: stub
 Slides to come.
@@ -29,13 +29,13 @@ Slides to come.
 Slides to come.
 :::
 
-# Crude and adjusted odds ratios
+# Odds ratios with confidence intervals
 
 ::: stub
 Slides to come.
 :::
 
-# Train/test splits and cross-validation
+# Crude vs. adjusted odds ratios
 
 ::: stub
 Slides to come.

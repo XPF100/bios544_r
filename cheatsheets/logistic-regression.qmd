@@ -1,15 +1,15 @@
 ---
-title: "Cheat sheet: Logistic regression & model validation"
+title: "Cheat sheet: Logistic regression: odds ratios"
 toc: false
 ---
 
-## glm() for logistic regression
+## Odds in plain language
 
 ::: stub
 To come.
 :::
 
-## Odds ratios: exp(coef)
+## glm() for logistic regression
 
 ::: stub
 To come.
@@ -21,19 +21,13 @@ To come.
 To come.
 :::
 
+## Interpreting an OR
+
+::: stub
+To come.
+:::
+
 ## Crude vs. adjusted OR table
-
-::: stub
-To come.
-:::
-
-## Train/test split
-
-::: stub
-To come.
-:::
-
-## Cross-validation in brief
 
 ::: stub
 To come.

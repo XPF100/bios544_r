@@ -10,8 +10,8 @@ report. The project is worth 40% of the final grade.
 | Week | Milestone |
 |---:|---|
 | 5 | Project teams formed |
-| 8 | Project proposal due |
-| 10 | Project data analysis checkpoint |
+| 8 | Midterm (in class, handwritten); project proposal due |
+| 11 | Project data analysis checkpoint |
 | 14 | Final presentations; written report due finals week |
 
 ::: stub

@@ -13,18 +13,17 @@ title: "Week 4: Data visualization II: numeric & categorical data"
 ```
 
 ## Topics
-- Histograms, density plots, boxplots, scatterplots
+- Histograms, boxplots, and scatterplots
 - Bar charts and segmented bars
 - Demographic (age-sex) pyramids
-- Principles of effective visualization
-- Ethics: misrepresentation with graphs
+- Ethics: misleading graphs and how to spot them
 
 ## Learning objectives
 By the end of this module you should be able to:
 
 - Choose an appropriate plot for one or two variables
 - Build an age-sex pyramid
-- Improve a plot's readability (scales, themes, labels)
+- Improve a plot's readability (labels, scales, themes)
 - Recognize misleading axes and cherry-picked comparisons
 
 ## Data

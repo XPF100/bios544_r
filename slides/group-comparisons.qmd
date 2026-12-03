@@ -15,7 +15,7 @@ execute:
 - Build a Table 1 stratified by a grouping variable
 - Choose a test that matches the variable types
 - Run and interpret cor.test(), t.test(), chisq.test()
-- Report results in a sentence with estimate, CI, and p-value
+- Report results with an estimate, CI, and p-value
 
 # Descriptive 'Table 1' with gtsummary
 
@@ -23,25 +23,25 @@ execute:
 Slides to come.
 :::
 
-# Correlation (Pearson, Spearman)
+# Correlation between two numeric variables
 
 ::: stub
 Slides to come.
 :::
 
-# Two-sample and paired t-tests
+# Comparing two group means: the t-test
 
 ::: stub
 Slides to come.
 :::
 
-# Chi-square test of independence
+# Comparing proportions: the chi-square test
 
 ::: stub
 Slides to come.
 :::
 
-# Tidy test output with broom
+# Reporting a result in one sentence
 
 ::: stub
 Slides to come.

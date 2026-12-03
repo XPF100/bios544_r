@@ -148,6 +148,20 @@ and GitHub.
 
 Start with the [Schedule](schedule.qmd) to see the whole semester.
 
+## Time commitment
+
+This is a **2-credit-hour** course. Plan on about **2 hours in class** and **4 hours outside
+class** each week:
+
+| Outside class | About |
+|---|---|
+| Finish the lab and review the slides and cheat sheet | 1 hour |
+| Assignment | 2–3 hours (short assignments, marked on the schedule, take about half that) |
+| Project work in milestone weeks | the time saved by the short assignment |
+
+No calculus or matrix algebra is needed. Statistical ideas are taught through pictures,
+plain-language interpretation, and R output, not derivations.
+
 ## Course units
 
 ```{{=html}}
@@ -167,7 +181,7 @@ privacy (week {wk("dates-cleaning")}), and algorithmic bias (week {wk("logistic-
 rows = []
 for m in WEEKS:
     uname, ucol = UNITS[m["unit"]]
-    hw = f"[HW {nn(m['hw'])}](homework/{m['slug']}.qmd)" if m["hw"] else "—"
+    hw = (f"[HW {nn(m['hw'])}](homework/{m['slug']}.qmd)" + (" (short)" if m["size"] == "short" else "")) if m["hw"] else "—"
     rows.append(f"| {m['n']} | [{m['title']}](weeks/week-{nn(m['n'])}.qmd) | {uname} | {m['data']} | {hw} | {m.get('milestone', '')} |")
 w("schedule.qmd", f"""
 ---
@@ -177,7 +191,8 @@ tbl-colwidths: [6, 34, 14, 22, 10, 14]
 ---
 
 Each assignment is released with its week's module and is due the following
-**Wednesday at 11:59 pm**.
+**Wednesday at 11:59 pm**. A standard assignment takes about 2–3 hours; **short**
+assignments (midterm and project milestone weeks) take about half that.
 
 | Week | Topic | Unit | Data | Assignment | Project |
 |---:|---|---|---|---|---|
@@ -218,6 +233,7 @@ title: "Resources"
   - [Getting help](https://epirhandbook.com/en/new_pages/help.html)
 - [R Cookbook](https://rc2e.com/)
 - [R Graphics Cookbook](https://r-graphics.org/)
+- [Text Mining with R](https://www.tidytextmining.com/) (for the text analysis week)
 
 ## Course datasets
 - `NHANES`: US National Health and Nutrition Examination Survey
@@ -225,11 +241,11 @@ title: "Resources"
 - `outbreaks`: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)
 - `mosaicData`: includes the Whickham smoking study
 - `tidyr::who2`, `tidyr::population`: WHO tuberculosis surveillance
-- CDC PLACES: county-level chronic disease estimates (provided as CSV files)
+- U.S. Surgeon General advisories: public-domain text for the text analysis week (provided as files)
 
 ```r
 install.packages(c("tidyverse", "NHANES", "medicaldata", "outbreaks", "mosaicData",
-                   "janitor", "readxl", "broom", "gtsummary", "rsample"))
+                   "janitor", "broom", "gtsummary", "tidytext"))
 ```
 
 ## Acknowledgement and license
@@ -385,5 +401,5 @@ AlwaysSaveHistory: No
 
 BuildType: Website
 """)
-w(".gitignore", "_site/\n.quarto/\n.Rproj.user/\n*_files/\ninstructor/\n", always=True)
+w(".gitignore", "_site/\n.quarto/\n.Rproj.user/\n*_files/\ninstructor/\n/.quarto/\n**/*.quarto_ipynb\n__pycache__/\n", always=True)
 print("done")

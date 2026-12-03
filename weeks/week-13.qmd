@@ -1,5 +1,5 @@
 ---
-title: "Week 13: Logistic regression & model validation"
+title: "Week 13: Logistic regression: odds ratios"
 ---
 
 ```{=html}
@@ -13,18 +13,18 @@ title: "Week 13: Logistic regression & model validation"
 ```
 
 ## Topics
-- Binary outcomes and log odds
+- Yes/no outcomes and odds
 - Fitting glm(family = binomial)
-- Crude and adjusted odds ratios
-- Train/test splits and cross-validation
+- Odds ratios with confidence intervals
+- Crude vs. adjusted odds ratios
 - Ethics: algorithmic bias in health prediction
 
 ## Learning objectives
 By the end of this module you should be able to:
 
 - Fit a logistic regression and report odds ratios with CIs
+- Interpret an odds ratio in a sentence
 - Present crude and adjusted ORs side by side
-- Evaluate predictions on held-out data
 - Describe how a prediction model can treat groups unfairly
 
 ## Data
@@ -35,7 +35,4 @@ NHANES: diabetes ~ age + BMI + physical activity
 
 ## Adapted from Data Science in a Box
 - [`u4-d06-logistic-reg`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d06-logistic-reg)
-- [`u4-d07-prediction-overfitting`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d07-prediction-overfitting)
-- [`u4-d09-cross-validation`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u4-d09-cross-validation)
 - [`u3-d03-algorithmic-bias`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/_slides/u3-d03-algorithmic-bias)
-- [`ae-09-feat-eng-cv`](https://github.com/rstudio-education/datascience-box/tree/main/course-materials/application-exercises/ae-09-feat-eng-cv)

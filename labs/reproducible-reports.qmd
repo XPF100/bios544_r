@@ -2,12 +2,12 @@
 title: "Lab: Reproducible reporting & final projects"
 ---
 
-**Data:** CDC PLACES county estimates (parameterized report); each team's project data
+**Data:** Each team's project data
 
 ## Learning goals
 - Produce a polished, fully reproducible Quarto report
-- Render one report template for several counties or states
-- Organize a project so someone else can rerun it
+- Add formatted tables and captioned figures
+- Organize a project folder that renders from scratch
 
 ## Exercises
 

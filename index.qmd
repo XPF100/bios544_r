@@ -19,6 +19,20 @@ and GitHub.
 
 Start with the [Schedule](schedule.qmd) to see the whole semester.
 
+## Time commitment
+
+This is a **2-credit-hour** course. Plan on about **2 hours in class** and **4 hours outside
+class** each week:
+
+| Outside class | About |
+|---|---|
+| Finish the lab and review the slides and cheat sheet | 1 hour |
+| Assignment | 2–3 hours (short assignments, marked on the schedule, take about half that) |
+| Project work in milestone weeks | the time saved by the short assignment |
+
+No calculus or matrix algebra is needed. Statistical ideas are taught through pictures,
+plain-language interpretation, and R output, not derivations.
+
 ## Course units
 
 ```{=html}

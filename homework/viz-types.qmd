@@ -7,7 +7,7 @@ title: "Assignment: Data visualization II: numeric & categorical data"
 ## What this assignment practices
 - Choose an appropriate plot for one or two variables
 - Build an age-sex pyramid
-- Improve a plot's readability (scales, themes, labels)
+- Improve a plot's readability (labels, scales, themes)
 - Recognize misleading axes and cherry-picked comparisons
 
 ## Instructions

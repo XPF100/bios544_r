@@ -1,5 +1,5 @@
 ---
-title: "Cheat sheet: Linear regression I"
+title: "Cheat sheet: Linear regression: crude and adjusted"
 toc: false
 ---
 
@@ -9,25 +9,31 @@ toc: false
 To come.
 :::
 
-## Reading tidy() and glance() output
+## Reading tidy() output
 
 ::: stub
 To come.
 :::
 
-## Interpreting coefficients
+## Interpreting a slope in words
 
 ::: stub
 To come.
 :::
 
-## Residual plots
+## Residual plot
 
 ::: stub
 To come.
 :::
 
-## geom_smooth(method = 'lm')
+## Reference levels for factors
+
+::: stub
+To come.
+:::
+
+## Crude vs. adjusted table (tbl_regression + tbl_merge)
 
 ::: stub
 To come.
