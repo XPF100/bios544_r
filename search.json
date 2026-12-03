@@ -16,7 +16,7 @@
     "href": "weeks/week-14.html#topics",
     "title": "Week 14: Reproducible reporting & final projects",
     "section": "Topics",
-    "text": "Topics\n\nWriting a reproducible analysis report in Quarto\nTables (gtsummary) and figure captions\nParameterized reports: one template, many reports\nProject organization and package versions (renv)\nFinal project presentations",
+    "text": "Topics\n\nWriting a reproducible analysis report in Quarto\nPublication-ready tables (gtsummary) and figure captions\nOrganizing a project so someone else can rerun it\nFinal project presentations",
     "crumbs": [
       "Home",
       "Weeks",
@@ -28,7 +28,7 @@
     "href": "weeks/week-14.html#learning-objectives",
     "title": "Week 14: Reproducible reporting & final projects",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nProduce a polished, fully reproducible Quarto report\nRender one report template for several counties or states\nOrganize a project so someone else can rerun it",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nProduce a polished, fully reproducible Quarto report\nAdd formatted tables and captioned figures\nOrganize a project folder that renders from scratch",
     "crumbs": [
       "Home",
       "Weeks",
@@ -40,7 +40,7 @@
     "href": "weeks/week-14.html#data",
     "title": "Week 14: Reproducible reporting & final projects",
     "section": "Data",
-    "text": "Data\nCDC PLACES county estimates (parameterized report); each team’s project data",
+    "text": "Data\nEach team’s project data",
     "crumbs": [
       "Home",
       "Weeks",
@@ -64,7 +64,7 @@
     "href": "weeks/week-14.html#further-reading-the-epidemiologist-r-handbook",
     "title": "Week 14: Reproducible reporting & final projects",
     "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nOrganizing routine reports\nTables for presentation",
+    "text": "Further reading: The Epidemiologist R Handbook\n\nTables for presentation\nReports with R Markdown",
     "crumbs": [
       "Home",
       "Weeks",
@@ -86,241 +86,217 @@
   {
     "objectID": "weeks/week-12.html",
     "href": "weeks/week-12.html",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "",
     "text": "Making rigorous conclusions\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 11)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-12.html#topics",
     "href": "weeks/week-12.html#topics",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "Topics",
-    "text": "Topics\n\nAdding predictors and adjusting for confounders\nCrude vs. adjusted estimates side by side\nCategorical predictors and interaction terms\nComparing models (adjusted R-squared, AIC)\nChecking model assumptions",
+    "text": "Topics\n\nThe language of models: outcome and predictors\nFitting a line with lm() and interpreting the slope\nChecking the fit with a residual plot\nAdding a confounder or a categorical predictor\nCrude vs. adjusted estimates side by side",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-12.html#learning-objectives",
     "href": "weeks/week-12.html#learning-objectives",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nFit and interpret a multiple regression\nPresent crude and adjusted estimates in one table\nInterpret a categorical predictor and an interaction\nCompare candidate models and justify a choice",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nFit a model with lm() and interpret its coefficients in words\nVisualize the fitted line and residuals\nAdjust for a confounder and explain how the estimate changed\nPresent crude and adjusted estimates in one table",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-12.html#data",
     "href": "weeks/week-12.html#data",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "Data",
-    "text": "Data\nNHANES: systolic BP ~ age + BMI + sex + smoking",
+    "text": "Data\nNHANES: systolic BP ~ age, then + BMI + sex",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-12.html#further-reading-the-epidemiologist-r-handbook",
     "href": "weeks/week-12.html#further-reading-the-epidemiologist-r-handbook",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "Further reading: The Epidemiologist R Handbook",
     "text": "Further reading: The Epidemiologist R Handbook\n\nUnivariate and multivariable regression\nTables for presentation",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-12.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-12.html#adapted-from-data-science-in-a-box",
-    "title": "Week 12: Linear regression II: multiple predictors & model building",
+    "title": "Week 12: Linear regression: crude and adjusted",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu4-d04-model-multiple-predictors\nu4-d05-more-model-multiple-predictors",
+    "text": "Adapted from Data Science in a Box\n\nu4-d01-language-of-models\nu4-d02-fitting-interpreting-models\nu4-d04-model-multiple-predictors",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 12: Linear regression II: multiple predictors & model building"
+      "Week 12: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "weeks/week-10.html",
     "href": "weeks/week-10.html",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "title": "Week 10: Study design, confounding & Simpson’s paradox",
     "section": "",
     "text": "Making rigorous conclusions\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 09)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "Week 10: Study design, confounding & Simpson's paradox"
     ]
   },
   {
     "objectID": "weeks/week-10.html#topics",
     "href": "weeks/week-10.html#topics",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "title": "Week 10: Study design, confounding & Simpson’s paradox",
     "section": "Topics",
-    "text": "Topics\n\nDescriptive ‘Table 1’ with gtsummary\nCorrelation (Pearson, Spearman)\nTwo-sample and paired t-tests\nChi-square test of independence\nTidy test output with broom",
+    "text": "Topics\n\nObservational studies vs. experiments\nConfounding variables\nSimpson’s paradox\nCorrelation is not causation",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "Week 10: Study design, confounding & Simpson's paradox"
     ]
   },
   {
     "objectID": "weeks/week-10.html#learning-objectives",
     "href": "weeks/week-10.html#learning-objectives",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "title": "Week 10: Study design, confounding & Simpson’s paradox",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results in a sentence with estimate, CI, and p-value",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nClassify a study as observational or experimental\nIdentify a potential confounder in a public health question\nShow Simpson’s paradox with a grouped summary",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "Week 10: Study design, confounding & Simpson's paradox"
     ]
   },
   {
     "objectID": "weeks/week-10.html#data",
     "href": "weeks/week-10.html#data",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "title": "Week 10: Study design, confounding & Simpson’s paradox",
     "section": "Data",
-    "text": "Data\nNHANES: blood pressure by sex, smoking x diabetes, BMI vs. BP",
+    "text": "Data\nWhickham smoking & mortality (mosaicData::Whickham)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
-    ]
-  },
-  {
-    "objectID": "weeks/week-10.html#project",
-    "href": "weeks/week-10.html#project",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
-    "section": "Project",
-    "text": "Project\nProject data analysis checkpoint",
-    "crumbs": [
-      "Home",
-      "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
-    ]
-  },
-  {
-    "objectID": "weeks/week-10.html#further-reading-the-epidemiologist-r-handbook",
-    "href": "weeks/week-10.html#further-reading-the-epidemiologist-r-handbook",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
-    "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nDescriptive tables\nSimple statistical tests",
-    "crumbs": [
-      "Home",
-      "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "Week 10: Study design, confounding & Simpson's paradox"
     ]
   },
   {
     "objectID": "weeks/week-10.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-10.html#adapted-from-data-science-in-a-box",
-    "title": "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "title": "Week 10: Study design, confounding & Simpson’s paradox",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu4-d12-hypothesis-testing\nu4-d13-inference-overview",
+    "text": "Adapted from Data Science in a Box\n\nu2-d15-studies-confounding\nu2-d16-simpsons-paradox",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "Week 10: Study design, confounding & Simpson's paradox"
     ]
   },
   {
     "objectID": "weeks/week-08.html",
     "href": "weeks/week-08.html",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "",
     "text": "Exploring data\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 07)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#topics",
     "href": "weeks/week-08.html#topics",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Topics",
-    "text": "Topics\n\nWhy write functions\nFunction arguments and defaults\nIterating with across() and purrr::map()\nReading and combining many files",
+    "text": "Topics\n\nWhy write functions: stop copying and pasting\nFunction anatomy: name, arguments, body, defaults\nDoing the same thing to many columns with across()\nMidterm (in class)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#learning-objectives",
     "href": "weeks/week-08.html#learning-objectives",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nWrite a function that removes repeated code\nApply a summary across many columns with across()\nRead a folder of files into one data frame",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nWrite a short function that replaces repeated code\nGive a function sensible default arguments\nApply one summary to several columns with across()",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#data",
     "href": "weeks/week-08.html#data",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Data",
-    "text": "Data\nNHANES; CDC PLACES county estimates split into one file per state (built for the course)",
+    "text": "Data\nNHANES",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#project",
     "href": "weeks/week-08.html#project",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Project",
-    "text": "Project\nProject proposal due",
+    "text": "Project\nMidterm (in class, handwritten); project proposal due",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#further-reading-the-epidemiologist-r-handbook",
     "href": "weeks/week-08.html#further-reading-the-epidemiologist-r-handbook",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nWriting functions\nIteration, loops, and lists",
+    "text": "Further reading: The Epidemiologist R Handbook\n\nWriting functions",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
     "objectID": "weeks/week-08.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-08.html#adapted-from-data-science-in-a-box",
-    "title": "Week 8: Functions & iteration",
+    "title": "Week 8: Writing your own functions",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu2-d21-functions\nu2-d22-iteration",
+    "text": "Adapted from Data Science in a Box\n\nu2-d21-functions",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 08: Functions & iteration"
+      "Week 08: Writing your own functions"
     ]
   },
   {
@@ -340,7 +316,7 @@
     "href": "weeks/week-06.html#topics",
     "title": "Week 6: Data wrangling II: joins, reshaping & de-duplication",
     "section": "Topics",
-    "text": "Topics\n\nWorking with multiple data frames\nleft_join(), inner_join(), anti_join()\npivot_longer() and pivot_wider()\nCalculating rates per population\nDe-duplication: one row per person\nStretch: age-standardized rates",
+    "text": "Topics\n\nWorking with multiple data frames\nleft_join() and anti_join()\npivot_longer() and pivot_wider()\nCalculating rates per population\nDe-duplication: one row per person",
     "crumbs": [
       "Home",
       "Weeks",
@@ -376,7 +352,7 @@
     "href": "weeks/week-06.html#further-reading-the-epidemiologist-r-handbook",
     "title": "Week 6: Data wrangling II: joins, reshaping & de-duplication",
     "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nJoining data\nPivoting data\nDe-duplication\nStandardised rates",
+    "text": "Further reading: The Epidemiologist R Handbook\n\nJoining data\nPivoting data\nDe-duplication",
     "crumbs": [
       "Home",
       "Weeks",
@@ -412,7 +388,7 @@
     "href": "weeks/week-04.html#topics",
     "title": "Week 4: Data visualization II: numeric & categorical data",
     "section": "Topics",
-    "text": "Topics\n\nHistograms, density plots, boxplots, scatterplots\nBar charts and segmented bars\nDemographic (age-sex) pyramids\nPrinciples of effective visualization\nEthics: misrepresentation with graphs",
+    "text": "Topics\n\nHistograms, boxplots, and scatterplots\nBar charts and segmented bars\nDemographic (age-sex) pyramids\nEthics: misleading graphs and how to spot them",
     "crumbs": [
       "Home",
       "Weeks",
@@ -424,7 +400,7 @@
     "href": "weeks/week-04.html#learning-objectives",
     "title": "Week 4: Data visualization II: numeric & categorical data",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (scales, themes, labels)\nRecognize misleading axes and cherry-picked comparisons",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (labels, scales, themes)\nRecognize misleading axes and cherry-picked comparisons",
     "crumbs": [
       "Home",
       "Weeks",
@@ -554,44 +530,44 @@
     "text": "Grading\n\n\n\nComponent\nWeight\n\n\n\n\nAssignments and labs\n60%\n\n\nFinal group project\n40%"
   },
   {
-    "objectID": "slides/reproducible-reports.html#learning-objectives",
-    "href": "slides/reproducible-reports.html#learning-objectives",
-    "title": "Reproducible reporting & final projects",
+    "objectID": "slides/text-analysis.html#learning-objectives",
+    "href": "slides/text-analysis.html#learning-objectives",
+    "title": "Qualitative data in R: analyzing text",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nProduce a polished, fully reproducible Quarto report\nRender one report template for several counties or states\nOrganize a project so someone else can rerun it"
+    "text": "Learning objectives\n\nExplain how computer-assisted text analysis differs from interpretive qualitative analysis\nTokenize text and count the most common words, without stop words\nCompare word use between two groups or documents\nApply a simple codebook to open-ended responses and count themes"
   },
   {
-    "objectID": "slides/reproducible-reports.html#practice",
-    "href": "slides/reproducible-reports.html#practice",
-    "title": "Reproducible reporting & final projects",
+    "objectID": "slides/text-analysis.html#practice",
+    "href": "slides/text-analysis.html#practice",
+    "title": "Qualitative data in R: analyzing text",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
   {
-    "objectID": "slides/quarto-git.html#learning-objectives",
-    "href": "slides/quarto-git.html#learning-objectives",
-    "title": "Reproducible research: Quarto, Git & GitHub",
+    "objectID": "slides/r-toolkit.html#learning-objectives",
+    "href": "slides/r-toolkit.html#learning-objectives",
+    "title": "Welcome & the R toolkit",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back"
+    "text": "Learning objectives\n\nNavigate RStudio and create an RStudio Project\nRun code in the console and in a Quarto document\nInstall and load packages; use glimpse() to inspect a data frame"
   },
   {
-    "objectID": "slides/quarto-git.html#practice",
-    "href": "slides/quarto-git.html#practice",
-    "title": "Reproducible research: Quarto, Git & GitHub",
+    "objectID": "slides/r-toolkit.html#practice",
+    "href": "slides/r-toolkit.html#practice",
+    "title": "Welcome & the R toolkit",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
   {
     "objectID": "slides/logistic-regression.html#learning-objectives",
     "href": "slides/logistic-regression.html#learning-objectives",
-    "title": "Logistic regression & model validation",
+    "title": "Logistic regression: odds ratios",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nFit a logistic regression and report odds ratios with CIs\nPresent crude and adjusted ORs side by side\nEvaluate predictions on held-out data\nDescribe how a prediction model can treat groups unfairly"
+    "text": "Learning objectives\n\nFit a logistic regression and report odds ratios with CIs\nInterpret an odds ratio in a sentence\nPresent crude and adjusted ORs side by side\nDescribe how a prediction model can treat groups unfairly"
   },
   {
     "objectID": "slides/logistic-regression.html#practice",
     "href": "slides/logistic-regression.html#practice",
-    "title": "Logistic regression & model validation",
+    "title": "Logistic regression: odds ratios",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
@@ -810,14 +786,14 @@
     "href": "resources.html#recommended-references",
     "title": "Resources",
     "section": "Recommended references",
-    "text": "Recommended references\n\nThe Epidemiologist R Handbook: R for applied epidemiology. Each week page links the chapters that go with that topic. Especially useful:\n\nTransition to R (coming from SAS, Stata, or Excel)\nCommon errors\nGetting help\n\nR Cookbook\nR Graphics Cookbook"
+    "text": "Recommended references\n\nThe Epidemiologist R Handbook: R for applied epidemiology. Each week page links the chapters that go with that topic. Especially useful:\n\nTransition to R (coming from SAS, Stata, or Excel)\nCommon errors\nGetting help\n\nR Cookbook\nR Graphics Cookbook\nText Mining with R (for the text analysis week)"
   },
   {
     "objectID": "resources.html#course-datasets",
     "href": "resources.html#course-datasets",
     "title": "Resources",
     "section": "Course datasets",
-    "text": "Course datasets\n\nNHANES: US National Health and Nutrition Examination Survey\nmedicaldata: teaching datasets from published medical studies\noutbreaks: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)\nmosaicData: includes the Whickham smoking study\ntidyr::who2, tidyr::population: WHO tuberculosis surveillance\nCDC PLACES: county-level chronic disease estimates (provided as CSV files)\n\ninstall.packages(c(\"tidyverse\", \"NHANES\", \"medicaldata\", \"outbreaks\", \"mosaicData\",\n                   \"janitor\", \"readxl\", \"broom\", \"gtsummary\", \"rsample\"))"
+    "text": "Course datasets\n\nNHANES: US National Health and Nutrition Examination Survey\nmedicaldata: teaching datasets from published medical studies\noutbreaks: real outbreak line lists (H7N9 influenza, China 2013; MERS, South Korea 2015)\nmosaicData: includes the Whickham smoking study\ntidyr::who2, tidyr::population: WHO tuberculosis surveillance\nU.S. Surgeon General advisories: public-domain text for the text analysis week (provided as files)\n\ninstall.packages(c(\"tidyverse\", \"NHANES\", \"medicaldata\", \"outbreaks\", \"mosaicData\",\n                   \"janitor\", \"broom\", \"gtsummary\", \"tidytext\"))"
   },
   {
     "objectID": "resources.html#acknowledgement-and-license",
@@ -838,7 +814,7 @@
     "href": "labs/viz-types.html#learning-goals",
     "title": "Lab: Data visualization II: numeric & categorical data",
     "section": "Learning goals",
-    "text": "Learning goals\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (scales, themes, labels)\nRecognize misleading axes and cherry-picked comparisons"
+    "text": "Learning goals\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (labels, scales, themes)\nRecognize misleading axes and cherry-picked comparisons"
   },
   {
     "objectID": "labs/viz-types.html#exercises",
@@ -848,65 +824,65 @@
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
-    "objectID": "labs/r-toolkit.html",
-    "href": "labs/r-toolkit.html",
-    "title": "Lab: Welcome & the R toolkit",
+    "objectID": "labs/reproducible-reports.html",
+    "href": "labs/reproducible-reports.html",
+    "title": "Lab: Reproducible reporting & final projects",
     "section": "",
-    "text": "Data: NHANES (NHANES package)"
+    "text": "Data: Each team’s project data"
   },
   {
-    "objectID": "labs/r-toolkit.html#learning-goals",
-    "href": "labs/r-toolkit.html#learning-goals",
-    "title": "Lab: Welcome & the R toolkit",
+    "objectID": "labs/reproducible-reports.html#learning-goals",
+    "href": "labs/reproducible-reports.html#learning-goals",
+    "title": "Lab: Reproducible reporting & final projects",
     "section": "Learning goals",
-    "text": "Learning goals\n\nNavigate RStudio and create an RStudio Project\nRun code in the console and in a Quarto document\nInstall and load packages; use glimpse() to inspect a data frame"
+    "text": "Learning goals\n\nProduce a polished, fully reproducible Quarto report\nAdd formatted tables and captioned figures\nOrganize a project folder that renders from scratch"
   },
   {
-    "objectID": "labs/r-toolkit.html#exercises",
-    "href": "labs/r-toolkit.html#exercises",
-    "title": "Lab: Welcome & the R toolkit",
+    "objectID": "labs/reproducible-reports.html#exercises",
+    "href": "labs/reproducible-reports.html#exercises",
+    "title": "Lab: Reproducible reporting & final projects",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
-    "objectID": "labs/multiple-regression.html",
-    "href": "labs/multiple-regression.html",
-    "title": "Lab: Linear regression II: multiple predictors & model building",
+    "objectID": "labs/quarto-git.html",
+    "href": "labs/quarto-git.html",
+    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
     "section": "",
-    "text": "Data: NHANES: systolic BP ~ age + BMI + sex + smoking"
+    "text": "Data: medicaldata::covid_testing"
   },
   {
-    "objectID": "labs/multiple-regression.html#learning-goals",
-    "href": "labs/multiple-regression.html#learning-goals",
-    "title": "Lab: Linear regression II: multiple predictors & model building",
+    "objectID": "labs/quarto-git.html#learning-goals",
+    "href": "labs/quarto-git.html#learning-goals",
+    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
     "section": "Learning goals",
-    "text": "Learning goals\n\nFit and interpret a multiple regression\nPresent crude and adjusted estimates in one table\nInterpret a categorical predictor and an interaction\nCompare candidate models and justify a choice"
+    "text": "Learning goals\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back"
   },
   {
-    "objectID": "labs/multiple-regression.html#exercises",
-    "href": "labs/multiple-regression.html#exercises",
-    "title": "Lab: Linear regression II: multiple predictors & model building",
+    "objectID": "labs/quarto-git.html#exercises",
+    "href": "labs/quarto-git.html#exercises",
+    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
     "objectID": "labs/linear-regression.html",
     "href": "labs/linear-regression.html",
-    "title": "Lab: Linear regression I",
+    "title": "Lab: Linear regression: crude and adjusted",
     "section": "",
-    "text": "Data: NHANES: systolic BP ~ age"
+    "text": "Data: NHANES: systolic BP ~ age, then + BMI + sex"
   },
   {
     "objectID": "labs/linear-regression.html#learning-goals",
     "href": "labs/linear-regression.html#learning-goals",
-    "title": "Lab: Linear regression I",
+    "title": "Lab: Linear regression: crude and adjusted",
     "section": "Learning goals",
-    "text": "Learning goals\n\nFit a model with lm() and interpret its coefficients\nVisualize the fitted line and residuals\nExplain what R-squared does and does not tell you"
+    "text": "Learning goals\n\nFit a model with lm() and interpret its coefficients in words\nVisualize the fitted line and residuals\nAdjust for a confounder and explain how the estimate changed\nPresent crude and adjusted estimates in one table"
   },
   {
     "objectID": "labs/linear-regression.html#exercises",
     "href": "labs/linear-regression.html#exercises",
-    "title": "Lab: Linear regression I",
+    "title": "Lab: Linear regression: crude and adjusted",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
@@ -922,7 +898,7 @@
     "href": "labs/group-comparisons.html#learning-goals",
     "title": "Lab: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning goals",
-    "text": "Learning goals\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results in a sentence with estimate, CI, and p-value"
+    "text": "Learning goals\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value"
   },
   {
     "objectID": "labs/group-comparisons.html#exercises",
@@ -932,23 +908,23 @@
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
-    "objectID": "labs/functions-iteration.html",
-    "href": "labs/functions-iteration.html",
-    "title": "Lab: Functions & iteration",
+    "objectID": "labs/functions.html",
+    "href": "labs/functions.html",
+    "title": "Lab: Writing your own functions",
     "section": "",
-    "text": "Data: NHANES; CDC PLACES county estimates split into one file per state (built for the course)"
+    "text": "Data: NHANES"
   },
   {
-    "objectID": "labs/functions-iteration.html#learning-goals",
-    "href": "labs/functions-iteration.html#learning-goals",
-    "title": "Lab: Functions & iteration",
+    "objectID": "labs/functions.html#learning-goals",
+    "href": "labs/functions.html#learning-goals",
+    "title": "Lab: Writing your own functions",
     "section": "Learning goals",
-    "text": "Learning goals\n\nWrite a function that removes repeated code\nApply a summary across many columns with across()\nRead a folder of files into one data frame"
+    "text": "Learning goals\n\nWrite a short function that replaces repeated code\nGive a function sensible default arguments\nApply one summary to several columns with across()"
   },
   {
-    "objectID": "labs/functions-iteration.html#exercises",
-    "href": "labs/functions-iteration.html#exercises",
-    "title": "Lab: Functions & iteration",
+    "objectID": "labs/functions.html#exercises",
+    "href": "labs/functions.html#exercises",
+    "title": "Lab: Writing your own functions",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
@@ -964,7 +940,7 @@
     "href": "labs/dates-cleaning.html#learning-goals",
     "title": "Lab: Dates with lubridate & cleaning a line list",
     "section": "Learning goals",
-    "text": "Learning goals\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week or month and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk"
+    "text": "Learning goals\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk"
   },
   {
     "objectID": "labs/dates-cleaning.html#exercises",
@@ -988,6 +964,13 @@
     "text": "How each week works\n\n\n\nMaterial\nWhat it’s for\n\n\n\n\nSlides\nConcepts and live-coding examples from class (open in a new tab)\n\n\nLab\nGuided, in-class practice; code runs right in your browser\n\n\nCheat sheet\nOne page of key functions, for reference\n\n\nAssignment\nIndependent practice in RStudio; due dates are on the Schedule\n\n\n\nStart with the Schedule to see the whole semester."
   },
   {
+    "objectID": "index.html#time-commitment",
+    "href": "index.html#time-commitment",
+    "title": "BIOS 544: R Programming",
+    "section": "Time commitment",
+    "text": "Time commitment\nThis is a 2-credit-hour course. Plan on about 2 hours in class and 4 hours outside class each week:\n\n\n\n\n\n\n\nOutside class\nAbout\n\n\n\n\nFinish the lab and review the slides and cheat sheet\n1 hour\n\n\nAssignment\n2–3 hours (short assignments, marked on the schedule, take about half that)\n\n\nProject work in milestone weeks\nthe time saved by the short assignment\n\n\n\nNo calculus or matrix algebra is needed. Statistical ideas are taught through pictures, plain-language interpretation, and R output, not derivations."
+  },
+  {
     "objectID": "index.html#course-units",
     "href": "index.html#course-units",
     "title": "BIOS 544: R Programming",
@@ -995,111 +978,111 @@
     "text": "Course units\n\nHello world\nReproducible research\nExploring data\nMaking rigorous conclusions\n\nEthics is woven through the semester: misleading graphs (week 4), privacy (week 7), and algorithmic bias (week 13)."
   },
   {
-    "objectID": "homework/reproducible-reports.html",
-    "href": "homework/reproducible-reports.html",
-    "title": "Assignment: Reproducible reporting & final projects",
+    "objectID": "homework/text-analysis.html",
+    "href": "homework/text-analysis.html",
+    "title": "Assignment: Qualitative data in R: analyzing text",
     "section": "",
-    "text": "Data: CDC PLACES county estimates (parameterized report); each team’s project data",
+    "text": "Data: U.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 13: Reproducible reporting & final projects"
+      "HW 08: Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "homework/reproducible-reports.html#what-this-assignment-practices",
-    "href": "homework/reproducible-reports.html#what-this-assignment-practices",
-    "title": "Assignment: Reproducible reporting & final projects",
+    "objectID": "homework/text-analysis.html#what-this-assignment-practices",
+    "href": "homework/text-analysis.html#what-this-assignment-practices",
+    "title": "Assignment: Qualitative data in R: analyzing text",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nProduce a polished, fully reproducible Quarto report\nRender one report template for several counties or states\nOrganize a project so someone else can rerun it",
+    "text": "What this assignment practices\n\nExplain how computer-assisted text analysis differs from interpretive qualitative analysis\nTokenize text and count the most common words, without stop words\nCompare word use between two groups or documents\nApply a simple codebook to open-ended responses and count themes",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 13: Reproducible reporting & final projects"
+      "HW 08: Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "homework/reproducible-reports.html#instructions",
-    "href": "homework/reproducible-reports.html#instructions",
-    "title": "Assignment: Reproducible reporting & final projects",
+    "objectID": "homework/text-analysis.html#instructions",
+    "href": "homework/text-analysis.html#instructions",
+    "title": "Assignment: Qualitative data in R: analyzing text",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 13: Reproducible reporting & final projects"
+      "HW 08: Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "homework/multiple-regression.html",
-    "href": "homework/multiple-regression.html",
-    "title": "Assignment: Linear regression II: multiple predictors & model building",
+    "objectID": "homework/quarto-git.html",
+    "href": "homework/quarto-git.html",
+    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
     "section": "",
-    "text": "Data: NHANES: systolic BP ~ age + BMI + sex + smoking",
+    "text": "Data: medicaldata::covid_testing",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 11: Linear regression II: multiple predictors & model building"
+      "HW 01: Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "homework/multiple-regression.html#what-this-assignment-practices",
-    "href": "homework/multiple-regression.html#what-this-assignment-practices",
-    "title": "Assignment: Linear regression II: multiple predictors & model building",
+    "objectID": "homework/quarto-git.html#what-this-assignment-practices",
+    "href": "homework/quarto-git.html#what-this-assignment-practices",
+    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nFit and interpret a multiple regression\nPresent crude and adjusted estimates in one table\nInterpret a categorical predictor and an interaction\nCompare candidate models and justify a choice",
+    "text": "What this assignment practices\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 11: Linear regression II: multiple predictors & model building"
+      "HW 01: Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "homework/multiple-regression.html#instructions",
-    "href": "homework/multiple-regression.html#instructions",
-    "title": "Assignment: Linear regression II: multiple predictors & model building",
+    "objectID": "homework/quarto-git.html#instructions",
+    "href": "homework/quarto-git.html#instructions",
+    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 11: Linear regression II: multiple predictors & model building"
+      "HW 01: Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
     "objectID": "homework/linear-regression.html",
     "href": "homework/linear-regression.html",
-    "title": "Assignment: Linear regression I",
+    "title": "Assignment: Linear regression: crude and adjusted",
     "section": "",
-    "text": "Data: NHANES: systolic BP ~ age",
+    "text": "Data: NHANES: systolic BP ~ age, then + BMI + sex",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 10: Linear regression I"
+      "HW 11: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "homework/linear-regression.html#what-this-assignment-practices",
     "href": "homework/linear-regression.html#what-this-assignment-practices",
-    "title": "Assignment: Linear regression I",
+    "title": "Assignment: Linear regression: crude and adjusted",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nFit a model with lm() and interpret its coefficients\nVisualize the fitted line and residuals\nExplain what R-squared does and does not tell you",
+    "text": "What this assignment practices\n\nFit a model with lm() and interpret its coefficients in words\nVisualize the fitted line and residuals\nAdjust for a confounder and explain how the estimate changed\nPresent crude and adjusted estimates in one table",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 10: Linear regression I"
+      "HW 11: Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "homework/linear-regression.html#instructions",
     "href": "homework/linear-regression.html#instructions",
-    "title": "Assignment: Linear regression I",
+    "title": "Assignment: Linear regression: crude and adjusted",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 10: Linear regression I"
+      "HW 11: Linear regression: crude and adjusted"
     ]
   },
   {
@@ -1111,7 +1094,7 @@
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 09: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "HW 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
@@ -1119,11 +1102,11 @@
     "href": "homework/group-comparisons.html#what-this-assignment-practices",
     "title": "Assignment: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results in a sentence with estimate, CI, and p-value",
+    "text": "What this assignment practices\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 09: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "HW 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
@@ -1135,43 +1118,43 @@
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 09: Comparing groups: Table 1, t-tests, chi-square & correlation"
+      "HW 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
-    "objectID": "homework/functions-iteration.html",
-    "href": "homework/functions-iteration.html",
-    "title": "Assignment: Functions & iteration",
+    "objectID": "homework/functions.html",
+    "href": "homework/functions.html",
+    "title": "Assignment: Writing your own functions",
     "section": "",
-    "text": "Data: NHANES; CDC PLACES county estimates split into one file per state (built for the course)",
+    "text": "Data: NHANES",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 07: Functions & iteration"
+      "HW 07: Writing your own functions"
     ]
   },
   {
-    "objectID": "homework/functions-iteration.html#what-this-assignment-practices",
-    "href": "homework/functions-iteration.html#what-this-assignment-practices",
-    "title": "Assignment: Functions & iteration",
+    "objectID": "homework/functions.html#what-this-assignment-practices",
+    "href": "homework/functions.html#what-this-assignment-practices",
+    "title": "Assignment: Writing your own functions",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nWrite a function that removes repeated code\nApply a summary across many columns with across()\nRead a folder of files into one data frame",
+    "text": "What this assignment practices\n\nWrite a short function that replaces repeated code\nGive a function sensible default arguments\nApply one summary to several columns with across()",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 07: Functions & iteration"
+      "HW 07: Writing your own functions"
     ]
   },
   {
-    "objectID": "homework/functions-iteration.html#instructions",
-    "href": "homework/functions-iteration.html#instructions",
-    "title": "Assignment: Functions & iteration",
+    "objectID": "homework/functions.html#instructions",
+    "href": "homework/functions.html#instructions",
+    "title": "Assignment: Writing your own functions",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 07: Functions & iteration"
+      "HW 07: Writing your own functions"
     ]
   },
   {
@@ -1191,7 +1174,7 @@
     "href": "homework/dates-cleaning.html#what-this-assignment-practices",
     "title": "Assignment: Dates with lubridate & cleaning a line list",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week or month and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk",
+    "text": "What this assignment practices\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk",
     "crumbs": [
       "Home",
       "Assignments",
@@ -1283,18 +1266,6 @@
     ]
   },
   {
-    "objectID": "cheatsheets/viz-types.html#themes-and-scales",
-    "href": "cheatsheets/viz-types.html#themes-and-scales",
-    "title": "Cheat sheet: Data visualization II: numeric & categorical data",
-    "section": "Themes and scales",
-    "text": "Themes and scales\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Data visualization II: numeric & categorical data"
-    ]
-  },
-  {
     "objectID": "cheatsheets/viz-types.html#red-flags-of-misleading-graphs",
     "href": "cheatsheets/viz-types.html#red-flags-of-misleading-graphs",
     "title": "Cheat sheet: Data visualization II: numeric & categorical data",
@@ -1307,231 +1278,219 @@
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html",
-    "href": "cheatsheets/r-toolkit.html",
-    "title": "Cheat sheet: Welcome & the R toolkit",
+    "objectID": "cheatsheets/reproducible-reports.html",
+    "href": "cheatsheets/reproducible-reports.html",
+    "title": "Cheat sheet: Reproducible reporting & final projects",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Welcome & the R toolkit"
+      "Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html#rstudio-panes-shortcuts",
-    "href": "cheatsheets/r-toolkit.html#rstudio-panes-shortcuts",
-    "title": "Cheat sheet: Welcome & the R toolkit",
+    "objectID": "cheatsheets/reproducible-reports.html#report-structure",
+    "href": "cheatsheets/reproducible-reports.html#report-structure",
+    "title": "Cheat sheet: Reproducible reporting & final projects",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Welcome & the R toolkit"
+      "Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html#objects-and-assignment",
-    "href": "cheatsheets/r-toolkit.html#objects-and-assignment",
-    "title": "Cheat sheet: Welcome & the R toolkit",
-    "section": "Objects and assignment",
-    "text": "Objects and assignment\n\nTo come.",
+    "objectID": "cheatsheets/reproducible-reports.html#cross-references-and-captions",
+    "href": "cheatsheets/reproducible-reports.html#cross-references-and-captions",
+    "title": "Cheat sheet: Reproducible reporting & final projects",
+    "section": "Cross-references and captions",
+    "text": "Cross-references and captions\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Welcome & the R toolkit"
+      "Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html#functions-and-arguments",
-    "href": "cheatsheets/r-toolkit.html#functions-and-arguments",
-    "title": "Cheat sheet: Welcome & the R toolkit",
-    "section": "Functions and arguments",
-    "text": "Functions and arguments\n\nTo come.",
+    "objectID": "cheatsheets/reproducible-reports.html#project-folder-layout",
+    "href": "cheatsheets/reproducible-reports.html#project-folder-layout",
+    "title": "Cheat sheet: Reproducible reporting & final projects",
+    "section": "Project folder layout",
+    "text": "Project folder layout\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Welcome & the R toolkit"
+      "Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html#installing-vs.-loading-packages",
-    "href": "cheatsheets/r-toolkit.html#installing-vs.-loading-packages",
-    "title": "Cheat sheet: Welcome & the R toolkit",
-    "section": "Installing vs. loading packages",
-    "text": "Installing vs. loading packages\n\nTo come.",
+    "objectID": "cheatsheets/reproducible-reports.html#render-from-scratch-checklist",
+    "href": "cheatsheets/reproducible-reports.html#render-from-scratch-checklist",
+    "title": "Cheat sheet: Reproducible reporting & final projects",
+    "section": "Render-from-scratch checklist",
+    "text": "Render-from-scratch checklist\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Welcome & the R toolkit"
+      "Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "cheatsheets/r-toolkit.html#inspecting-data-glimpse-head-view",
-    "href": "cheatsheets/r-toolkit.html#inspecting-data-glimpse-head-view",
-    "title": "Cheat sheet: Welcome & the R toolkit",
-    "section": "Inspecting data: glimpse(), head(), View()",
-    "text": "Inspecting data: glimpse(), head(), View()\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Welcome & the R toolkit"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/multiple-regression.html",
-    "href": "cheatsheets/multiple-regression.html",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
+    "objectID": "cheatsheets/quarto-git.html",
+    "href": "cheatsheets/quarto-git.html",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "cheatsheets/multiple-regression.html#multiple-predictors-in-a-formula",
-    "href": "cheatsheets/multiple-regression.html#multiple-predictors-in-a-formula",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
+    "objectID": "cheatsheets/quarto-git.html#quarto-document-anatomy",
+    "href": "cheatsheets/quarto-git.html#quarto-document-anatomy",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "cheatsheets/multiple-regression.html#reference-levels-for-factors",
-    "href": "cheatsheets/multiple-regression.html#reference-levels-for-factors",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
-    "section": "Reference levels for factors",
-    "text": "Reference levels for factors\n\nTo come.",
+    "objectID": "cheatsheets/quarto-git.html#chunk-options-echo-eval-message",
+    "href": "cheatsheets/quarto-git.html#chunk-options-echo-eval-message",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "section": "Chunk options (echo, eval, message)",
+    "text": "Chunk options (echo, eval, message)\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "cheatsheets/multiple-regression.html#interaction-terms-vs",
-    "href": "cheatsheets/multiple-regression.html#interaction-terms-vs",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
-    "section": "Interaction terms (* vs :)",
-    "text": "Interaction terms (* vs :)\n\nTo come.",
+    "objectID": "cheatsheets/quarto-git.html#markdown-basics",
+    "href": "cheatsheets/quarto-git.html#markdown-basics",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "section": "Markdown basics",
+    "text": "Markdown basics\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "cheatsheets/multiple-regression.html#tbl_uvregression-tbl_regression-tbl_merge",
-    "href": "cheatsheets/multiple-regression.html#tbl_uvregression-tbl_regression-tbl_merge",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
-    "section": "tbl_uvregression() + tbl_regression() + tbl_merge()",
-    "text": "tbl_uvregression() + tbl_regression() + tbl_merge()\n\nTo come.",
+    "objectID": "cheatsheets/quarto-git.html#git-verbs-clone-commit-push-pull",
+    "href": "cheatsheets/quarto-git.html#git-verbs-clone-commit-push-pull",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "section": "Git verbs: clone, commit, push, pull",
+    "text": "Git verbs: clone, commit, push, pull\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
-    "objectID": "cheatsheets/multiple-regression.html#comparing-models",
-    "href": "cheatsheets/multiple-regression.html#comparing-models",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
-    "section": "Comparing models",
-    "text": "Comparing models\n\nTo come.",
+    "objectID": "cheatsheets/quarto-git.html#fixing-common-git-errors",
+    "href": "cheatsheets/quarto-git.html#fixing-common-git-errors",
+    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "section": "Fixing common Git errors",
+    "text": "Fixing common Git errors\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/multiple-regression.html#assumption-checks",
-    "href": "cheatsheets/multiple-regression.html#assumption-checks",
-    "title": "Cheat sheet: Linear regression II: multiple predictors & model building",
-    "section": "Assumption checks",
-    "text": "Assumption checks\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Linear regression II: multiple predictors & model building"
+      "Reproducible research: Quarto, Git & GitHub"
     ]
   },
   {
     "objectID": "cheatsheets/linear-regression.html",
     "href": "cheatsheets/linear-regression.html",
-    "title": "Cheat sheet: Linear regression I",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
     ]
   },
   {
     "objectID": "cheatsheets/linear-regression.html#lm-formula-syntax",
     "href": "cheatsheets/linear-regression.html#lm-formula-syntax",
-    "title": "Cheat sheet: Linear regression I",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
     ]
   },
   {
-    "objectID": "cheatsheets/linear-regression.html#reading-tidy-and-glance-output",
-    "href": "cheatsheets/linear-regression.html#reading-tidy-and-glance-output",
-    "title": "Cheat sheet: Linear regression I",
-    "section": "Reading tidy() and glance() output",
-    "text": "Reading tidy() and glance() output\n\nTo come.",
+    "objectID": "cheatsheets/linear-regression.html#reading-tidy-output",
+    "href": "cheatsheets/linear-regression.html#reading-tidy-output",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
+    "section": "Reading tidy() output",
+    "text": "Reading tidy() output\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
     ]
   },
   {
-    "objectID": "cheatsheets/linear-regression.html#interpreting-coefficients",
-    "href": "cheatsheets/linear-regression.html#interpreting-coefficients",
-    "title": "Cheat sheet: Linear regression I",
-    "section": "Interpreting coefficients",
-    "text": "Interpreting coefficients\n\nTo come.",
+    "objectID": "cheatsheets/linear-regression.html#interpreting-a-slope-in-words",
+    "href": "cheatsheets/linear-regression.html#interpreting-a-slope-in-words",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
+    "section": "Interpreting a slope in words",
+    "text": "Interpreting a slope in words\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
     ]
   },
   {
-    "objectID": "cheatsheets/linear-regression.html#residual-plots",
-    "href": "cheatsheets/linear-regression.html#residual-plots",
-    "title": "Cheat sheet: Linear regression I",
-    "section": "Residual plots",
-    "text": "Residual plots\n\nTo come.",
+    "objectID": "cheatsheets/linear-regression.html#residual-plot",
+    "href": "cheatsheets/linear-regression.html#residual-plot",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
+    "section": "Residual plot",
+    "text": "Residual plot\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
     ]
   },
   {
-    "objectID": "cheatsheets/linear-regression.html#geom_smoothmethod-lm",
-    "href": "cheatsheets/linear-regression.html#geom_smoothmethod-lm",
-    "title": "Cheat sheet: Linear regression I",
-    "section": "geom_smooth(method = ‘lm’)",
-    "text": "geom_smooth(method = ‘lm’)\n\nTo come.",
+    "objectID": "cheatsheets/linear-regression.html#reference-levels-for-factors",
+    "href": "cheatsheets/linear-regression.html#reference-levels-for-factors",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
+    "section": "Reference levels for factors",
+    "text": "Reference levels for factors\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Linear regression I"
+      "Linear regression: crude and adjusted"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/linear-regression.html#crude-vs.-adjusted-table-tbl_regression-tbl_merge",
+    "href": "cheatsheets/linear-regression.html#crude-vs.-adjusted-table-tbl_regression-tbl_merge",
+    "title": "Cheat sheet: Linear regression: crude and adjusted",
+    "section": "Crude vs. adjusted table (tbl_regression + tbl_merge)",
+    "text": "Crude vs. adjusted table (tbl_regression + tbl_merge)\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Linear regression: crude and adjusted"
     ]
   },
   {
@@ -1607,18 +1566,6 @@
     ]
   },
   {
-    "objectID": "cheatsheets/group-comparisons.html#broomtidy",
-    "href": "cheatsheets/group-comparisons.html#broomtidy",
-    "title": "Cheat sheet: Comparing groups: Table 1, t-tests, chi-square & correlation",
-    "section": "broom::tidy()",
-    "text": "broom::tidy()\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Comparing groups: Table 1, t-tests, chi-square & correlation"
-    ]
-  },
-  {
     "objectID": "cheatsheets/group-comparisons.html#writing-up-a-result",
     "href": "cheatsheets/group-comparisons.html#writing-up-a-result",
     "title": "Cheat sheet: Comparing groups: Table 1, t-tests, chi-square & correlation",
@@ -1631,75 +1578,75 @@
     ]
   },
   {
-    "objectID": "cheatsheets/functions-iteration.html",
-    "href": "cheatsheets/functions-iteration.html",
-    "title": "Cheat sheet: Functions & iteration",
+    "objectID": "cheatsheets/functions.html",
+    "href": "cheatsheets/functions.html",
+    "title": "Cheat sheet: Writing your own functions",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Functions & iteration"
+      "Writing your own functions"
     ]
   },
   {
-    "objectID": "cheatsheets/functions-iteration.html#function-anatomy",
-    "href": "cheatsheets/functions-iteration.html#function-anatomy",
-    "title": "Cheat sheet: Functions & iteration",
+    "objectID": "cheatsheets/functions.html#function-anatomy",
+    "href": "cheatsheets/functions.html#function-anatomy",
+    "title": "Cheat sheet: Writing your own functions",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Functions & iteration"
+      "Writing your own functions"
     ]
   },
   {
-    "objectID": "cheatsheets/functions-iteration.html#when-to-write-a-function",
-    "href": "cheatsheets/functions-iteration.html#when-to-write-a-function",
-    "title": "Cheat sheet: Functions & iteration",
+    "objectID": "cheatsheets/functions.html#when-to-write-a-function",
+    "href": "cheatsheets/functions.html#when-to-write-a-function",
+    "title": "Cheat sheet: Writing your own functions",
     "section": "When to write a function",
     "text": "When to write a function\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Functions & iteration"
+      "Writing your own functions"
     ]
   },
   {
-    "objectID": "cheatsheets/functions-iteration.html#across-patterns",
-    "href": "cheatsheets/functions-iteration.html#across-patterns",
-    "title": "Cheat sheet: Functions & iteration",
+    "objectID": "cheatsheets/functions.html#default-arguments",
+    "href": "cheatsheets/functions.html#default-arguments",
+    "title": "Cheat sheet: Writing your own functions",
+    "section": "Default arguments",
+    "text": "Default arguments\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Writing your own functions"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/functions.html#across-patterns",
+    "href": "cheatsheets/functions.html#across-patterns",
+    "title": "Cheat sheet: Writing your own functions",
     "section": "across() patterns",
     "text": "across() patterns\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Functions & iteration"
+      "Writing your own functions"
     ]
   },
   {
-    "objectID": "cheatsheets/functions-iteration.html#map-map_dbl-list_rbind",
-    "href": "cheatsheets/functions-iteration.html#map-map_dbl-list_rbind",
-    "title": "Cheat sheet: Functions & iteration",
-    "section": "map(), map_dbl(), list_rbind()",
-    "text": "map(), map_dbl(), list_rbind()\n\nTo come.",
+    "objectID": "cheatsheets/functions.html#debugging-reading-error-messages",
+    "href": "cheatsheets/functions.html#debugging-reading-error-messages",
+    "title": "Cheat sheet: Writing your own functions",
+    "section": "Debugging: reading error messages",
+    "text": "Debugging: reading error messages\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Functions & iteration"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/functions-iteration.html#reading-many-files",
-    "href": "cheatsheets/functions-iteration.html#reading-many-files",
-    "title": "Cheat sheet: Functions & iteration",
-    "section": "Reading many files",
-    "text": "Reading many files\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Functions & iteration"
+      "Writing your own functions"
     ]
   },
   {
@@ -1739,11 +1686,11 @@
     ]
   },
   {
-    "objectID": "cheatsheets/dates-cleaning.html#date-arithmetic-in-days",
-    "href": "cheatsheets/dates-cleaning.html#date-arithmetic-in-days",
+    "objectID": "cheatsheets/dates-cleaning.html#days-between-two-dates",
+    "href": "cheatsheets/dates-cleaning.html#days-between-two-dates",
     "title": "Cheat sheet: Dates with lubridate & cleaning a line list",
-    "section": "Date arithmetic in days",
-    "text": "Date arithmetic in days\n\nTo come.",
+    "section": "Days between two dates",
+    "text": "Days between two dates\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -1751,11 +1698,11 @@
     ]
   },
   {
-    "objectID": "cheatsheets/dates-cleaning.html#floor_date-for-weeklymonthly-counts",
-    "href": "cheatsheets/dates-cleaning.html#floor_date-for-weeklymonthly-counts",
+    "objectID": "cheatsheets/dates-cleaning.html#floor_date-for-weekly-counts",
+    "href": "cheatsheets/dates-cleaning.html#floor_date-for-weekly-counts",
     "title": "Cheat sheet: Dates with lubridate & cleaning a line list",
-    "section": "floor_date() for weekly/monthly counts",
-    "text": "floor_date() for weekly/monthly counts\n\nTo come.",
+    "section": "floor_date() for weekly counts",
+    "text": "floor_date() for weekly counts\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -1792,18 +1739,6 @@
     "title": "Cheat sheet: Dates with lubridate & cleaning a line list",
     "section": "janitor::clean_names()",
     "text": "janitor::clean_names()\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Dates with lubridate & cleaning a line list"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/dates-cleaning.html#case_when-and-forcats-basics",
-    "href": "cheatsheets/dates-cleaning.html#case_when-and-forcats-basics",
-    "title": "Cheat sheet: Dates with lubridate & cleaning a line list",
-    "section": "case_when() and forcats basics",
-    "text": "case_when() and forcats basics\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -2039,11 +1974,11 @@
     ]
   },
   {
-    "objectID": "cheatsheets/joins-reshaping.html#distinct-and-slice_min-for-de-duplication",
-    "href": "cheatsheets/joins-reshaping.html#distinct-and-slice_min-for-de-duplication",
+    "objectID": "cheatsheets/joins-reshaping.html#distinct-for-de-duplication",
+    "href": "cheatsheets/joins-reshaping.html#distinct-for-de-duplication",
     "title": "Cheat sheet: Data wrangling II: joins, reshaping & de-duplication",
-    "section": "distinct() and slice_min() for de-duplication",
-    "text": "distinct() and slice_min() for de-duplication\n\nTo come.",
+    "section": "distinct() for de-duplication",
+    "text": "distinct() for de-duplication\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
@@ -2053,241 +1988,253 @@
   {
     "objectID": "cheatsheets/logistic-regression.html",
     "href": "cheatsheets/logistic-regression.html",
-    "title": "Cheat sheet: Logistic regression & model validation",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Logistic regression & model validation"
+      "Logistic regression: odds ratios"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/logistic-regression.html#odds-in-plain-language",
+    "href": "cheatsheets/logistic-regression.html#odds-in-plain-language",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
+    "section": "",
+    "text": "To come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "cheatsheets/logistic-regression.html#glm-for-logistic-regression",
     "href": "cheatsheets/logistic-regression.html#glm-for-logistic-regression",
-    "title": "Cheat sheet: Logistic regression & model validation",
-    "section": "",
-    "text": "To come.",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
+    "section": "glm() for logistic regression",
+    "text": "glm() for logistic regression\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Logistic regression & model validation"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/logistic-regression.html#odds-ratios-expcoef",
-    "href": "cheatsheets/logistic-regression.html#odds-ratios-expcoef",
-    "title": "Cheat sheet: Logistic regression & model validation",
-    "section": "Odds ratios: exp(coef)",
-    "text": "Odds ratios: exp(coef)\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Logistic regression & model validation"
+      "Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "cheatsheets/logistic-regression.html#tidyexponentiate-true-conf.int-true",
     "href": "cheatsheets/logistic-regression.html#tidyexponentiate-true-conf.int-true",
-    "title": "Cheat sheet: Logistic regression & model validation",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
     "section": "tidy(exponentiate = TRUE, conf.int = TRUE)",
     "text": "tidy(exponentiate = TRUE, conf.int = TRUE)\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Logistic regression & model validation"
+      "Logistic regression: odds ratios"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/logistic-regression.html#interpreting-an-or",
+    "href": "cheatsheets/logistic-regression.html#interpreting-an-or",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
+    "section": "Interpreting an OR",
+    "text": "Interpreting an OR\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "cheatsheets/logistic-regression.html#crude-vs.-adjusted-or-table",
     "href": "cheatsheets/logistic-regression.html#crude-vs.-adjusted-or-table",
-    "title": "Cheat sheet: Logistic regression & model validation",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
     "section": "Crude vs. adjusted OR table",
     "text": "Crude vs. adjusted OR table\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Logistic regression & model validation"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/logistic-regression.html#traintest-split",
-    "href": "cheatsheets/logistic-regression.html#traintest-split",
-    "title": "Cheat sheet: Logistic regression & model validation",
-    "section": "Train/test split",
-    "text": "Train/test split\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Logistic regression & model validation"
-    ]
-  },
-  {
-    "objectID": "cheatsheets/logistic-regression.html#cross-validation-in-brief",
-    "href": "cheatsheets/logistic-regression.html#cross-validation-in-brief",
-    "title": "Cheat sheet: Logistic regression & model validation",
-    "section": "Cross-validation in brief",
-    "text": "Cross-validation in brief\n\nTo come.",
-    "crumbs": [
-      "Home",
-      "Cheat sheets",
-      "Logistic regression & model validation"
+      "Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "cheatsheets/logistic-regression.html#questions-to-ask-about-bias",
     "href": "cheatsheets/logistic-regression.html#questions-to-ask-about-bias",
-    "title": "Cheat sheet: Logistic regression & model validation",
+    "title": "Cheat sheet: Logistic regression: odds ratios",
     "section": "Questions to ask about bias",
     "text": "Questions to ask about bias\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Logistic regression & model validation"
+      "Logistic regression: odds ratios"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html",
-    "href": "cheatsheets/quarto-git.html",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "cheatsheets/r-toolkit.html",
+    "href": "cheatsheets/r-toolkit.html",
+    "title": "Cheat sheet: Welcome & the R toolkit",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html#quarto-document-anatomy",
-    "href": "cheatsheets/quarto-git.html#quarto-document-anatomy",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "cheatsheets/r-toolkit.html#rstudio-panes-shortcuts",
+    "href": "cheatsheets/r-toolkit.html#rstudio-panes-shortcuts",
+    "title": "Cheat sheet: Welcome & the R toolkit",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html#chunk-options-echo-eval-message",
-    "href": "cheatsheets/quarto-git.html#chunk-options-echo-eval-message",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
-    "section": "Chunk options (echo, eval, message)",
-    "text": "Chunk options (echo, eval, message)\n\nTo come.",
+    "objectID": "cheatsheets/r-toolkit.html#objects-and-assignment",
+    "href": "cheatsheets/r-toolkit.html#objects-and-assignment",
+    "title": "Cheat sheet: Welcome & the R toolkit",
+    "section": "Objects and assignment",
+    "text": "Objects and assignment\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html#markdown-basics",
-    "href": "cheatsheets/quarto-git.html#markdown-basics",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
-    "section": "Markdown basics",
-    "text": "Markdown basics\n\nTo come.",
+    "objectID": "cheatsheets/r-toolkit.html#functions-and-arguments",
+    "href": "cheatsheets/r-toolkit.html#functions-and-arguments",
+    "title": "Cheat sheet: Welcome & the R toolkit",
+    "section": "Functions and arguments",
+    "text": "Functions and arguments\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html#git-verbs-clone-commit-push-pull",
-    "href": "cheatsheets/quarto-git.html#git-verbs-clone-commit-push-pull",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
-    "section": "Git verbs: clone, commit, push, pull",
-    "text": "Git verbs: clone, commit, push, pull\n\nTo come.",
+    "objectID": "cheatsheets/r-toolkit.html#installing-vs.-loading-packages",
+    "href": "cheatsheets/r-toolkit.html#installing-vs.-loading-packages",
+    "title": "Cheat sheet: Welcome & the R toolkit",
+    "section": "Installing vs. loading packages",
+    "text": "Installing vs. loading packages\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/quarto-git.html#fixing-common-git-errors",
-    "href": "cheatsheets/quarto-git.html#fixing-common-git-errors",
-    "title": "Cheat sheet: Reproducible research: Quarto, Git & GitHub",
-    "section": "Fixing common Git errors",
-    "text": "Fixing common Git errors\n\nTo come.",
+    "objectID": "cheatsheets/r-toolkit.html#inspecting-data-glimpse-head-view",
+    "href": "cheatsheets/r-toolkit.html#inspecting-data-glimpse-head-view",
+    "title": "Cheat sheet: Welcome & the R toolkit",
+    "section": "Inspecting data: glimpse(), head(), View()",
+    "text": "Inspecting data: glimpse(), head(), View()\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible research: Quarto, Git & GitHub"
+      "Welcome & the R toolkit"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html",
-    "href": "cheatsheets/reproducible-reports.html",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
+    "objectID": "cheatsheets/text-analysis.html",
+    "href": "cheatsheets/text-analysis.html",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html#report-structure",
-    "href": "cheatsheets/reproducible-reports.html#report-structure",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
+    "objectID": "cheatsheets/text-analysis.html#unnest_tokens",
+    "href": "cheatsheets/text-analysis.html#unnest_tokens",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
     "section": "",
     "text": "To come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html#cross-references-and-captions",
-    "href": "cheatsheets/reproducible-reports.html#cross-references-and-captions",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
-    "section": "Cross-references and captions",
-    "text": "Cross-references and captions\n\nTo come.",
+    "objectID": "cheatsheets/text-analysis.html#anti_joinstop_words",
+    "href": "cheatsheets/text-analysis.html#anti_joinstop_words",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "anti_join(stop_words)",
+    "text": "anti_join(stop_words)\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html#quarto-parameters",
-    "href": "cheatsheets/reproducible-reports.html#quarto-parameters",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
-    "section": "Quarto parameters",
-    "text": "Quarto parameters\n\nTo come.",
+    "objectID": "cheatsheets/text-analysis.html#countword-sort-true",
+    "href": "cheatsheets/text-analysis.html#countword-sort-true",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "count(word, sort = TRUE)",
+    "text": "count(word, sort = TRUE)\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html#project-folder-layout",
-    "href": "cheatsheets/reproducible-reports.html#project-folder-layout",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
-    "section": "Project folder layout",
-    "text": "Project folder layout\n\nTo come.",
+    "objectID": "cheatsheets/text-analysis.html#word-bar-chart-recipe",
+    "href": "cheatsheets/text-analysis.html#word-bar-chart-recipe",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "Word bar chart recipe",
+    "text": "Word bar chart recipe\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
-    "objectID": "cheatsheets/reproducible-reports.html#renv-basics",
-    "href": "cheatsheets/reproducible-reports.html#renv-basics",
-    "title": "Cheat sheet: Reproducible reporting & final projects",
-    "section": "renv basics",
-    "text": "renv basics\n\nTo come.",
+    "objectID": "cheatsheets/text-analysis.html#sentiment-with-get_sentiments",
+    "href": "cheatsheets/text-analysis.html#sentiment-with-get_sentiments",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "Sentiment with get_sentiments()",
+    "text": "Sentiment with get_sentiments()\n\nTo come.",
     "crumbs": [
       "Home",
       "Cheat sheets",
-      "Reproducible reporting & final projects"
+      "Qualitative data in R: analyzing text"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/text-analysis.html#str_detect-codebook-with-case_when",
+    "href": "cheatsheets/text-analysis.html#str_detect-codebook-with-case_when",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "str_detect() codebook with case_when()",
+    "text": "str_detect() codebook with case_when()\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Qualitative data in R: analyzing text"
+    ]
+  },
+  {
+    "objectID": "cheatsheets/text-analysis.html#quoting-responses-responsibly",
+    "href": "cheatsheets/text-analysis.html#quoting-responses-responsibly",
+    "title": "Cheat sheet: Qualitative data in R: analyzing text",
+    "section": "Quoting responses responsibly",
+    "text": "Quoting responses responsibly\n\nTo come.",
+    "crumbs": [
+      "Home",
+      "Cheat sheets",
+      "Qualitative data in R: analyzing text"
     ]
   },
   {
@@ -2299,7 +2246,7 @@
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 08: Study design, confounding & Simpson's paradox"
+      "HW 09: Study design, confounding & Simpson's paradox"
     ]
   },
   {
@@ -2311,7 +2258,7 @@
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 08: Study design, confounding & Simpson's paradox"
+      "HW 09: Study design, confounding & Simpson's paradox"
     ]
   },
   {
@@ -2323,7 +2270,7 @@
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 08: Study design, confounding & Simpson's paradox"
+      "HW 09: Study design, confounding & Simpson's paradox"
     ]
   },
   {
@@ -2461,73 +2408,73 @@
   {
     "objectID": "homework/logistic-regression.html",
     "href": "homework/logistic-regression.html",
-    "title": "Assignment: Logistic regression & model validation",
+    "title": "Assignment: Logistic regression: odds ratios",
     "section": "",
     "text": "Data: NHANES: diabetes ~ age + BMI + physical activity",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 12: Logistic regression & model validation"
+      "HW 12: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "homework/logistic-regression.html#what-this-assignment-practices",
     "href": "homework/logistic-regression.html#what-this-assignment-practices",
-    "title": "Assignment: Logistic regression & model validation",
+    "title": "Assignment: Logistic regression: odds ratios",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nFit a logistic regression and report odds ratios with CIs\nPresent crude and adjusted ORs side by side\nEvaluate predictions on held-out data\nDescribe how a prediction model can treat groups unfairly",
+    "text": "What this assignment practices\n\nFit a logistic regression and report odds ratios with CIs\nInterpret an odds ratio in a sentence\nPresent crude and adjusted ORs side by side\nDescribe how a prediction model can treat groups unfairly",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 12: Logistic regression & model validation"
+      "HW 12: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "homework/logistic-regression.html#instructions",
     "href": "homework/logistic-regression.html#instructions",
-    "title": "Assignment: Logistic regression & model validation",
+    "title": "Assignment: Logistic regression: odds ratios",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 12: Logistic regression & model validation"
+      "HW 12: Logistic regression: odds ratios"
     ]
   },
   {
-    "objectID": "homework/quarto-git.html",
-    "href": "homework/quarto-git.html",
-    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "homework/reproducible-reports.html",
+    "href": "homework/reproducible-reports.html",
+    "title": "Assignment: Reproducible reporting & final projects",
     "section": "",
-    "text": "Data: medicaldata::covid_testing",
+    "text": "Data: Each team’s project data",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 01: Reproducible research: Quarto, Git & GitHub"
+      "HW 13: Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "homework/quarto-git.html#what-this-assignment-practices",
-    "href": "homework/quarto-git.html#what-this-assignment-practices",
-    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "homework/reproducible-reports.html#what-this-assignment-practices",
+    "href": "homework/reproducible-reports.html#what-this-assignment-practices",
+    "title": "Assignment: Reproducible reporting & final projects",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back",
+    "text": "What this assignment practices\n\nProduce a polished, fully reproducible Quarto report\nAdd formatted tables and captioned figures\nOrganize a project folder that renders from scratch",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 01: Reproducible research: Quarto, Git & GitHub"
+      "HW 13: Reproducible reporting & final projects"
     ]
   },
   {
-    "objectID": "homework/quarto-git.html#instructions",
-    "href": "homework/quarto-git.html#instructions",
-    "title": "Assignment: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "homework/reproducible-reports.html#instructions",
+    "href": "homework/reproducible-reports.html#instructions",
+    "title": "Assignment: Reproducible reporting & final projects",
     "section": "Instructions",
     "text": "Instructions\n\nQuestions to come. Students work in RStudio from a starter .qmd and submit the rendered HTML and the .qmd on Canvas.",
     "crumbs": [
       "Home",
       "Assignments",
-      "HW 01: Reproducible research: Quarto, Git & GitHub"
+      "HW 13: Reproducible reporting & final projects"
     ]
   },
   {
@@ -2547,7 +2494,7 @@
     "href": "homework/viz-types.html#what-this-assignment-practices",
     "title": "Assignment: Data visualization II: numeric & categorical data",
     "section": "What this assignment practices",
-    "text": "What this assignment practices\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (scales, themes, labels)\nRecognize misleading axes and cherry-picked comparisons",
+    "text": "What this assignment practices\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (labels, scales, themes)\nRecognize misleading axes and cherry-picked comparisons",
     "crumbs": [
       "Home",
       "Assignments",
@@ -2681,63 +2628,63 @@
   {
     "objectID": "labs/logistic-regression.html",
     "href": "labs/logistic-regression.html",
-    "title": "Lab: Logistic regression & model validation",
+    "title": "Lab: Logistic regression: odds ratios",
     "section": "",
     "text": "Data: NHANES: diabetes ~ age + BMI + physical activity"
   },
   {
     "objectID": "labs/logistic-regression.html#learning-goals",
     "href": "labs/logistic-regression.html#learning-goals",
-    "title": "Lab: Logistic regression & model validation",
+    "title": "Lab: Logistic regression: odds ratios",
     "section": "Learning goals",
-    "text": "Learning goals\n\nFit a logistic regression and report odds ratios with CIs\nPresent crude and adjusted ORs side by side\nEvaluate predictions on held-out data\nDescribe how a prediction model can treat groups unfairly"
+    "text": "Learning goals\n\nFit a logistic regression and report odds ratios with CIs\nInterpret an odds ratio in a sentence\nPresent crude and adjusted ORs side by side\nDescribe how a prediction model can treat groups unfairly"
   },
   {
     "objectID": "labs/logistic-regression.html#exercises",
     "href": "labs/logistic-regression.html#exercises",
-    "title": "Lab: Logistic regression & model validation",
+    "title": "Lab: Logistic regression: odds ratios",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
-    "objectID": "labs/quarto-git.html",
-    "href": "labs/quarto-git.html",
-    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "labs/r-toolkit.html",
+    "href": "labs/r-toolkit.html",
+    "title": "Lab: Welcome & the R toolkit",
     "section": "",
-    "text": "Data: medicaldata::covid_testing"
+    "text": "Data: NHANES (NHANES package)"
   },
   {
-    "objectID": "labs/quarto-git.html#learning-goals",
-    "href": "labs/quarto-git.html#learning-goals",
-    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "labs/r-toolkit.html#learning-goals",
+    "href": "labs/r-toolkit.html#learning-goals",
+    "title": "Lab: Welcome & the R toolkit",
     "section": "Learning goals",
-    "text": "Learning goals\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back"
+    "text": "Learning goals\n\nNavigate RStudio and create an RStudio Project\nRun code in the console and in a Quarto document\nInstall and load packages; use glimpse() to inspect a data frame"
   },
   {
-    "objectID": "labs/quarto-git.html#exercises",
-    "href": "labs/quarto-git.html#exercises",
-    "title": "Lab: Reproducible research: Quarto, Git & GitHub",
+    "objectID": "labs/r-toolkit.html#exercises",
+    "href": "labs/r-toolkit.html#exercises",
+    "title": "Lab: Welcome & the R toolkit",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
   {
-    "objectID": "labs/reproducible-reports.html",
-    "href": "labs/reproducible-reports.html",
-    "title": "Lab: Reproducible reporting & final projects",
+    "objectID": "labs/text-analysis.html",
+    "href": "labs/text-analysis.html",
+    "title": "Lab: Qualitative data in R: analyzing text",
     "section": "",
-    "text": "Data: CDC PLACES county estimates (parameterized report); each team’s project data"
+    "text": "Data: U.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses"
   },
   {
-    "objectID": "labs/reproducible-reports.html#learning-goals",
-    "href": "labs/reproducible-reports.html#learning-goals",
-    "title": "Lab: Reproducible reporting & final projects",
+    "objectID": "labs/text-analysis.html#learning-goals",
+    "href": "labs/text-analysis.html#learning-goals",
+    "title": "Lab: Qualitative data in R: analyzing text",
     "section": "Learning goals",
-    "text": "Learning goals\n\nProduce a polished, fully reproducible Quarto report\nRender one report template for several counties or states\nOrganize a project so someone else can rerun it"
+    "text": "Learning goals\n\nExplain how computer-assisted text analysis differs from interpretive qualitative analysis\nTokenize text and count the most common words, without stop words\nCompare word use between two groups or documents\nApply a simple codebook to open-ended responses and count themes"
   },
   {
-    "objectID": "labs/reproducible-reports.html#exercises",
-    "href": "labs/reproducible-reports.html#exercises",
-    "title": "Lab: Reproducible reporting & final projects",
+    "objectID": "labs/text-analysis.html#exercises",
+    "href": "labs/text-analysis.html#exercises",
+    "title": "Lab: Qualitative data in R: analyzing text",
     "section": "Exercises",
     "text": "Exercises\n\nGuided exercises to come. Each exercise gets a Use: box naming exact columns and values, plus a hint, a solution, and a check."
   },
@@ -2753,21 +2700,21 @@
     "href": "project/index.html#milestones",
     "title": "Final group project",
     "section": "Milestones",
-    "text": "Milestones\n\n\n\nWeek\nMilestone\n\n\n\n\n5\nProject teams formed\n\n\n8\nProject proposal due\n\n\n10\nProject data analysis checkpoint\n\n\n14\nFinal presentations; written report due finals week\n\n\n\n\nPlaceholder. Add the proposal guidelines, dataset suggestions, rubric, and presentation format."
+    "text": "Milestones\n\n\n\nWeek\nMilestone\n\n\n\n\n5\nProject teams formed\n\n\n8\nMidterm (in class, handwritten); project proposal due\n\n\n11\nProject data analysis checkpoint\n\n\n14\nFinal presentations; written report due finals week\n\n\n\n\nPlaceholder. Add the proposal guidelines, dataset suggestions, rubric, and presentation format."
   },
   {
     "objectID": "schedule.html",
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "Each assignment is released with its week’s module and is due the following Wednesday at 11:59 pm.\n\n\n\n\n\n\n\n\n\n\n\nWeek\nTopic\nUnit\nData\nAssignment\nProject\n\n\n\n\n1\nWelcome & the R toolkit\nHello world\nNHANES (NHANES package)\n—\n\n\n\n2\nReproducible research: Quarto, Git & GitHub\nReproducible research\nmedicaldata::covid_testing\nHW 01\n\n\n\n3\nData visualization I: the grammar of graphics\nExploring data\nNHANES: BMI, blood pressure, age, sex\nHW 02\n\n\n\n4\nData visualization II: numeric & categorical data\nExploring data\nNHANES; published public health charts (critique examples)\nHW 03\n\n\n\n5\nData wrangling I: tidy data & dplyr\nExploring data\nmedicaldata::covid_testing\nHW 04\nProject teams formed\n\n\n6\nData wrangling II: joins, reshaping & de-duplication\nExploring data\nWHO tuberculosis data (tidyr::who2, tidyr::population); medicaldata::covid_testing (repeat tests)\nHW 05\n\n\n\n7\nDates with lubridate & cleaning a line list\nExploring data\nH7N9 avian influenza, China 2013 (outbreaks::fluH7N9_china_2013); assignment: MERS, South Korea 2015 (outbreaks::mers_korea_2015)\nHW 06\n\n\n\n8\nFunctions & iteration\nExploring data\nNHANES; CDC PLACES county estimates split into one file per state (built for the course)\nHW 07\nProject proposal due\n\n\n9\nStudy design, confounding & Simpson’s paradox\nMaking rigorous conclusions\nWhickham smoking & mortality (mosaicData::Whickham)\nHW 08\n\n\n\n10\nComparing groups: Table 1, t-tests, chi-square & correlation\nMaking rigorous conclusions\nNHANES: blood pressure by sex, smoking x diabetes, BMI vs. BP\nHW 09\nProject data analysis checkpoint\n\n\n11\nLinear regression I\nMaking rigorous conclusions\nNHANES: systolic BP ~ age\nHW 10\n\n\n\n12\nLinear regression II: multiple predictors & model building\nMaking rigorous conclusions\nNHANES: systolic BP ~ age + BMI + sex + smoking\nHW 11\n\n\n\n13\nLogistic regression & model validation\nMaking rigorous conclusions\nNHANES: diabetes ~ age + BMI + physical activity\nHW 12\n\n\n\n14\nReproducible reporting & final projects\nReproducible research\nCDC PLACES county estimates (parameterized report); each team’s project data\nHW 13\nFinal presentations; written report due finals week"
+    "text": "Each assignment is released with its week’s module and is due the following Wednesday at 11:59 pm. A standard assignment takes about 2–3 hours; short assignments (midterm and project milestone weeks) take about half that.\n\n\n\n\n\n\n\n\n\n\n\nWeek\nTopic\nUnit\nData\nAssignment\nProject\n\n\n\n\n1\nWelcome & the R toolkit\nHello world\nNHANES (NHANES package)\n—\n\n\n\n2\nReproducible research: Quarto, Git & GitHub\nReproducible research\nmedicaldata::covid_testing\nHW 01\n\n\n\n3\nData visualization I: the grammar of graphics\nExploring data\nNHANES: BMI, blood pressure, age, sex\nHW 02\n\n\n\n4\nData visualization II: numeric & categorical data\nExploring data\nNHANES; published public health charts (critique examples)\nHW 03\n\n\n\n5\nData wrangling I: tidy data & dplyr\nExploring data\nmedicaldata::covid_testing\nHW 04\nProject teams formed\n\n\n6\nData wrangling II: joins, reshaping & de-duplication\nExploring data\nWHO tuberculosis data (tidyr::who2, tidyr::population); medicaldata::covid_testing (repeat tests)\nHW 05\n\n\n\n7\nDates with lubridate & cleaning a line list\nExploring data\nH7N9 avian influenza, China 2013 (outbreaks::fluH7N9_china_2013); assignment: MERS, South Korea 2015 (outbreaks::mers_korea_2015)\nHW 06\n\n\n\n8\nWriting your own functions\nExploring data\nNHANES\nHW 07 (short)\nMidterm (in class, handwritten); project proposal due\n\n\n9\nQualitative data in R: analyzing text\nExploring data\nU.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses\nHW 08\n\n\n\n10\nStudy design, confounding & Simpson’s paradox\nMaking rigorous conclusions\nWhickham smoking & mortality (mosaicData::Whickham)\nHW 09\n\n\n\n11\nComparing groups: Table 1, t-tests, chi-square & correlation\nMaking rigorous conclusions\nNHANES: blood pressure by sex, smoking x diabetes, BMI vs. BP\nHW 10 (short)\nProject data analysis checkpoint\n\n\n12\nLinear regression: crude and adjusted\nMaking rigorous conclusions\nNHANES: systolic BP ~ age, then + BMI + sex\nHW 11\n\n\n\n13\nLogistic regression: odds ratios\nMaking rigorous conclusions\nNHANES: diabetes ~ age + BMI + physical activity\nHW 12\n\n\n\n14\nReproducible reporting & final projects\nReproducible research\nEach team’s project data\nHW 13 (short)\nFinal presentations; written report due finals week"
   },
   {
     "objectID": "slides/dates-cleaning.html#learning-objectives",
     "href": "slides/dates-cleaning.html#learning-objectives",
     "title": "Dates with lubridate & cleaning a line list",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week or month and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk"
+    "text": "Learning objectives\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk"
   },
   {
     "objectID": "slides/dates-cleaning.html#practice",
@@ -2777,16 +2724,16 @@
     "text": "Practice\n\nLab\nCheat sheet"
   },
   {
-    "objectID": "slides/functions-iteration.html#learning-objectives",
-    "href": "slides/functions-iteration.html#learning-objectives",
-    "title": "Functions & iteration",
+    "objectID": "slides/functions.html#learning-objectives",
+    "href": "slides/functions.html#learning-objectives",
+    "title": "Writing your own functions",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nWrite a function that removes repeated code\nApply a summary across many columns with across()\nRead a folder of files into one data frame"
+    "text": "Learning objectives\n\nWrite a short function that replaces repeated code\nGive a function sensible default arguments\nApply one summary to several columns with across()"
   },
   {
-    "objectID": "slides/functions-iteration.html#practice",
-    "href": "slides/functions-iteration.html#practice",
-    "title": "Functions & iteration",
+    "objectID": "slides/functions.html#practice",
+    "href": "slides/functions.html#practice",
+    "title": "Writing your own functions",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
@@ -2795,7 +2742,7 @@
     "href": "slides/group-comparisons.html#learning-objectives",
     "title": "Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results in a sentence with estimate, CI, and p-value"
+    "text": "Learning objectives\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value"
   },
   {
     "objectID": "slides/group-comparisons.html#practice",
@@ -2807,42 +2754,42 @@
   {
     "objectID": "slides/linear-regression.html#learning-objectives",
     "href": "slides/linear-regression.html#learning-objectives",
-    "title": "Linear regression I",
+    "title": "Linear regression: crude and adjusted",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nFit a model with lm() and interpret its coefficients\nVisualize the fitted line and residuals\nExplain what R-squared does and does not tell you"
+    "text": "Learning objectives\n\nFit a model with lm() and interpret its coefficients in words\nVisualize the fitted line and residuals\nAdjust for a confounder and explain how the estimate changed\nPresent crude and adjusted estimates in one table"
   },
   {
     "objectID": "slides/linear-regression.html#practice",
     "href": "slides/linear-regression.html#practice",
-    "title": "Linear regression I",
+    "title": "Linear regression: crude and adjusted",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
   {
-    "objectID": "slides/multiple-regression.html#learning-objectives",
-    "href": "slides/multiple-regression.html#learning-objectives",
-    "title": "Linear regression II: multiple predictors & model building",
+    "objectID": "slides/quarto-git.html#learning-objectives",
+    "href": "slides/quarto-git.html#learning-objectives",
+    "title": "Reproducible research: Quarto, Git & GitHub",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nFit and interpret a multiple regression\nPresent crude and adjusted estimates in one table\nInterpret a categorical predictor and an interaction\nCompare candidate models and justify a choice"
+    "text": "Learning objectives\n\nRender a Quarto document to HTML\nControl chunk output with execution options\nClone a GitHub repo, commit changes, and push them back"
   },
   {
-    "objectID": "slides/multiple-regression.html#practice",
-    "href": "slides/multiple-regression.html#practice",
-    "title": "Linear regression II: multiple predictors & model building",
+    "objectID": "slides/quarto-git.html#practice",
+    "href": "slides/quarto-git.html#practice",
+    "title": "Reproducible research: Quarto, Git & GitHub",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
   {
-    "objectID": "slides/r-toolkit.html#learning-objectives",
-    "href": "slides/r-toolkit.html#learning-objectives",
-    "title": "Welcome & the R toolkit",
+    "objectID": "slides/reproducible-reports.html#learning-objectives",
+    "href": "slides/reproducible-reports.html#learning-objectives",
+    "title": "Reproducible reporting & final projects",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nNavigate RStudio and create an RStudio Project\nRun code in the console and in a Quarto document\nInstall and load packages; use glimpse() to inspect a data frame"
+    "text": "Learning objectives\n\nProduce a polished, fully reproducible Quarto report\nAdd formatted tables and captioned figures\nOrganize a project folder that renders from scratch"
   },
   {
-    "objectID": "slides/r-toolkit.html#practice",
-    "href": "slides/r-toolkit.html#practice",
-    "title": "Welcome & the R toolkit",
+    "objectID": "slides/reproducible-reports.html#practice",
+    "href": "slides/reproducible-reports.html#practice",
+    "title": "Reproducible reporting & final projects",
     "section": "Practice",
     "text": "Practice\n\nLab\nCheat sheet"
   },
@@ -2851,7 +2798,7 @@
     "href": "slides/viz-types.html#learning-objectives",
     "title": "Data visualization II: numeric & categorical data",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (scales, themes, labels)\nRecognize misleading axes and cherry-picked comparisons"
+    "text": "Learning objectives\n\nChoose an appropriate plot for one or two variables\nBuild an age-sex pyramid\nImprove a plot’s readability (labels, scales, themes)\nRecognize misleading axes and cherry-picked comparisons"
   },
   {
     "objectID": "slides/viz-types.html#practice",
@@ -3105,7 +3052,7 @@
     "href": "weeks/week-07.html#topics",
     "title": "Week 7: Dates with lubridate & cleaning a line list",
     "section": "Topics",
-    "text": "Topics\n\nImporting and cleaning a messy line list (readr, janitor)\nParsing dates with lubridate: ymd(), mdy(), dmy()\nDate parts and date arithmetic: year(), month(), days between events\nWeekly and monthly counts with floor_date()\nEpidemic curves\nMissing data: finding it and deciding what to do\nRecoding with case_when() and forcats\nEthics: privacy and de-identification of health data",
+    "text": "Topics\n\nCleaning a messy line list: clean_names(), fixing bad values\nParsing dates with lubridate: ymd(), mdy(), dmy()\nDate parts and days between events\nWeekly counts with floor_date() and the epidemic curve\nMissing data: how much, and what to do\nEthics: privacy and de-identification of health data",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3117,7 +3064,7 @@
     "href": "weeks/week-07.html#learning-objectives",
     "title": "Week 7: Dates with lubridate & cleaning a line list",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week or month and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nParse text into real dates and pull out date parts\nCompute intervals in days (e.g., onset to hospitalization)\nCount cases by week and draw an epidemic curve\nDescribe how much data is missing and handle it deliberately\nExplain why de-identified data can still put people at risk",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3141,7 +3088,7 @@
     "href": "weeks/week-07.html#further-reading-the-epidemiologist-r-handbook",
     "title": "Week 7: Dates with lubridate & cleaning a line list",
     "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nWorking with dates\nEpidemic curves\nMissing data\nImport and export\nFactors",
+    "text": "Further reading: The Epidemiologist R Handbook\n\nWorking with dates\nEpidemic curves\nMissing data",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3153,7 +3100,7 @@
     "href": "weeks/week-07.html#adapted-from-data-science-in-a-box",
     "title": "Week 7: Dates with lubridate & cleaning a line list",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu2-d10-data-types\nu2-d11-data-classes\nu2-d12-data-import\nu2-d13-data-recode\nu3-d02-privacy",
+    "text": "Adapted from Data Science in a Box\n\nu2-d10-data-types\nu2-d12-data-import\nu3-d02-privacy",
     "crumbs": [
       "Home",
       "Weeks",
@@ -3163,205 +3110,217 @@
   {
     "objectID": "weeks/week-09.html",
     "href": "weeks/week-09.html",
-    "title": "Week 9: Study design, confounding & Simpson’s paradox",
+    "title": "Week 9: Qualitative data in R: analyzing text",
     "section": "",
-    "text": "Making rigorous conclusions\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 08)",
+    "text": "Exploring data\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 08)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 09: Study design, confounding & Simpson's paradox"
+      "Week 09: Qualitative data in R: analyzing text"
     ]
   },
   {
     "objectID": "weeks/week-09.html#topics",
     "href": "weeks/week-09.html#topics",
-    "title": "Week 9: Study design, confounding & Simpson’s paradox",
+    "title": "Week 9: Qualitative data in R: analyzing text",
     "section": "Topics",
-    "text": "Topics\n\nObservational studies vs. experiments\nConfounding variables\nSimpson’s paradox\nCorrelation is not causation",
+    "text": "Topics\n\nWhat R can and can’t do for qualitative research\nTurning text into words: tidytext and unnest_tokens()\nStop words and word counts\nComparing words across groups or documents\nDictionary-based sentiment\nCoding open-ended responses with a codebook: str_detect() + case_when()\nEthics: consent and quoting participants",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 09: Study design, confounding & Simpson's paradox"
+      "Week 09: Qualitative data in R: analyzing text"
     ]
   },
   {
     "objectID": "weeks/week-09.html#learning-objectives",
     "href": "weeks/week-09.html#learning-objectives",
-    "title": "Week 9: Study design, confounding & Simpson’s paradox",
+    "title": "Week 9: Qualitative data in R: analyzing text",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nClassify a study as observational or experimental\nIdentify a potential confounder in a public health question\nShow Simpson’s paradox with a grouped summary",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nExplain how computer-assisted text analysis differs from interpretive qualitative analysis\nTokenize text and count the most common words, without stop words\nCompare word use between two groups or documents\nApply a simple codebook to open-ended responses and count themes",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 09: Study design, confounding & Simpson's paradox"
+      "Week 09: Qualitative data in R: analyzing text"
     ]
   },
   {
     "objectID": "weeks/week-09.html#data",
     "href": "weeks/week-09.html#data",
-    "title": "Week 9: Study design, confounding & Simpson’s paradox",
+    "title": "Week 9: Qualitative data in R: analyzing text",
     "section": "Data",
-    "text": "Data\nWhickham smoking & mortality (mosaicData::Whickham)",
+    "text": "Data\nU.S. Surgeon General advisories (public-domain text); anonymous open-ended course survey responses",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 09: Study design, confounding & Simpson's paradox"
+      "Week 09: Qualitative data in R: analyzing text"
     ]
   },
   {
     "objectID": "weeks/week-09.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-09.html#adapted-from-data-science-in-a-box",
-    "title": "Week 9: Study design, confounding & Simpson’s paradox",
+    "title": "Week 9: Qualitative data in R: analyzing text",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu2-d15-studies-confounding\nu2-d16-simpsons-paradox",
+    "text": "Adapted from Data Science in a Box\n\nu5-d01-text-analysis\nu5-d02-comparing-texts",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 09: Study design, confounding & Simpson's paradox"
+      "Week 09: Qualitative data in R: analyzing text"
     ]
   },
   {
     "objectID": "weeks/week-11.html",
     "href": "weeks/week-11.html",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "",
     "text": "Making rigorous conclusions\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 10)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-11.html#topics",
     "href": "weeks/week-11.html#topics",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Topics",
-    "text": "Topics\n\nThe language of models\nFitting a simple linear regression\nInterpreting slope and intercept\nResiduals and R-squared",
+    "text": "Topics\n\nDescriptive ‘Table 1’ with gtsummary\nCorrelation between two numeric variables\nComparing two group means: the t-test\nComparing proportions: the chi-square test\nReporting a result in one sentence",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-11.html#learning-objectives",
     "href": "weeks/week-11.html#learning-objectives",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nFit a model with lm() and interpret its coefficients\nVisualize the fitted line and residuals\nExplain what R-squared does and does not tell you",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nBuild a Table 1 stratified by a grouping variable\nChoose a test that matches the variable types\nRun and interpret cor.test(), t.test(), chisq.test()\nReport results with an estimate, CI, and p-value",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-11.html#data",
     "href": "weeks/week-11.html#data",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Data",
-    "text": "Data\nNHANES: systolic BP ~ age",
+    "text": "Data\nNHANES: blood pressure by sex, smoking x diabetes, BMI vs. BP",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
+    ]
+  },
+  {
+    "objectID": "weeks/week-11.html#project",
+    "href": "weeks/week-11.html#project",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
+    "section": "Project",
+    "text": "Project\nProject data analysis checkpoint",
+    "crumbs": [
+      "Home",
+      "Weeks",
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-11.html#further-reading-the-epidemiologist-r-handbook",
     "href": "weeks/week-11.html#further-reading-the-epidemiologist-r-handbook",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Further reading: The Epidemiologist R Handbook",
-    "text": "Further reading: The Epidemiologist R Handbook\n\nUnivariate and multivariable regression",
+    "text": "Further reading: The Epidemiologist R Handbook\n\nDescriptive tables\nSimple statistical tests",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-11.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-11.html#adapted-from-data-science-in-a-box",
-    "title": "Week 11: Linear regression I",
+    "title": "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu4-d01-language-of-models\nu4-d02-fitting-interpreting-models\nu4-d03-modeling-nonlinear-relationships",
+    "text": "Adapted from Data Science in a Box\n\nu4-d12-hypothesis-testing\nu4-d13-inference-overview",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 11: Linear regression I"
+      "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
     ]
   },
   {
     "objectID": "weeks/week-13.html",
     "href": "weeks/week-13.html",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "",
     "text": "Making rigorous conclusions\nSlides ↗\nLab\nCheat sheet\nAssignment (HW 12)",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "weeks/week-13.html#topics",
     "href": "weeks/week-13.html#topics",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "Topics",
-    "text": "Topics\n\nBinary outcomes and log odds\nFitting glm(family = binomial)\nCrude and adjusted odds ratios\nTrain/test splits and cross-validation\nEthics: algorithmic bias in health prediction",
+    "text": "Topics\n\nYes/no outcomes and odds\nFitting glm(family = binomial)\nOdds ratios with confidence intervals\nCrude vs. adjusted odds ratios\nEthics: algorithmic bias in health prediction",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "weeks/week-13.html#learning-objectives",
     "href": "weeks/week-13.html#learning-objectives",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "Learning objectives",
-    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nFit a logistic regression and report odds ratios with CIs\nPresent crude and adjusted ORs side by side\nEvaluate predictions on held-out data\nDescribe how a prediction model can treat groups unfairly",
+    "text": "Learning objectives\nBy the end of this module you should be able to:\n\nFit a logistic regression and report odds ratios with CIs\nInterpret an odds ratio in a sentence\nPresent crude and adjusted ORs side by side\nDescribe how a prediction model can treat groups unfairly",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "weeks/week-13.html#data",
     "href": "weeks/week-13.html#data",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "Data",
     "text": "Data\nNHANES: diabetes ~ age + BMI + physical activity",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "weeks/week-13.html#further-reading-the-epidemiologist-r-handbook",
     "href": "weeks/week-13.html#further-reading-the-epidemiologist-r-handbook",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "Further reading: The Epidemiologist R Handbook",
     "text": "Further reading: The Epidemiologist R Handbook\n\nUnivariate and multivariable regression",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   },
   {
     "objectID": "weeks/week-13.html#adapted-from-data-science-in-a-box",
     "href": "weeks/week-13.html#adapted-from-data-science-in-a-box",
-    "title": "Week 13: Logistic regression & model validation",
+    "title": "Week 13: Logistic regression: odds ratios",
     "section": "Adapted from Data Science in a Box",
-    "text": "Adapted from Data Science in a Box\n\nu4-d06-logistic-reg\nu4-d07-prediction-overfitting\nu4-d09-cross-validation\nu3-d03-algorithmic-bias\nae-09-feat-eng-cv",
+    "text": "Adapted from Data Science in a Box\n\nu4-d06-logistic-reg\nu3-d03-algorithmic-bias",
     "crumbs": [
       "Home",
       "Weeks",
-      "Week 13: Logistic regression & model validation"
+      "Week 13: Logistic regression: odds ratios"
     ]
   }
 ]
