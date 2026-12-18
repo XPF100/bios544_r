@@ -9,10 +9,9 @@ $font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 
 #title-block-header, .print-note-old { display: none; }
 
-.cs { --accent: #012169; --accent-soft: #e8ecf5; --new: #f2a900;
+// All cheat sheets share one colour: Emory Medium Blue (#0033a0)
+.cs { --accent: #0033a0; --accent-soft: #e6ebf6; --new: #f2a900;
   font-size: .86rem; line-height: 1.3; color: #222; }
-.cs-ggplot { --accent: #007dba; --accent-soft: #e6f2f8; }
-.cs-dplyr  { --accent: #0033a0; --accent-soft: #e6ebf6; }
 .cs code, .cs pre { font-family: "Source Code Pro", Menlo, Consolas, monospace; }
 
 // ---------- Title band ----------
