@@ -9,15 +9,15 @@ $font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 
 #title-block-header, .print-note-old { display: none; }
 
-.cs { --accent: #35618f; --accent-soft: #e4ecf5; --new: #f0a202;
+.cs { --accent: #012169; --accent-soft: #e8ecf5; --new: #f2a900;
   font-size: .86rem; line-height: 1.3; color: #222; }
-.cs-ggplot { --accent: #2a7f78; --accent-soft: #e1f1ef; }
-.cs-dplyr  { --accent: #4b5fa8; --accent-soft: #e7eaf6; }
+.cs-ggplot { --accent: #007dba; --accent-soft: #e6f2f8; }
+.cs-dplyr  { --accent: #0033a0; --accent-soft: #e6ebf6; }
 .cs code, .cs pre { font-family: "Source Code Pro", Menlo, Consolas, monospace; }
 
 // ---------- Title band ----------
 .cs-head { display: flex; gap: 1rem; align-items: center; background: var(--accent); color: #fff;
-  border-radius: 6px; padding: .55rem 1rem; margin: 0 0 .6rem; }
+  border-radius: 6px; padding: .55rem 1rem; margin: 0 0 .6rem; border-bottom: 5px solid #f2a900; }
 .cs-head .hex { flex: none; width: 58px; height: 66px; background: #fff; color: var(--accent);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   display: grid; place-items: center; font-weight: 900; font-size: .8rem; text-align: center; line-height: 1.05; }
@@ -63,13 +63,13 @@ $font-family-sans-serif: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
 .mt b { display: block; width: 9px; height: 6px; background: #c9d1db; }
 .mt b.h { background: var(--accent); }
 .mt b.n { background: var(--new); }
-.mt b.g1 { background: #8fb3d9; } .mt b.g2 { background: #e9a07a; } .mt b.g3 { background: #9ccc9c; }
+.mt b.g1 { background: #7fbadd; } .mt b.g2 { background: #f2a900; } .mt b.g3 { background: #84754e; }
 .mt b.s1 { background: #dfe5ec; } .mt b.s2 { background: #b7c3d1; } .mt b.s3 { background: #8698ae; } .mt b.s4 { background: #56677d; }
 .mt b.x { background: transparent; }
 svg.geo { width: 46px; height: 30px; flex: none; }
 svg.geo .ax { stroke: #888; stroke-width: 1; fill: none; }
 svg.geo .fl { fill: var(--accent); }
-svg.geo .fl2 { fill: #a9d6cf; }
+svg.geo .fl2 { fill: #f2c75c; }
 svg.geo .pt { fill: var(--accent); opacity: .75; }
 svg.geo .st { stroke: var(--accent); stroke-width: 1.6; fill: none; }
 .geo-row { display: flex; gap: .45rem; align-items: center; margin: 0 0 .3rem; }

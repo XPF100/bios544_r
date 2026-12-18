@@ -1,22 +1,30 @@
 /*-- scss:defaults --*/
-// Lesson look modelled on the Carpentries Workbench layout:
-// dark header bar, clean white page, readable sans-serif, coloured lesson boxes.
+// Emory University / Rollins School of Public Health palette (brand.emory.edu):
+// Emory Blue #012169, Dark Blue #0c2340, Medium Blue #0033a0, Light Blue #007dba,
+// Yellow #f2a900, Gold #b58500, Metallic Gold #84754e, Cyan #00aeef.
+$emory-blue: #012169; $emory-dark: #0c2340; $emory-medium: #0033a0; $emory-light: #007dba;
+$emory-yellow: #f2a900; $emory-gold: #b58500; $emory-metallic: #84754e; $emory-cyan: #00aeef;
+$callout-color-tip: $emory-light;
+$callout-color-note: $emory-medium;
+$callout-color-important: $emory-blue;
+$callout-color-caution: $emory-gold;
+$callout-color-warning: $emory-gold;
 
 $font-family-sans-serif: "Mulish", "Helvetica Neue", Arial, sans-serif;
 $font-family-monospace: "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
 $font-size-base: 1.05rem;
 $line-height-base: 1.65;
 
-$body-color: #383838;
-$link-color: #0f5cad;
-$primary: #0f5cad;
+$body-color: #26303d;
+$link-color: $emory-medium;
+$primary: $emory-blue;
 
-$navbar-bg: #383838;
+$navbar-bg: $emory-blue;
 $navbar-fg: #ffffff;
 $navbar-hl: #ffffff;
 
-$sidebar-bg: #f4f5f7;
-$footer-bg: #383838;
+$sidebar-bg: #f3f5f9;
+$footer-bg: $emory-dark;
 $footer-fg: #e9e9e9;
 
 $code-color: #8a2b5c;
@@ -26,11 +34,11 @@ $code-block-bg: #f6f7f9;
 @import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap");
 
 // ---------- Header, title, sidebar ----------
-.navbar { border-bottom: 5px solid #ffc700; }
+.navbar { border-bottom: 5px solid $emory-yellow; }
 .navbar-title { font-weight: 800; letter-spacing: 0.01em; }
-.navbar .nav-link { font-weight: 600; &:hover { color: #ffc700 !important; } }
+.navbar .nav-link { font-weight: 600; &:hover { color: $emory-yellow !important; } }
 
-h1, h2, h3, h4 { font-weight: 800; color: #262626; }
+h1, h2, h3, h4 { font-weight: 800; color: $emory-dark; }
 h2 { margin-top: 2.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e3e5e8; }
 
 #title-block-header .title { font-size: 2.2rem; }
@@ -45,20 +53,28 @@ h2 { margin-top: 2.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e3e5
   font-weight: 600;
 }
 
-#quarto-sidebar { border-right: 1px solid #e3e5e8; }
-.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
-  text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: #6b6b6b;
+// ---------- Sidebar: one block per week, Cheat sheet / Lecture / Lab under it ----------
+#quarto-sidebar { border-right: 1px solid #dde3ee; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section { margin: 0 0 .9rem; }
+.sidebar-item-section > .sidebar-item-container {
+  background: $emory-blue; border-radius: .35rem; padding: .35rem .6rem; margin-bottom: .25rem;
+  border-left: 5px solid $emory-yellow;
+  .sidebar-item-text, .sidebar-item-toggle, .sidebar-item-toggle i, a { color: #fff !important; }
 }
-.sidebar-link.active {
-  font-weight: 700;
-  color: #262626 !important;
-  border-left: 4px solid #ffc700;
-  padding-left: 0.5rem;
-  margin-left: -0.75rem;
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  font-size: 0.86rem; font-weight: 800; letter-spacing: .01em; line-height: 1.25;
+}
+.sidebar-section .sidebar-item .sidebar-link {
+  padding: .22rem .5rem .22rem .6rem; margin-left: .35rem; border-radius: .3rem;
+  color: $emory-dark; font-weight: 600; font-size: .92rem;
+  border-left: 3px solid transparent;
+  &:hover { background: #e6edf7; color: $emory-blue; }
+  i.bi { color: $emory-light; margin-right: .35rem; }
+}
+.sidebar-link.active, .sidebar-section .sidebar-item .sidebar-link.active {
+  font-weight: 800; color: $emory-blue !important; background: #fff4d6;
+  border-left: 3px solid $emory-yellow;
+  i.bi { color: $emory-gold; }
 }
 
 // Previous / next episode buttons at the bottom of each page
@@ -68,15 +84,15 @@ h2 { margin-top: 2.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e3e5
   .nav-page a {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border: 2px solid #383838;
+    border: 2px solid $emory-blue;
     border-radius: 0.4rem;
     font-weight: 700;
-    color: #383838;
-    &:hover { background: #383838; color: #fff; }
+    color: $emory-blue;
+    &:hover { background: $emory-blue; color: #fff; }
   }
 }
 
-.nav-footer { color: $footer-fg; a { color: #ffd84d; } }
+.nav-footer { color: $footer-fg; a { color: $emory-yellow; } }
 
 div.sourceCode { border: 1px solid #e3e5e8; border-radius: 0.4rem; }
 pre.sourceCode code { font-size: 0.9rem; }
@@ -108,11 +124,11 @@ div.cell-output pre {
   }
 }
 
-.callout.overview  { @include lesson-box(#2b6cb0, #e8f0fa, "🧭"); }
-.callout.challenge { @include lesson-box(#e0a800, #fff6d6, "✏️"); }
-.callout.keypoints { @include lesson-box(#2f855a, #e6f4ec, "🔑"); }
+.callout.overview  { @include lesson-box($emory-light, #e6f2f8, "🧭"); }
+.callout.challenge { @include lesson-box($emory-yellow, #fff6dc, "✏️"); }
+.callout.keypoints { @include lesson-box($emory-blue, #e8ecf5, "🔑"); }
 .callout.caution   { @include lesson-box(#c53030, #fdecec, "⚠️"); }
-.callout.callout-box { @include lesson-box(#6b46c1, #f1ecfb, "💡"); }
+.callout.callout-box { @include lesson-box($emory-metallic, #f4f1ea, "💡"); }
 
 // Solution: a quieter grey drop-down nested inside a challenge
 .callout.solution {
@@ -139,7 +155,7 @@ div.cell-output pre {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #2b6cb0;
+    color: $emory-light;
     border: none;
   }
   ul { margin-bottom: 0; padding-left: 1.1rem; }
@@ -150,9 +166,9 @@ div.cell-output pre {
 .hero {
   padding: 1.5rem 1.75rem;
   border-radius: 0.5rem;
-  background: #383838;
+  background: $emory-blue;
   color: #fff;
-  border-bottom: 5px solid #ffc700;
+  border-bottom: 5px solid $emory-yellow;
   margin-bottom: 1.5rem;
   p.lead { font-size: 1.2rem; margin-bottom: 0; }
 }
@@ -178,18 +194,18 @@ code, pre, kbd, samp, .sourceCode, div.sourceCode, pre.sourceCode, code span {
 // ================= BIOS 544 additions =================
 
 // "Use:" boxes: the exact column names / values to type
-.use-box { background: #eef3fb; border-left: 4px solid #0f5cad; border-radius: 4px;
+.use-box { background: #eef3fb; border-left: 4px solid $emory-medium; border-radius: 4px;
   padding: .45rem .9rem; margin: .5rem 0 1rem; font-size: .95rem;
   p, ul { margin-bottom: 0; } }
 
 // Instructor notes in the live lesson (collapsed by default)
-.callout.instructor { @include lesson-box(#4a5568, #edf0f4, "🎤"); }
+.callout.instructor { @include lesson-box($emory-dark, #edf0f4, "🎤"); }
 // "Ask the room" prompts during the demo
-.callout.ask { @include lesson-box(#d53f8c, #fdeaf3, "🙋"); }
+.callout.ask { @include lesson-box($emory-cyan, #e5f7fd, "🙋"); }
 
 // Weekly rhythm cards on the home page
 .rhythm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
-.rhythm > div { border: 1px solid #e3e5e8; border-top: 6px solid #ffc700; border-radius: .4rem; padding: .9rem 1rem; background: #fff; }
+.rhythm > div { border: 1px solid #e3e5e8; border-top: 6px solid $emory-yellow; border-radius: .4rem; padding: .9rem 1rem; background: #fff; }
 .rhythm h4 { margin: 0 0 .25rem; font-size: 1.05rem; border: none; }
 .rhythm .when { font-size: .85rem; font-weight: 700; color: #6b6b6b; }
 .rhythm p { margin: .4rem 0 0; font-size: .95rem; }

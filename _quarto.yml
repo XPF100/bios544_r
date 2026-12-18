@@ -30,26 +30,35 @@ website:
       - section: "Week 1: Meet R, RStudio & Quarto"
         contents:
           - text: "Cheat sheet"
+            icon: file-earmark-text
             href: cheatsheets/r-toolkit.qmd
           - text: "Lecture"
+            icon: play-btn
             href: lessons/r-toolkit.qmd
           - text: "Lab"
+            icon: laptop
             href: exercises/r-toolkit.qmd
       - section: "Week 2: Visualizing data with ggplot2"
         contents:
           - text: "Cheat sheet"
+            icon: file-earmark-text
             href: cheatsheets/ggplot-grammar.qmd
           - text: "Lecture"
+            icon: play-btn
             href: lessons/ggplot-grammar.qmd
           - text: "Lab"
+            icon: laptop
             href: exercises/ggplot-grammar.qmd
       - section: "Week 3: Wrangling data with dplyr"
         contents:
           - text: "Cheat sheet"
+            icon: file-earmark-text
             href: cheatsheets/dplyr-basics.qmd
           - text: "Lecture"
+            icon: play-btn
             href: lessons/dplyr-basics.qmd
           - text: "Lab"
+            icon: laptop
             href: exercises/dplyr-basics.qmd
   page-footer:
     left: "Lesson design inspired by The Carpentries teaching model. Adapted in part from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0)."
