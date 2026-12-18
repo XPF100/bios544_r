@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Visualizing data with ggplot2"
+title: "Lab: Visualizing data with ggplot2"
 author: "YOUR NAME HERE"
 date: today
 format:

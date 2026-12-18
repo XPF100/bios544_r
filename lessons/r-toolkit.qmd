@@ -1,5 +1,5 @@
 ---
-title: "Live lesson: Meet R, RStudio & Quarto"
+title: "Lecture: Meet R, RStudio & Quarto"
 subtitle: "60 minutes · instructor-led, run in the browser"
 format: live-html
 engine: knitr
@@ -294,4 +294,4 @@ Deliberately break something before rendering, e.g. type `mean(nhanes$Age)` with
 - Work inside an RStudio Project so R can always find your files.
 :::
 
-**Now:** open the [exercises](../exercises/r-toolkit.qmd), set up your project and start. Use the rest of class to get as far as you can while help is in the room.
+**Now:** open the [lab](../exercises/r-toolkit.qmd), set up your project and start. Use the rest of class to get as far as you can while help is in the room.

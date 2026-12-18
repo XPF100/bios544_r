@@ -1,5 +1,5 @@
 ---
-title: "Live lesson: Wrangling data with dplyr"
+title: "Lecture: Wrangling data with dplyr"
 subtitle: "60 minutes · instructor-led, run in the browser"
 format: live-html
 engine: knitr
@@ -268,4 +268,4 @@ Pipes (`|>`) join data steps; `+` joins plot layers.
 - Save changes with `<-`, or they disappear.
 :::
 
-**Now:** open the [exercises](../exercises/dplyr-basics.qmd) and start in RStudio.
+**Now:** open the [lab](../exercises/dplyr-basics.qmd) and start in RStudio.

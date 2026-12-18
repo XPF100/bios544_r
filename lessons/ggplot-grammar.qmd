@@ -1,5 +1,5 @@
 ---
-title: "Live lesson: Visualizing data with ggplot2"
+title: "Lecture: Visualizing data with ggplot2"
 subtitle: "60 minutes · instructor-led, run in the browser"
 format: live-html
 engine: knitr
@@ -271,4 +271,4 @@ ggplot(nhanes_adults, aes(x = Age, y = BPSysAve, color = Gender)) +
 - Label everything; a title should say what the reader should see.
 :::
 
-**Now:** open the [exercises](../exercises/ggplot-grammar.qmd) and start in RStudio.
+**Now:** open the [lab](../exercises/ggplot-grammar.qmd) and start in RStudio.

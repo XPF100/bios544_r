@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Wrangling data with dplyr"
+title: "Lab: Wrangling data with dplyr"
 subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
 ---
 

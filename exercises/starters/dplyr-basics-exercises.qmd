@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Wrangling data with dplyr"
+title: "Lab: Wrangling data with dplyr"
 author: "YOUR NAME HERE"
 date: today
 format:

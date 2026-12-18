@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Meet R, RStudio & Quarto"
+title: "Lab: Meet R, RStudio & Quarto"
 subtitle: "About 90 minutes · RStudio · 10 points · upload to Canvas"
 ---
 

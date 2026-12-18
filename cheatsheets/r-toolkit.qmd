@@ -140,7 +140,7 @@ Quotes to install, no quotes to load. Never put `install.packages()` in a `.qmd`
 
 :::: {.cs-sec}
 ### This week's data: NHANES
-The **National Health and Nutrition Examination Survey** measures the health of people in the US through CDC interviews and exams. The `NHANES` package has **10,000 records** from 2009–2012, 76 columns.
+The **National Health and Nutrition Examination Survey** measures the health of people in the US through CDC interviews and exams. The `NHANES` package has **10,000 records** from 2009–2012, 77 columns.
 
 ::: {.cs-note}
 A teaching version: no survey weights, and some people appear twice, so its numbers are **not** national estimates.

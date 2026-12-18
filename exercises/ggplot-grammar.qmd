@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Visualizing data with ggplot2"
+title: "Lab: Visualizing data with ggplot2"
 subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
 ---
 

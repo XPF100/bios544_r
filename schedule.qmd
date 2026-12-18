@@ -4,7 +4,7 @@ page-layout: full
 toc: false
 ---
 
-Every week has the same three pieces: a **cheat sheet** to read the week before, a **60-minute live lesson** in class, and **exercises** (about 90 minutes) done in RStudio and uploaded to Canvas. Exercises are started in class and finished before the next session.
+Every week has the same three pieces: a **cheat sheet** to read the week before, a **60-minute lecture** (live lesson) in class, and a **lab** (about 90 minutes of exercises) done in RStudio and uploaded to Canvas. Exercises are started in class and finished before the next session.
 
 Weeks 1–3 are built; the rest are planned topics. <span class="tag tag-moved">moved</span> marks a module that changed position from the previous plan.
 

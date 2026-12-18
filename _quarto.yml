@@ -27,32 +27,29 @@ website:
   sidebar:
     style: docked
     contents:
-      - index.qmd
-      - schedule.qmd
-      - setup.qmd
       - section: "Week 1: Meet R, RStudio & Quarto"
         contents:
-          - text: "Before class: cheat sheet"
+          - text: "Cheat sheet"
             href: cheatsheets/r-toolkit.qmd
-          - text: "In class: live lesson"
+          - text: "Lecture"
             href: lessons/r-toolkit.qmd
-          - text: "After the lesson: exercises"
+          - text: "Lab"
             href: exercises/r-toolkit.qmd
       - section: "Week 2: Visualizing data with ggplot2"
         contents:
-          - text: "Before class: cheat sheet"
+          - text: "Cheat sheet"
             href: cheatsheets/ggplot-grammar.qmd
-          - text: "In class: live lesson"
+          - text: "Lecture"
             href: lessons/ggplot-grammar.qmd
-          - text: "After the lesson: exercises"
+          - text: "Lab"
             href: exercises/ggplot-grammar.qmd
       - section: "Week 3: Wrangling data with dplyr"
         contents:
-          - text: "Before class: cheat sheet"
+          - text: "Cheat sheet"
             href: cheatsheets/dplyr-basics.qmd
-          - text: "In class: live lesson"
+          - text: "Lecture"
             href: lessons/dplyr-basics.qmd
-          - text: "After the lesson: exercises"
+          - text: "Lab"
             href: exercises/dplyr-basics.qmd
   page-footer:
     left: "Lesson design inspired by The Carpentries teaching model. Adapted in part from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0)."

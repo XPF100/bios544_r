@@ -1,5 +1,5 @@
 ---
-title: "Exercises: Meet R, RStudio & Quarto"
+title: "Lab: Meet R, RStudio & Quarto"
 author: "YOUR NAME HERE"
 date: today
 format:

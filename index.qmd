@@ -21,7 +21,7 @@ A one- to two-page sheet that introduces next week's **data, packages, functions
 ::: {}
 <span class="when">In class · 60 min</span>
 
-#### 2. Live lesson
+#### 2. Lecture (live lesson)
 
 The instructor runs the code live in the browser (webR) and explains each step. Nothing to install: open the lesson page and follow along, edit the code, try the quick **Your turn** prompts.
 :::
@@ -29,7 +29,7 @@ The instructor runs the code live in the browser (webR) and explains each step. 
 ::: {}
 <span class="when">Rest of class + after · about 90 min</span>
 
-#### 3. Exercises in RStudio
+#### 3. Lab (exercises in RStudio)
 
 Download the starter `.qmd`, work through it in **your own RStudio Project**, render it, and upload the `.html` and `.qmd` to **Canvas**. You start in class with help on hand and finish on your own.
 :::
