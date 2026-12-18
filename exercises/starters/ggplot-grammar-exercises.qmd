@@ -1,0 +1,155 @@
+---
+title: "Exercises: Visualizing data with ggplot2"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(NHANES)
+
+# Adults only, one row per person. Run as-is: these dplyr steps are next week's topic.
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+## Part 1: Building plots
+
+### 1. How is BMI distributed?
+
+Make a **histogram** of `BMI` with `binwidth = 2`. Then make a second one with `binwidth = 0.5`.
+
+```{r}
+
+```
+
+*Describe the shape of the distribution: where is the peak, and is it symmetric or does it have a long tail to one side? Which bin width shows the shape better?*
+
+**Your answer:**
+
+### 2. Does blood pressure go up with BMI?
+
+Make a **scatterplot** with `BMI` on the x-axis and `BPSysAve` on the y-axis. Use `alpha = 0.2` so overlapping points are visible, and add a `geom_smooth()` layer.
+
+```{r}
+
+```
+
+*In one or two sentences, describe the relationship.*
+
+**Your answer:**
+
+### 3. Colour by a group
+
+Copy your plot from question 2 and **map** `color` to `Gender`.
+
+```{r}
+
+```
+
+*Does the relationship look different for females and males?*
+
+**Your answer:**
+
+### 4. Mapping vs. setting
+
+Run the code below. It's supposed to draw all the points in dark red, but it doesn't. Fix it in the second chunk.
+
+```{r}
+ggplot(nhanes_adults, aes(x = BMI, y = BPSysAve, color = "darkred")) +
+  geom_point(alpha = 0.2)
+```
+
+```{r}
+
+```
+
+*In one sentence: why didn't the first version work?*
+
+**Your answer:**
+
+## Part 2: Comparing groups
+
+### 5. Sleep and physical activity
+
+Make a **boxplot** of `SleepHrsNight` (y-axis) for each value of `PhysActive` (x-axis).
+
+```{r}
+
+```
+
+*Compare the medians and the spread of the two groups.*
+
+**Your answer:**
+
+### 6. Self-rated health
+
+a. Make a **bar chart** of `HealthGen`.
+
+b. Make a second bar chart of `HealthGen` with `fill = Diabetes` and `position = "fill"`.
+
+```{r}
+
+```
+
+*In plot b, how does the share of people with diabetes change from `"Excellent"` to `"Poor"` health? What does the y-axis show now: counts or proportions?*
+
+**Your answer:**
+
+### 7. Facets
+
+Make a histogram of `Age` (`binwidth = 5`), with one panel for each value of `Race1` using `facet_wrap()`.
+
+```{r}
+
+```
+
+*Which group's ages look youngest? Why might the age make-up of a group matter when you compare its health with other groups?*
+
+**Your answer:**
+
+## Part 3: Polish and debug
+
+### 8. A plot for a report
+
+Choose **any one** plot from questions 2–7 and make it presentation-ready:
+
+- a title that **states the finding** (not just "BMI vs. blood pressure")
+- clear axis labels with units, and a legend title if there's a legend
+- the caption `"Source: NHANES 2009-2012 teaching data"`
+- `theme_minimal()` (or another theme you like)
+
+```{r}
+
+```
+
+### 9. Fix the code
+
+This code has **three** mistakes. It's shown as plain text (not a code chunk) so your document still renders. Copy it into the empty chunk below, fix it so it draws a scatterplot of `Age` vs. `BPSysAve` coloured by `Diabetes`, and run it.
+
+```r
+ggplot(nhanes_adults, aes(x = age, y = BPSysAve, color = Diabetes))
+  + geom_point(alpha = 0.2) |>
+  labs(title = "Blood pressure by age")
+```
+
+```{r}
+
+```
+
+*List the three mistakes you fixed.*
+
+**Your answer:**
+
+## Reflection
+
+### 10.
+
+*Which one of your plots would you show to a local health department, and what is the single message you'd want them to take from it?*
+
+**Your answer:**

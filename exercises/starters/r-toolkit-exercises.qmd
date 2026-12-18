@@ -1,0 +1,126 @@
+---
+title: "Exercises: Meet R, RStudio & Quarto"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(NHANES)
+```
+
+## Part B: R building blocks
+
+### 1. A BMI calculation
+
+A person weighs **68 kg** and is **1.62 m** tall. Store the weight in an object called `weight_kg` and the height in `height_m`. Then calculate BMI = weight (kg) ÷ height (m)² and store it in `bmi`. Print `bmi`, rounded to 1 decimal place with `round()`.
+
+```{r}
+
+```
+
+### 2. A vector of blood pressures
+
+Here are systolic blood pressures (mmHg) for eight clinic patients: 118, 135, 142, 121, 160, 128, 115, 149. Use `c()` to store them in an object called `sbp`, then find the **mean**, the **lowest** value and the **highest** value.
+
+```{r}
+
+```
+
+### 3. Counting with TRUE and FALSE
+
+A systolic pressure of 140 mmHg or more is often used to flag high blood pressure. Using `sbp`:
+
+a. How many patients have a systolic pressure of 140 or more? (Use `sum()`.)
+
+b. What **proportion** do? (Use `mean()`.)
+
+```{r}
+
+```
+
+### 4. Missing values
+
+The ninth patient's pressure wasn't recorded. Run the first line as given, then find the mean of `sbp9` so that the result is a number, not `NA`.
+
+```{r}
+sbp9 <- c(118, 135, 142, 121, 160, 128, 115, 149, NA)
+
+```
+
+*In one sentence: what does `na.rm = TRUE` do?*
+
+**Your answer:**
+
+## Part C: Meet NHANES
+
+### 5. First look
+
+Use `skim()` on `NHANES`, then use `nrow()` and `ncol()`.
+
+```{r}
+
+```
+
+*How many rows and columns does NHANES have? Name one column that is numeric and one that is a factor (a category). Which column in the skim output has the most missing values?*
+
+**Your answer:**
+
+### 6. Age
+
+Find the mean and the median of `Age`. (Use `$`.)
+
+```{r}
+
+```
+
+*Ages above 80 are recorded as 80. Does that make the mean you found a little too high or a little too low? Why?*
+
+**Your answer:**
+
+### 7. Blood pressure
+
+Use `summary()` on `BPSysAve`.
+
+```{r}
+
+```
+
+*How many values are missing (the `NA's` entry)? Give one reason a blood pressure might be missing in a survey like this.*
+
+**Your answer:**
+
+### 8. Diabetes
+
+a. Use `table()` to count the `"No"` and `"Yes"` answers in `Diabetes`.
+
+b. Use `sum(is.na(...))` to count how many people have no answer for `Diabetes`.
+
+```{r}
+
+```
+
+*Write one sentence reporting how many people said Yes out of everyone who answered.*
+
+**Your answer:**
+
+### 9. Your own question
+
+Pick **one** of these columns: `SleepHrsNight`, `BMI`, `PhysActive`, `SmokeNow`. Use the right function to summarize it (`mean()`/`summary()` for a number, `table()` for a category).
+
+```{r}
+
+```
+
+*What did you find, in one or two sentences?*
+
+**Your answer:**
+
+## About me
+
+Write two or three sentences here. Make one word **bold**.
