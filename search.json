@@ -4,342 +4,322 @@
     "href": "setup.html",
     "title": "Setup",
     "section": "",
-    "text": "The live lessons run in your web browser, so you can follow them on any computer. The exercises are done in RStudio on your own computer, so you need the following installed.",
-    "crumbs": [
-      "Home",
-      "Setup"
-    ]
+    "text": "The live lessons run in your web browser, so you can follow them on any computer. The exercises are done in RStudio on your own computer, so you need the following installed."
   },
   {
     "objectID": "setup.html#install-r",
     "href": "setup.html#install-r",
     "title": "Setup",
     "section": "1. Install R",
-    "text": "1. Install R\nDownload R from https://cloud.r-project.org and install it with the default options.\n\nMac: choose the installer for your chip (Apple silicon or Intel).\nWindows: choose base, then the download link at the top.",
-    "crumbs": [
-      "Home",
-      "Setup"
-    ]
+    "text": "1. Install R\nDownload R from https://cloud.r-project.org and install it with the default options.\n\nMac: choose the installer for your chip (Apple silicon or Intel).\nWindows: choose base, then the download link at the top."
   },
   {
     "objectID": "setup.html#install-rstudio-desktop",
     "href": "setup.html#install-rstudio-desktop",
     "title": "Setup",
     "section": "2. Install RStudio Desktop",
-    "text": "2. Install RStudio Desktop\nDownload the free RStudio Desktop from https://posit.co/download/rstudio-desktop/ and install it. Always open RStudio (not R) to work.",
-    "crumbs": [
-      "Home",
-      "Setup"
-    ]
+    "text": "2. Install RStudio Desktop\nDownload the free RStudio Desktop from https://posit.co/download/rstudio-desktop/ and install it. Always open RStudio (not R) to work."
   },
   {
     "objectID": "setup.html#install-the-course-packages",
     "href": "setup.html#install-the-course-packages",
     "title": "Setup",
     "section": "3. Install the course packages",
-    "text": "3. Install the course packages\nOpen RStudio, click in the Console (bottom-left pane), paste this line and press Enter:\ninstall.packages(c(\"tidyverse\", \"skimr\", \"NHANES\", \"medicaldata\"))\nIt can take a few minutes. When the &gt; prompt comes back, check that it worked:\nlibrary(tidyverse)\nlibrary(skimr)\nlibrary(NHANES)\nIf you see messages but no line starting with Error, you’re ready.\n\n\n\n\n\n\nCommon problems\n\n\n\n\n“there is no package called …”: the install didn’t finish. Run the install.packages() line again.\nMac asks to install “command line developer tools”: click Install; it’s safe.\nStill stuck? Bring your laptop to the first class 10 minutes early, or post on the Canvas discussion board with a screenshot of the error.",
-    "crumbs": [
-      "Home",
-      "Setup"
-    ]
+    "text": "3. Install the course packages\nOpen RStudio, click in the Console (bottom-left pane), paste this line and press Enter:\ninstall.packages(c(\"tidyverse\", \"skimr\", \"NHANES\", \"medicaldata\"))\nIt can take a few minutes. When the &gt; prompt comes back, check that it worked:\nlibrary(tidyverse)\nlibrary(skimr)\nlibrary(NHANES)\nIf you see messages but no line starting with Error, you’re ready.\n\n\n\n\n\n\nCommon problems\n\n\n\n\n“there is no package called …”: the install didn’t finish. Run the install.packages() line again.\nMac asks to install “command line developer tools”: click Install; it’s safe.\nStill stuck? Bring your laptop to the first class 10 minutes early, or post on the Canvas discussion board with a screenshot of the error."
   },
   {
     "objectID": "setup.html#make-a-folder-for-the-course",
     "href": "setup.html#make-a-folder-for-the-course",
     "title": "Setup",
     "section": "4. Make a folder for the course",
-    "text": "4. Make a folder for the course\nCreate a folder called bios544 somewhere easy to find, such as your Documents folder. In Week 1 you’ll turn it into an RStudio Project, and every week’s exercises go in it.",
-    "crumbs": [
-      "Home",
-      "Setup"
-    ]
+    "text": "4. Make a folder for the course\nCreate a folder called bios544 somewhere easy to find, such as your Documents folder. In Week 1 you’ll turn it into an RStudio Project, and every week’s exercises go in it."
   },
   {
     "objectID": "lessons/r-toolkit.html#welcome-5-min",
     "href": "lessons/r-toolkit.html#welcome-5-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Welcome (5 min)",
     "text": "Welcome (5 min)\nPublic health work runs on data: surveillance counts, survey responses, clinical records. This course teaches you to get answers from data with code so the work is checkable, repeatable and shareable.\nEach week: cheat sheet before class, this live lesson, then exercises in RStudio uploaded to Canvas.\n\n\n\n\n\n\nAsk the room\n\n\n\nWho has used Excel to calculate an average? What would you have to do to redo it next year with new data? Hold that thought: code fixes that.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#r-as-a-calculator-objects-10-min",
     "href": "lessons/r-toolkit.html#r-as-a-calculator-objects-10-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "R as a calculator; objects (10 min)",
     "text": "R as a calculator; objects (10 min)\nR does arithmetic like a calculator:\n\n\n\n\n\n\n\n\nThat’s a BMI: weight (kg) ÷ height (m)². But typing the numbers again every time is error-prone. Instead, store values in objects with the assignment arrow &lt;-:\n\n\n\n\n\n\n\n\nNothing prints when you assign. To see an object, type its name.\n\n\n\n\n\n\nInstructor note\n\n\n\n\n\nChange weight_kg to 70 and run only bmi: it hasn’t changed. Rerun the whole box: now it has. Point: R does exactly what you run, in order. That’s why we keep code in documents, not in our heads.\n\n\n\n\n\n\n\n\n\nYour turn (1 min)\n\n\n\nChange the numbers to a weight of 60 kg and a height of 1.60 m. Is the BMI under 25?",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#functions-and-vectors-10-min",
     "href": "lessons/r-toolkit.html#functions-and-vectors-10-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Functions and vectors (10 min)",
     "text": "Functions and vectors (10 min)\nA function does a job. Its inputs, the arguments, go in parentheses:\n\n\n\n\n\n\n\n\nc() combines values into a vector. Here are the usual hours of sleep for six people:\n\n\n\n\n\n\n\n\nComparisons give TRUE or FALSE for every value. R counts TRUE as 1, so sum() counts them and mean() gives a proportion:\n\n\n\n\n\n\n\n\n\nMissing values\nReal data has gaps. R marks a missing value as NA, and most functions refuse to guess:\n\n\n\n\n\n\n\n\nna.rm = TRUE means “remove the NAs, then calculate”.\n\n\n\n\n\n\nYour turn (2 min)\n\n\n\nWhat proportion of these six people sleep 7 hours or more? Hint: &gt;= and na.rm = TRUE.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note: answer\n\n\n\n\n\nmean(sleep_hrs &gt;= 7, na.rm = TRUE) gives 0.6: 3 of the 5 non-missing values. Ask why the denominator is 5, not 6.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#packages-5-min",
     "href": "lessons/r-toolkit.html#packages-5-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Packages (5 min)",
     "text": "Packages (5 min)\nR comes with basic functions. Packages add more, written by other people. There are two steps, and beginners mix them up all the time:\n\n\n\n\n\n\n\n\nStep\nCode\nHow often\n\n\n\n\nInstall (download)\ninstall.packages(\"NHANES\")\nonce per computer, in the Console\n\n\nLoad (open)\nlibrary(NHANES)\nevery time, at the top of your document\n\n\n\nThink of an app on your phone: you install it once, but you open it every time you use it.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note\n\n\n\n\n\nIn the browser, webR has already installed the packages, so we only load them. Say this out loud: students will need install.packages() once in RStudio for the exercises (they should have done it in Setup).",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#meet-nhanes-15-min",
     "href": "lessons/r-toolkit.html#meet-nhanes-15-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Meet NHANES (15 min)",
     "text": "Meet NHANES (15 min)\nThe National Health and Nutrition Examination Survey interviews and examines people across the US. The NHANES package holds a teaching version with 10,000 records. Start every new dataset with skim() from the skimr package. It summarizes every column at once: its type, how many values are missing, and for numbers the mean, spread and a tiny histogram:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nHow many rows and columns? Which columns are factors (categories) and which are numeric? Which columns have the most missing values (n_missing)? What does the little histogram for Age tell you?\n\n\nHow big is it?\n\n\n\n\n\n\n\n\nPull out one column with $. RStudio and the browser both auto-complete column names after you type $:\n\n\n\n\n\n\n\n\nNow BMI:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nWhy NA? What do we add?\n\n\n\n\n\n\n\n\n\n\nsummary() gives several numbers at once, and table() counts a category:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nYour turn (3 min)\n\n\n\n\nWhat is the average hours of sleep (SleepHrsNight)? Watch out for missing values.\nHow many people answered \"Yes\" to PhysActive?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note: answers\n\n\n\n\n\nmean(NHANES$SleepHrsNight, na.rm = TRUE)\ntable(NHANES$PhysActive)\nPoint out that SleepHrsNight is only asked of people 16 and older, which is why so many values are missing. Missing is not always “bad data”; sometimes it means “not asked”.\n\n\n\n\n\n\n\n\n\nKeep this in mind\n\n\n\nThis version of NHANES has no survey weights and some people appear more than once, so its averages are not estimates for the US population. It’s perfect for learning R, not for publishing.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#switch-to-rstudio-projects-and-quarto-10-min",
     "href": "lessons/r-toolkit.html#switch-to-rstudio-projects-and-quarto-10-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Switch to RStudio: Projects and Quarto (10 min)",
     "text": "Switch to RStudio: Projects and Quarto (10 min)\nThe rest is a demo in RStudio. Watch now; you’ll do these exact steps at the start of the exercises.\n\nMake an RStudio Project. File → New Project → Existing Directory, choose your bios544 folder, click Create Project. The project name now shows in the top-right corner.\nLook at the four panes: Source, Console, Environment, Files.\nOpen a Quarto file. Download this week’s starter .qmd into the project folder and open it from the Files pane.\nRead its three parts: the YAML header between the --- lines, Markdown text, and grey R code chunks.\nRun a chunk with the green ▶ button, then click Render. An .html file appears next to the .qmd: that’s what you upload to Canvas, along with the .qmd.\n\n\n\n\n\n\n\nInstructor note\n\n\n\n\n\nDeliberately break something before rendering, e.g. type mean(nhanes$Age) with a lowercase name. Render fails; show where the error message names the chunk and line. Fix it and render again. Students will hit this in the first ten minutes of the exercises, so showing it now saves a lot of hands in the air.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/r-toolkit.html#wrap-up-5-min",
     "href": "lessons/r-toolkit.html#wrap-up-5-min",
-    "title": "Live lesson: Meet R, RStudio & Quarto",
+    "title": "Lecture: Meet R, RStudio & Quarto",
     "section": "Wrap-up (5 min)",
-    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nR does the work, RStudio is where you type, Quarto mixes text and code into a report.\n&lt;- stores a value in an object; type the object’s name to see it.\nFunctions take arguments in parentheses; na.rm = TRUE skips missing values.\nInstall a package once (Console); load it with library() every time.\nStart every dataset with skim(); use $ to pull out one column.\nWork inside an RStudio Project so R can always find your files.\n\n\n\nNow: open the exercises, set up your project and start. Use the rest of class to get as far as you can while help is in the room.",
+    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nR does the work, RStudio is where you type, Quarto mixes text and code into a report.\n&lt;- stores a value in an object; type the object’s name to see it.\nFunctions take arguments in parentheses; na.rm = TRUE skips missing values.\nInstall a package once (Console); load it with library() every time.\nStart every dataset with skim(); use $ to pull out one column.\nWork inside an RStudio Project so R can always find your files.\n\n\n\nNow: open the lab, set up your project and start. Use the rest of class to get as far as you can while help is in the room.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#the-data-and-what-one-row-is-7-min",
     "href": "lessons/dplyr-basics.html#the-data-and-what-one-row-is-7-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "The data, and what one row is (7 min)",
     "text": "The data, and what one row is (7 min)\ncovid: 15,524 COVID-19 tests from the first 107 days of the pandemic at the Children’s Hospital of Philadelphia.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nIs one row one person or one test? How could we check?\n\n\n\n\n\n\n\n\n\n\nFewer people than rows, so one row is one test. Tidy data: each variable a column, each observation a row, each value a cell. Knowing what the observation is tells you what your counts mean.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#the-pipe-5-min",
     "href": "lessons/dplyr-basics.html#the-pipe-5-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "The pipe (5 min)",
     "text": "The pipe (5 min)\n|&gt; passes the data on to the next step. Read it as “and then”. These two lines do the same thing:\n\n\n\n\n\n\n\n\nThe pipe pays off when there are several steps: “take covid, and then keep positives, and then count by clinic”.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#rows-filter-and-arrange-13-min",
     "href": "lessons/dplyr-basics.html#rows-filter-and-arrange-13-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "Rows: filter() and arrange() (13 min)",
     "text": "Rows: filter() and arrange() (13 min)\nfilter() keeps the rows that meet a condition. Note the double == and the quotes around the value:\n\n\n\n\n\n\n\n\nSeveral conditions, separated by commas, must all be true:\n\n\n\n\n\n\n\n\n%in% matches any value in a list:\n\n\n\n\n\n\n\n\narrange() sorts. desc() flips the order:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nLook at the top ages. Is that possible at a children’s hospital? What might have happened?\n\n\n\n\n\n\n\n\nYour turn (3 min)\n\n\n\nKeep tests that were collected at a drive-through (drive_thru_ind is 1) and came back \"positive\". How many rows?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note: answer\n\n\n\n\n\ncovid |&gt;\n  filter(drive_thru_ind == 1, result == \"positive\")\nThen show the classic error: filter(result = \"positive\") with one =. Read the message together.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#columns-select-and-mutate-10-min",
     "href": "lessons/dplyr-basics.html#columns-select-and-mutate-10-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "Columns: select() and mutate() (10 min)",
     "text": "Columns: select() and mutate() (10 min)\nselect() keeps the columns you name. A minus sign drops a column:\n\n\n\n\n\n\n\n\nmutate() adds new columns made from existing ones:\n\n\n\n\n\n\n\n\nNothing changed in covid itself: we only printed a result. To keep a change, save it with &lt;-:",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#counting-and-grouped-summaries-15-min",
     "href": "lessons/dplyr-basics.html#counting-and-grouped-summaries-15-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "Counting and grouped summaries (15 min)",
     "text": "Counting and grouped summaries (15 min)\ncount() is the fastest way to tally:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup_by() + summarize() gives one row per group with any summary you like. Percent positive = positive tests ÷ all tests × 100. Since positive is TRUE/FALSE, its mean is the proportion:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nWhy did we remove invalid tests first? What would happen to the percentage if we left them in?\n\n\n\n\n\n\n\n\nYour turn (4 min)\n\n\n\nCompute the number of tests and percent positive for each demo_group, excluding invalid tests, sorted from highest to lowest percent positive.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note: answer\n\n\n\n\n\ncovid |&gt;\n  filter(result != \"invalid\") |&gt;\n  group_by(demo_group) |&gt;\n  summarize(n_tests = n(), pct_positive = mean(positive) * 100) |&gt;\n  arrange(desc(pct_positive))\nPoint at \"unidentified\": one test. A percentage from one test means nothing; always show n next to a percent.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#wrangle-then-plot-5-min",
     "href": "lessons/dplyr-basics.html#wrangle-then-plot-5-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "Wrangle, then plot (5 min)",
     "text": "Wrangle, then plot (5 min)\ndplyr and ggplot2 work together: wrangle with |&gt;, then hand the result to ggplot(). Tests per day of the pandemic:\n\n\n\n\n\n\n\n\nPipes (|&gt;) join data steps; + joins plot layers.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/dplyr-basics.html#wrap-up-5-min",
     "href": "lessons/dplyr-basics.html#wrap-up-5-min",
-    "title": "Live lesson: Wrangling data with dplyr",
+    "title": "Lecture: Wrangling data with dplyr",
     "section": "Wrap-up (5 min)",
-    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nKnow what one row is before you count anything.\n|&gt; means “and then”: data flows through each step.\nfilter() picks rows, select() picks columns, arrange() sorts, mutate() adds columns.\ncount() tallies; group_by() + summarize() gives one row per group.\nmean(x == \"value\") * 100 is a percentage. Always show the n beside it.\nSave changes with &lt;-, or they disappear.\n\n\n\nNow: open the exercises and start in RStudio.",
+    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nKnow what one row is before you count anything.\n|&gt; means “and then”: data flows through each step.\nfilter() picks rows, select() picks columns, arrange() sorts, mutate() adds columns.\ncount() tallies; group_by() + summarize() gives one row per group.\nmean(x == \"value\") * 100 is a percentage. Always show the n beside it.\nSave changes with &lt;-, or they disappear.\n\n\n\nNow: open the lab and start in RStudio.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html",
     "href": "exercises/r-toolkit.html",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "",
     "text": "What you’ll hand in\n\n\n\nOne rendered .html file and the .qmd it came from, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html#part-a-set-up-about-20-minutes",
     "href": "exercises/r-toolkit.html#part-a-set-up-about-20-minutes",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "Part A: Set up (about 20 minutes)",
     "text": "Part A: Set up (about 20 minutes)\nYou only do this once; every later week reuses this project.\n\nMake your RStudio Project. In RStudio: File → New Project → Existing Directory, choose your bios544 folder, click Create Project. Check the top-right corner of RStudio: it should say bios544.\nCheck the packages. In the Console, run:\nlibrary(tidyverse)\nlibrary(skimr)\nlibrary(NHANES)\nIf you get “there is no package called …”, run install.packages(c(\"tidyverse\", \"skimr\", \"NHANES\")) in the Console and try again.\nGet the starter file. Download r-toolkit-exercises.qmd and move it into your bios544 folder. Open it from RStudio’s Files pane.\nRender it before you change anything. Click Render. If an .html file opens, your setup works. If not, ask for help now, not the night it’s due.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html#part-b-r-building-blocks-about-20-minutes",
     "href": "exercises/r-toolkit.html#part-b-r-building-blocks-about-20-minutes",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "Part B: R building blocks (about 20 minutes)",
     "text": "Part B: R building blocks (about 20 minutes)\nQuestions 1–4 are in the starter file. You’ll calculate a BMI, make a vector of values, and use mean(), sum() and na.rm = TRUE.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html#part-c-meet-nhanes-about-40-minutes",
     "href": "exercises/r-toolkit.html#part-c-meet-nhanes-about-40-minutes",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "Part C: Meet NHANES (about 40 minutes)",
     "text": "Part C: Meet NHANES (about 40 minutes)\nQuestions 5–9 are in the starter file. You’ll use skim(), nrow(), $, summary() and table() to describe the NHANES data, and write short answers in full sentences.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html#part-d-make-it-yours-and-submit-about-10-minutes",
     "href": "exercises/r-toolkit.html#part-d-make-it-yours-and-submit-about-10-minutes",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "Part D: Make it yours and submit (about 10 minutes)",
     "text": "Part D: Make it yours and submit (about 10 minutes)\n\nPut your name in the author: line of the YAML header.\nUnder the heading About me, write two or three sentences: your program, and one health question you’d like to answer with data. Make one word bold.\nRender again. Upload the .html and the .qmd to Canvas.\n\n\n\n\n\n\n\nIf it won’t render\n\n\n\nRead the error: it names the chunk and line. The usual culprits are a missing library(), a misspelled object name (R is case-sensitive: NHANES, not nhanes) or an unfinished bracket. Still stuck? Upload the .qmd anyway, with a note saying where it breaks. You’ll get credit for what works.",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/r-toolkit.html#grading-10-points",
     "href": "exercises/r-toolkit.html#grading-10-points",
-    "title": "Exercises: Meet R, RStudio & Quarto",
+    "title": "Lab: Meet R, RStudio & Quarto",
     "section": "Grading (10 points)",
     "text": "Grading (10 points)\n\n\n\n\nPoints\n\n\n\n\nRenders, and both files uploaded\n2\n\n\nPart B: questions 1–4 run and are correct\n3\n\n\nPart C: questions 5–9 run, with written answers in sentences\n4\n\n\nPart D: name, About me with bold text\n1\n\n\nTotal\n10",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/dplyr-basics.html",
     "href": "exercises/dplyr-basics.html",
-    "title": "Exercises: Wrangling data with dplyr",
+    "title": "Lab: Wrangling data with dplyr",
     "section": "",
     "text": "What you’ll hand in\n\n\n\nThe rendered .html file and your .qmd, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/dplyr-basics.html#before-you-start",
     "href": "exercises/dplyr-basics.html#before-you-start",
-    "title": "Exercises: Wrangling data with dplyr",
+    "title": "Lab: Wrangling data with dplyr",
     "section": "Before you start",
     "text": "Before you start\n\nOpen your bios544 RStudio Project.\nIf you haven’t yet, run this once in the Console (not in your .qmd):\ninstall.packages(\"medicaldata\")\nDownload dplyr-basics-exercises.qmd, move it into your bios544 folder, open it, add your name, and render once.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/dplyr-basics.html#whats-in-it",
     "href": "exercises/dplyr-basics.html#whats-in-it",
-    "title": "Exercises: Wrangling data with dplyr",
+    "title": "Lab: Wrangling data with dplyr",
     "section": "What’s in it",
     "text": "What’s in it\nThe same COVID-19 testing data as the lesson: covid_testing from the medicaldata package. Run ?covid_testing in the Console for the full codebook; the columns you need are named in each question.\n\n\n\n\n\n\n\n\nPart\nQuestions\nTime\n\n\n\n\nGetting oriented\n1–2: rows vs. people\nabout 10 min\n\n\nRows\n3–4: filtering, and a data-quality check\nabout 25 min\n\n\nNew columns\n5\nabout 15 min\n\n\nSummaries\n6–7: percent positive by group and over time\nabout 30 min\n\n\nPlot and reflect\n8–9\nabout 10 min\n\n\n\nWritten answers go below each chunk, in full sentences.",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/dplyr-basics.html#grading-20-points",
     "href": "exercises/dplyr-basics.html#grading-20-points",
-    "title": "Exercises: Wrangling data with dplyr",
+    "title": "Lab: Wrangling data with dplyr",
     "section": "Grading (20 points)",
     "text": "Grading (20 points)\n\n\n\n\nPoints\n\n\n\n\nDocument renders; both files uploaded\n2\n\n\nCorrect code and output, questions 1–8\n12\n\n\nWritten answers in complete sentences\n6\n\n\nTotal\n20",
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
@@ -351,7 +331,7 @@
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "Before class: cheat sheet"
+      "Cheat sheet"
     ]
   },
   {
@@ -363,7 +343,7 @@
     "crumbs": [
       "Home",
       "Week 3: Wrangling data with dplyr",
-      "Before class: cheat sheet"
+      "Cheat sheet"
     ]
   },
   {
@@ -371,59 +351,59 @@
     "href": "cheatsheets/r-toolkit.html",
     "title": "Cheat sheet: Meet R, RStudio & Quarto",
     "section": "",
-    "text": "Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.\n\n\n  R +RStudio\n  \n    R, RStudio & Quarto basics:: CHEAT SHEET\n    R is the language that does the calculations, RStudio is the program you type it into, and Quarto documents mix text with R code and render to a web page. This week: store values, call functions, load packages, and take a first look at real data.\n  \n\n\n\nThe three tools\n\n\n\nTool\nWhat it is\n\n\n\n\nR\nthe language that does the work\n\n\nRStudio\nwhere you type R (open this one)\n\n\nQuarto .qmd\ntext + R code; click Render to make .html\n\n\n\nAn RStudio Project (.Rproj) is a folder that RStudio treats as home base, so R can always find your files. File → New Project → Existing Directory.\n\n\nRStudio’s four panes\n\n  Sourcewrite and save your .qmd\n  Environmentobjects you've made\n  Consoleone-off commands, installs\n  Files · Plots · Helpfind files, see plots, read help\n\nRun the current line: Ctrl + Enter (Win) · Cmd + Return (Mac). Run a whole chunk with the green ▶.\n\n\nObjects and assignment\n&lt;- stores a value under a name (read it as “gets”).\nweight_kg &lt;- 82\nheight_m  &lt;- 1.75\nbmi &lt;- weight_kg / height_m^2\nbmi\n#&gt; [1] 26.8\nBMI = weight (kg) ÷ height (m)²\nType &lt;- with Alt + − (Win) · Option + − (Mac).\n\nNaming rules\n\nlowercase words joined with _: weight_kg\nno spaces; can’t start with a number\nR is case-sensitive: BMI ≠ bmi\n\n\n\n\nFunctions and arguments\nA function does a job. Its inputs, the arguments, go in parentheses, separated by commas.\nround(x, digits = 0) Round a number. round(26.7755, digits = 1) gives 26.8\nsqrt(x) Square root.\n?mean Open the help page (or put the cursor on a function and press F1).\n\n\nVectors\nc() combines values into a vector.\none vector, six values\nsleep_hrs &lt;- c(7, 6, 8, 5, 9, 7)\nmean(x) average · median(x) middle value\nmin(x) max(x) smallest, largest · sum(x) total\nlength(x) how many values\n\n\nComparisons make TRUE / FALSE\n\n\n\nCode\nMeans\n\n\n\n\n== !=\nequal, not equal\n\n\n&lt; &lt;= &gt; &gt;=\nless / greater than\n\n\n\nsleep_hrs &lt; 7         # TRUE/FALSE each\nsum(sleep_hrs &lt; 7)    # 2\nmean(sleep_hrs &lt; 7)   # 0.33\nR counts TRUE as 1 and FALSE as 0, so sum() counts how many and mean() gives the proportion.\n\n\nMissing values: NA\nNA marks a missing value. Most functions return NA if any value is missing.\nmean(x, na.rm = TRUE) Drop the NAs, then calculate.\nis.na(x) TRUE where a value is missing.\nsum(is.na(x)) How many are missing.\n\n\nPackages: install once, load every time\ninstall.packages(\"skimr\") Install: in the Console, once per computer.\nlibrary(skimr) Load: at the top of your .qmd, every time.\nQuotes to install, no quotes to load. Never put install.packages() in a .qmd.\n\nThis course so far\ntidyverse data tools (ggplot2, dplyr, …)\nskimr quick summaries of a whole dataset\nNHANES this week’s data\n\n\n\n\n\nThis week’s data: NHANES\nThe National Health and Nutrition Examination Survey measures the health of people in the US through CDC interviews and exams. The NHANES package has 10,000 records from 2009–2012, 76 columns.\n\nA teaching version: no survey weights, and some people appear twice, so its numbers are not national estimates.\n\n\n\n\nColumn\nMeaning · values\n\n\n\n\nID\nparticipant ID\n\n\nGender\n\"female\", \"male\"\n\n\nAge\nyears, 0–80 (80 = 80+)\n\n\nRace1\n\"Black\", \"Hispanic\", \"Mexican\", \"White\", \"Other\"\n\n\nBMI\nbody mass index, kg/m²\n\n\nBPSysAve\naverage systolic BP, mmHg\n\n\nDiabetes\n\"No\", \"Yes\"\n\n\nSleepHrsNight\nhours of sleep a night (age 16+)\n\n\nPhysActive\n\"No\", \"Yes\" (sport/fitness)\n\n\n\n\n\nLook at a whole dataset\nlibrary(skimr)\nlibrary(NHANES)\nskim(data) Start here. One line per column: type, n_missing, complete_rate; for numbers the mean, sd, quartiles and a tiny histogram; for factors the most common values. skim(NHANES)\nnrow(data) ncol(data) Number of rows, columns.\nhead(data) First 6 rows.\nView(data) Spreadsheet view (RStudio only; capital V).\ndata$column Pull out one column. NHANES$Age\n\n\nSummarize one column\nmean(NHANES$Age) average age\nmedian(NHANES$BMI, na.rm = TRUE) median BMI, skipping NAs\nsummary(NHANES$BPSysAve) min, quartiles, mean, max, NAs\ntable(NHANES$Diabetes) count each value\ntable(NHANES$Gender, NHANES$Diabetes) counts for each combination\n\n\nData types\n\n\n\nType\nExample\n\n\n\n\nnumeric\n82, 26.8\n\n\ncharacter\n\"female\" (in quotes)\n\n\nlogical\nTRUE, FALSE\n\n\nfactor\ncategories: \"No\", \"Yes\"\n\n\nNA\nmissing\n\n\n\nskim() groups columns by type, so it’s a quick way to check.\n\n\nAnatomy of a Quarto document\n---\ntitle: \"My exercises\"   # YAML\nauthor: \"Your Name\"\n---\n\n## A heading           # Markdown\nSome **bold** text.\n\n```{r}\nmean(c(7, 6, 8))      # R chunk\n```\nRender turns the .qmd into an .html file next to it. Upload both to Canvas.\nInsert a chunk: Ctrl + Alt + I (Win) · Cmd + Option + I (Mac).\n\n\nCommon errors\n\n\n\nYou see\nUsually means\n\n\n\n\ncould not find function \"skim\"\nrun library(skimr) first\n\n\nobject 'nhanes' not found\ncase matters: NHANES\n\n\nthere is no package called\ninstall it in the Console\n\n\nunexpected ')'\nbrackets or quotes don’t match\n\n\n+ in the Console\nR is waiting: finish the line or press Esc\n\n\nRender fails\nread the message: it names the chunk and line\n\n\n\n\n\nBefore class\n\nR, RStudio and packages installed (Setup)\nA bios544 folder on your computer\nOne question about health in the US a survey like NHANES could answer\n\n\n\n\nBIOS 544 · Rollins School of Public Health · Read before the live lesson More: Posit cheat sheets · R for Data Science",
+    "text": "Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.\n\n\n  R +RStudio\n  \n    R, RStudio & Quarto basics:: CHEAT SHEET\n    R is the language that does the calculations, RStudio is the program you type it into, and Quarto documents mix text with R code and render to a web page. This week: store values, call functions, load packages, and take a first look at real data.\n  \n\n\n\nThe three tools\n\n\n\nTool\nWhat it is\n\n\n\n\nR\nthe language that does the work\n\n\nRStudio\nwhere you type R (open this one)\n\n\nQuarto .qmd\ntext + R code; click Render to make .html\n\n\n\nAn RStudio Project (.Rproj) is a folder that RStudio treats as home base, so R can always find your files. File → New Project → Existing Directory.\n\n\nRStudio’s four panes\n\n  Sourcewrite and save your .qmd\n  Environmentobjects you've made\n  Consoleone-off commands, installs\n  Files · Plots · Helpfind files, see plots, read help\n\nRun the current line: Ctrl + Enter (Win) · Cmd + Return (Mac). Run a whole chunk with the green ▶.\n\n\nObjects and assignment\n&lt;- stores a value under a name (read it as “gets”).\nweight_kg &lt;- 82\nheight_m  &lt;- 1.75\nbmi &lt;- weight_kg / height_m^2\nbmi\n#&gt; [1] 26.8\nBMI = weight (kg) ÷ height (m)²\nType &lt;- with Alt + − (Win) · Option + − (Mac).\n\nNaming rules\n\nlowercase words joined with _: weight_kg\nno spaces; can’t start with a number\nR is case-sensitive: BMI ≠ bmi\n\n\n\n\nFunctions and arguments\nA function does a job. Its inputs, the arguments, go in parentheses, separated by commas.\nround(x, digits = 0) Round a number. round(26.7755, digits = 1) gives 26.8\nsqrt(x) Square root.\n?mean Open the help page (or put the cursor on a function and press F1).\n\n\nVectors\nc() combines values into a vector.\none vector, six values\nsleep_hrs &lt;- c(7, 6, 8, 5, 9, 7)\nmean(x) average · median(x) middle value\nmin(x) max(x) smallest, largest · sum(x) total\nlength(x) how many values\n\n\nComparisons make TRUE / FALSE\n\n\n\nCode\nMeans\n\n\n\n\n== !=\nequal, not equal\n\n\n&lt; &lt;= &gt; &gt;=\nless / greater than\n\n\n\nsleep_hrs &lt; 7         # TRUE/FALSE each\nsum(sleep_hrs &lt; 7)    # 2\nmean(sleep_hrs &lt; 7)   # 0.33\nR counts TRUE as 1 and FALSE as 0, so sum() counts how many and mean() gives the proportion.\n\n\nMissing values: NA\nNA marks a missing value. Most functions return NA if any value is missing.\nmean(x, na.rm = TRUE) Drop the NAs, then calculate.\nis.na(x) TRUE where a value is missing.\nsum(is.na(x)) How many are missing.\n\n\nPackages: install once, load every time\ninstall.packages(\"skimr\") Install: in the Console, once per computer.\nlibrary(skimr) Load: at the top of your .qmd, every time.\nQuotes to install, no quotes to load. Never put install.packages() in a .qmd.\n\nThis course so far\ntidyverse data tools (ggplot2, dplyr, …)\nskimr quick summaries of a whole dataset\nNHANES this week’s data\n\n\n\n\n\nThis week’s data: NHANES\nThe National Health and Nutrition Examination Survey measures the health of people in the US through CDC interviews and exams. The NHANES package has 10,000 records from 2009–2012, 77 columns.\n\nA teaching version: no survey weights, and some people appear twice, so its numbers are not national estimates.\n\n\n\n\nColumn\nMeaning · values\n\n\n\n\nID\nparticipant ID\n\n\nGender\n\"female\", \"male\"\n\n\nAge\nyears, 0–80 (80 = 80+)\n\n\nRace1\n\"Black\", \"Hispanic\", \"Mexican\", \"White\", \"Other\"\n\n\nBMI\nbody mass index, kg/m²\n\n\nBPSysAve\naverage systolic BP, mmHg\n\n\nDiabetes\n\"No\", \"Yes\"\n\n\nSleepHrsNight\nhours of sleep a night (age 16+)\n\n\nPhysActive\n\"No\", \"Yes\" (sport/fitness)\n\n\n\n\n\nLook at a whole dataset\nlibrary(skimr)\nlibrary(NHANES)\nskim(data) Start here. One line per column: type, n_missing, complete_rate; for numbers the mean, sd, quartiles and a tiny histogram; for factors the most common values. skim(NHANES)\nnrow(data) ncol(data) Number of rows, columns.\nhead(data) First 6 rows.\nView(data) Spreadsheet view (RStudio only; capital V).\ndata$column Pull out one column. NHANES$Age\n\n\nSummarize one column\nmean(NHANES$Age) average age\nmedian(NHANES$BMI, na.rm = TRUE) median BMI, skipping NAs\nsummary(NHANES$BPSysAve) min, quartiles, mean, max, NAs\ntable(NHANES$Diabetes) count each value\ntable(NHANES$Gender, NHANES$Diabetes) counts for each combination\n\n\nData types\n\n\n\nType\nExample\n\n\n\n\nnumeric\n82, 26.8\n\n\ncharacter\n\"female\" (in quotes)\n\n\nlogical\nTRUE, FALSE\n\n\nfactor\ncategories: \"No\", \"Yes\"\n\n\nNA\nmissing\n\n\n\nskim() groups columns by type, so it’s a quick way to check.\n\n\nAnatomy of a Quarto document\n---\ntitle: \"My exercises\"   # YAML\nauthor: \"Your Name\"\n---\n\n## A heading           # Markdown\nSome **bold** text.\n\n```{r}\nmean(c(7, 6, 8))      # R chunk\n```\nRender turns the .qmd into an .html file next to it. Upload both to Canvas.\nInsert a chunk: Ctrl + Alt + I (Win) · Cmd + Option + I (Mac).\n\n\nCommon errors\n\n\n\nYou see\nUsually means\n\n\n\n\ncould not find function \"skim\"\nrun library(skimr) first\n\n\nobject 'nhanes' not found\ncase matters: NHANES\n\n\nthere is no package called\ninstall it in the Console\n\n\nunexpected ')'\nbrackets or quotes don’t match\n\n\n+ in the Console\nR is waiting: finish the line or press Esc\n\n\nRender fails\nread the message: it names the chunk and line\n\n\n\n\n\nBefore class\n\nR, RStudio and packages installed (Setup)\nA bios544 folder on your computer\nOne question about health in the US a survey like NHANES could answer\n\n\n\n\nBIOS 544 · Rollins School of Public Health · Read before the live lesson More: Posit cheat sheets · R for Data Science",
     "crumbs": [
       "Home",
       "Week 1: Meet R, RStudio & Quarto",
-      "Before class: cheat sheet"
+      "Cheat sheet"
     ]
   },
   {
     "objectID": "exercises/ggplot-grammar.html",
     "href": "exercises/ggplot-grammar.html",
-    "title": "Exercises: Visualizing data with ggplot2",
+    "title": "Lab: Visualizing data with ggplot2",
     "section": "",
     "text": "What you’ll hand in\n\n\n\nThe rendered .html file and your .qmd, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/ggplot-grammar.html#before-you-start",
     "href": "exercises/ggplot-grammar.html#before-you-start",
-    "title": "Exercises: Visualizing data with ggplot2",
+    "title": "Lab: Visualizing data with ggplot2",
     "section": "Before you start",
     "text": "Before you start\n\nOpen RStudio and check the top-right corner says bios544. If not: File → Open Project and pick bios544.Rproj.\nDownload ggplot-grammar-exercises.qmd, move it into your bios544 folder and open it.\nPut your name in the author: line, run the setup chunk, and render once to check everything works.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/ggplot-grammar.html#whats-in-it",
     "href": "exercises/ggplot-grammar.html#whats-in-it",
-    "title": "Exercises: Visualizing data with ggplot2",
+    "title": "Lab: Visualizing data with ggplot2",
     "section": "What’s in it",
     "text": "What’s in it\nYou’ll work with nhanes_adults: NHANES records for adults 18 and over, one row per person. The setup chunk makes it for you. Each question tells you the exact columns to use.\n\n\n\n\n\n\n\n\nPart\nQuestions\nTime\n\n\n\n\nBuilding plots\n1–4: histogram, scatterplot, colour, mapping vs. setting\nabout 35 min\n\n\nComparing groups\n5–7: boxplot, bar chart, facets\nabout 30 min\n\n\nPolish and debug\n8–9: a presentation-ready plot; fix broken code\nabout 20 min\n\n\nReflection\n10\nabout 5 min\n\n\n\nWritten answers go below each chunk, in full sentences, not inside the code.\n\n\n\n\n\n\nTips\n\n\n\n\nBuild each plot one layer at a time and run it after each +.\nThe warning “Removed … rows containing missing values” is fine; it’s not an error.\nYour cheat sheet’s Which geom table answers half of these questions.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
     "objectID": "exercises/ggplot-grammar.html#grading-20-points",
     "href": "exercises/ggplot-grammar.html#grading-20-points",
-    "title": "Exercises: Visualizing data with ggplot2",
+    "title": "Lab: Visualizing data with ggplot2",
     "section": "Grading (20 points)",
     "text": "Grading (20 points)\n\n\n\n\nPoints\n\n\n\n\nDocument renders; both files uploaded\n2\n\n\nQuestions 1–7: correct plots\n10\n\n\nQuestions 8–9: polished plot and fixed code\n4\n\n\nWritten answers, in sentences, that describe what the plots show\n4\n\n\nTotal\n20",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "After the lesson: exercises"
+      "Lab"
     ]
   },
   {
@@ -431,127 +411,111 @@
     "href": "index.html",
     "title": "BIOS 544: R Programming for Public Health",
     "section": "",
-    "text": "One two-hour session a week. Read the cheat sheet before class, watch and code along in the live lesson, then practise on your own in RStudio.",
-    "crumbs": [
-      "Home",
-      "BIOS 544: R Programming for Public Health"
-    ]
+    "text": "One two-hour session a week. Read the cheat sheet before class, watch and code along in the live lesson, then practise on your own in RStudio."
   },
   {
     "objectID": "index.html#how-each-week-works",
     "href": "index.html#how-each-week-works",
     "title": "BIOS 544: R Programming for Public Health",
     "section": "How each week works",
-    "text": "How each week works\n\n\nThe week before · 15–20 min\n\n1. Cheat sheet\nA one- to two-page sheet that introduces next week’s data, packages, functions and ideas. Read it (or print it) before class so nothing in the lesson is brand new.\n\n\n\nIn class · 60 min\n\n2. Live lesson\nThe instructor runs the code live in the browser (webR) and explains each step. Nothing to install: open the lesson page and follow along, edit the code, try the quick Your turn prompts.\n\n\n\nRest of class + after · about 90 min\n\n3. Exercises in RStudio\nDownload the starter .qmd, work through it in your own RStudio Project, render it, and upload the .html and .qmd to Canvas. You start in class with help on hand and finish on your own.\n\n\n\n\n\n\n\n\n\nWhy this order?\n\n\n\nThe cheat sheet gives you the vocabulary, the lesson shows the ideas working on real public health data, and the exercises make you do it yourself on your own computer. That last step is where the learning sticks, so it is the part that’s graded.",
-    "crumbs": [
-      "Home",
-      "BIOS 544: R Programming for Public Health"
-    ]
+    "text": "How each week works\n\n\nThe week before · 15–20 min\n\n1. Cheat sheet\nA one- to two-page sheet that introduces next week’s data, packages, functions and ideas. Read it (or print it) before class so nothing in the lesson is brand new.\n\n\n\nIn class · 60 min\n\n2. Lecture (live lesson)\nThe instructor runs the code live in the browser (webR) and explains each step. Nothing to install: open the lesson page and follow along, edit the code, try the quick Your turn prompts.\n\n\n\nRest of class + after · about 90 min\n\n3. Lab (exercises in RStudio)\nDownload the starter .qmd, work through it in your own RStudio Project, render it, and upload the .html and .qmd to Canvas. You start in class with help on hand and finish on your own.\n\n\n\n\n\n\n\n\n\nWhy this order?\n\n\n\nThe cheat sheet gives you the vocabulary, the lesson shows the ideas working on real public health data, and the exercises make you do it yourself on your own computer. That last step is where the learning sticks, so it is the part that’s graded."
   },
   {
     "objectID": "index.html#who-this-course-is-for",
     "href": "index.html#who-this-course-is-for",
     "title": "BIOS 544: R Programming for Public Health",
     "section": "Who this course is for",
-    "text": "Who this course is for\nStudents in health policy and management, epidemiology, global health, and behavioral, social and health education sciences. No programming or advanced math background is assumed.",
-    "crumbs": [
-      "Home",
-      "BIOS 544: R Programming for Public Health"
-    ]
+    "text": "Who this course is for\nStudents in health policy and management, epidemiology, global health, and behavioral, social and health education sciences. No programming or advanced math background is assumed."
   },
   {
     "objectID": "index.html#quick-links",
     "href": "index.html#quick-links",
     "title": "BIOS 544: R Programming for Public Health",
     "section": "Quick links",
-    "text": "Quick links\n\nSchedule: all 14 weeks\nSetup: install R, RStudio and the packages before Week 1\nWeek 1: cheat sheet · lesson · exercises",
-    "crumbs": [
-      "Home",
-      "BIOS 544: R Programming for Public Health"
-    ]
+    "text": "Quick links\n\nSchedule: all 14 weeks\nSetup: install R, RStudio and the packages before Week 1\nWeek 1: cheat sheet · lesson · exercises"
   },
   {
     "objectID": "lessons/ggplot-grammar.html#why-visualize-5-min",
     "href": "lessons/ggplot-grammar.html#why-visualize-5-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Why visualize? (5 min)",
     "text": "Why visualize? (5 min)\nHere are average blood pressures for two groups:\n\n\n\n\n\n\n\n\nTwo numbers. They don’t tell us how spread out the values are, whether there are extreme values, or how much the groups overlap. A plot does, at a glance. Plot first, summarize second.\n\n\n\n\n\n\nInstructor note\n\n\n\n\n\nDon’t explain group_by() and summarize() yet; say “this is next week’s tool”. The point is only that summaries hide things.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#building-a-plot-layer-by-layer-15-min",
     "href": "lessons/ggplot-grammar.html#building-a-plot-layer-by-layer-15-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Building a plot layer by layer (15 min)",
     "text": "Building a plot layer by layer (15 min)\nOur data: nhanes_adults, the NHANES records for adults 18 and over, one row per person.\n\n\n\n\n\n\n\n\nStep 1: data. An empty canvas:\n\n\n\n\n\n\n\n\nStep 2: aesthetics. Which columns go on which axis. Axes appear, still no data drawn:\n\n\n\n\n\n\n\n\nStep 3: geom. What shape to draw. Add it with +:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nWhat’s the pattern? Why is there a wall of points at age 80?\n\n\nPoints overlap heavily. Make them see-through, and add a trend layer:\n\n\n\n\n\n\n\n\nYou can drop data = and mapping = once you know the order. Most people do.\n\n\n\n\n\n\nYour turn (2 min)\n\n\n\nChange the plot to show BMI on the x-axis and systolic blood pressure on the y-axis.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note\n\n\n\n\n\nAnswer: x = BMI. Then break it on purpose: move the + to the start of the second line and run. Only the empty canvas appears (or an error). “The + goes at the end of the line.”",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#colour-mapping-vs.-setting-10-min",
     "href": "lessons/ggplot-grammar.html#colour-mapping-vs.-setting-10-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Colour: mapping vs. setting (10 min)",
     "text": "Colour: mapping vs. setting (10 min)\nMapping a column to colour, inside aes(), gives every group its own colour and a legend:\n\n\n\n\n\n\n\n\nSetting a colour, outside aes(), paints everything the same:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nPredict before running: what happens if we put color = \"steelblue\" inside aes()?\n\n\n\n\n\n\n\n\n\n\nR treats \"steelblue\" as a one-value column, uses its default colour, and makes a legend for it. Rule: a column name goes inside aes(); a fixed value goes outside.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#other-geoms-12-min",
     "href": "lessons/ggplot-grammar.html#other-geoms-12-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Other geoms (12 min)",
     "text": "Other geoms (12 min)\nOne numeric variable: histogram.\n\n\n\n\n\n\n\n\nTry binwidth = 1 and binwidth = 5: same data, different story. Always try a few.\nNumeric by category: boxplot. The line is the median, the box holds the middle half of people, dots are unusual values.\n\n\n\n\n\n\n\n\nOne category: bar chart. geom_bar() counts the rows for you:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAsk the room\n\n\n\nWhat is the NA bar? Should it be in a report? (We’ll learn to remove it with filter() next week.)\n\n\nFill bars by a second category; position = \"fill\" turns counts into proportions:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nYour turn (3 min)\n\n\n\nMake a boxplot of hours of sleep (SleepHrsNight) for people who are and aren’t physically active (PhysActive).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nInstructor note: answer\n\n\n\n\n\nggplot(nhanes_adults, aes(x = PhysActive, y = SleepHrsNight)) +\n  geom_boxplot()\nSleep hours are whole numbers, so the boxes look blocky. Good moment to say “look at your data’s values, not just the shape”.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#facets-8-min",
     "href": "lessons/ggplot-grammar.html#facets-8-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Facets (8 min)",
     "text": "Facets (8 min)\nColour works for two or three groups. For more, give each group its own panel:\n\n\n\n\n\n\n\n\nPanels share the same axes by default, so they’re easy to compare. Facet by two categories with facet_grid():",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#labels-and-themes-5-min",
     "href": "lessons/ggplot-grammar.html#labels-and-themes-5-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Labels and themes (5 min)",
     "text": "Labels and themes (5 min)\nA plot for other people needs words. The best titles state the finding:",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
     "objectID": "lessons/ggplot-grammar.html#wrap-up-5-min",
     "href": "lessons/ggplot-grammar.html#wrap-up-5-min",
-    "title": "Live lesson: Visualizing data with ggplot2",
+    "title": "Lecture: Visualizing data with ggplot2",
     "section": "Wrap-up (5 min)",
-    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nEvery ggplot is data + aes() + a geom; add layers with + at the end of a line.\nPick the geom from the variable types: histogram, bar, scatter, boxplot.\nColumn names go inside aes() (mapping); fixed values go outside (setting).\nfacet_wrap() gives one panel per group on shared axes.\nLabel everything; a title should say what the reader should see.\n\n\n\nNow: open the exercises and start in RStudio.",
+    "text": "Wrap-up (5 min)\n\n\n\n\n\n\nKey points\n\n\n\n\nEvery ggplot is data + aes() + a geom; add layers with + at the end of a line.\nPick the geom from the variable types: histogram, bar, scatter, boxplot.\nColumn names go inside aes() (mapping); fixed values go outside (setting).\nfacet_wrap() gives one panel per group on shared axes.\nLabel everything; a title should say what the reader should see.\n\n\n\nNow: open the lab and start in RStudio.",
     "crumbs": [
       "Home",
       "Week 2: Visualizing data with ggplot2",
-      "In class: live lesson"
+      "Lecture"
     ]
   },
   {
@@ -559,21 +523,13 @@
     "href": "schedule.html",
     "title": "Schedule",
     "section": "",
-    "text": "Every week has the same three pieces: a cheat sheet to read the week before, a 60-minute live lesson in class, and exercises (about 90 minutes) done in RStudio and uploaded to Canvas. Exercises are started in class and finished before the next session.\nWeeks 1–3 are built; the rest are planned topics. moved marks a module that changed position from the previous plan.",
-    "crumbs": [
-      "Home",
-      "Schedule"
-    ]
+    "text": "Every week has the same three pieces: a cheat sheet to read the week before, a 60-minute lecture (live lesson) in class, and a lab (about 90 minutes of exercises) done in RStudio and uploaded to Canvas. Exercises are started in class and finished before the next session.\nWeeks 1–3 are built; the rest are planned topics. moved marks a module that changed position from the previous plan."
   },
   {
     "objectID": "schedule.html#what-moved-and-why",
     "href": "schedule.html#what-moved-and-why",
     "title": "Schedule",
     "section": "What moved, and why",
-    "text": "What moved, and why\n\nQuarto moved into Week 1. Students hand in a rendered .qmd every week from Week 1 on, so they need to know how to open, edit and render one on day one. It’s taught as “fill in the chunks and click Render”, not as a separate topic.\nggplot2 moved up to Week 2. A plot is the most motivating first result, and plotting needs no data-manipulation skills when the data comes ready to use.\ndplyr moved up to Week 3. Week 4’s bar charts, age-sex pyramids and percentages all need count(), mutate() and group_by(), so wrangling now comes before the second visualization week instead of after it.\nGit & GitHub moved to Week 6. In Week 2 it was a hurdle with no payoff for students working alone. In Week 6 it lands right after project teams form, when there’s a real reason to share a repository. Lubridate stays in Week 7.\nEverything from Week 7 on is unchanged.",
-    "crumbs": [
-      "Home",
-      "Schedule"
-    ]
+    "text": "What moved, and why\n\nQuarto moved into Week 1. Students hand in a rendered .qmd every week from Week 1 on, so they need to know how to open, edit and render one on day one. It’s taught as “fill in the chunks and click Render”, not as a separate topic.\nggplot2 moved up to Week 2. A plot is the most motivating first result, and plotting needs no data-manipulation skills when the data comes ready to use.\ndplyr moved up to Week 3. Week 4’s bar charts, age-sex pyramids and percentages all need count(), mutate() and group_by(), so wrangling now comes before the second visualization week instead of after it.\nGit & GitHub moved to Week 6. In Week 2 it was a hurdle with no payoff for students working alone. In Week 6 it lands right after project teams form, when there’s a real reason to share a repository. Lubridate stays in Week 7.\nEverything from Week 7 on is unchanged."
   }
 ]
