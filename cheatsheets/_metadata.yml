@@ -1,7 +1,7 @@
-# Pages here use Quarto Live (format: live-html); give them the site look
+# Cheat sheets: Posit-style landscape layout on top of the site theme
 format:
-  live-html:
-    theme: [cosmo, ../styles.scss]
-    toc: true
-    code-copy: true
-    code-overflow: wrap
+  html:
+    theme: [cosmo, ../theme.scss, ../cheatsheet.scss]
+    page-layout: full
+    toc: false
+    code-copy: false

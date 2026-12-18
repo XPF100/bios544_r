@@ -1,0 +1,211 @@
+/*-- scss:defaults --*/
+// Lesson look modelled on the Carpentries Workbench layout:
+// dark header bar, clean white page, readable sans-serif, coloured lesson boxes.
+
+$font-family-sans-serif: "Mulish", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "Fira Code", SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-base: 1.05rem;
+$line-height-base: 1.65;
+
+$body-color: #383838;
+$link-color: #0f5cad;
+$primary: #0f5cad;
+
+$navbar-bg: #383838;
+$navbar-fg: #ffffff;
+$navbar-hl: #ffffff;
+
+$sidebar-bg: #f4f5f7;
+$footer-bg: #383838;
+$footer-fg: #e9e9e9;
+
+$code-color: #8a2b5c;
+$code-block-bg: #f6f7f9;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap");
+
+// ---------- Header, title, sidebar ----------
+.navbar { border-bottom: 5px solid #ffc700; }
+.navbar-title { font-weight: 800; letter-spacing: 0.01em; }
+.navbar .nav-link { font-weight: 600; &:hover { color: #ffc700 !important; } }
+
+h1, h2, h3, h4 { font-weight: 800; color: #262626; }
+h2 { margin-top: 2.25rem; padding-bottom: 0.3rem; border-bottom: 1px solid #e3e5e8; }
+
+#title-block-header .title { font-size: 2.2rem; }
+#title-block-header .subtitle {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #4a4a4a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+#quarto-sidebar { border-right: 1px solid #e3e5e8; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #6b6b6b;
+}
+.sidebar-link.active {
+  font-weight: 700;
+  color: #262626 !important;
+  border-left: 4px solid #ffc700;
+  padding-left: 0.5rem;
+  margin-left: -0.75rem;
+}
+
+// Previous / next episode buttons at the bottom of each page
+.page-navigation {
+  border-top: 1px solid #e3e5e8;
+  padding-top: 1rem;
+  .nav-page a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #383838;
+    border-radius: 0.4rem;
+    font-weight: 700;
+    color: #383838;
+    &:hover { background: #383838; color: #fff; }
+  }
+}
+
+.nav-footer { color: $footer-fg; a { color: #ffd84d; } }
+
+div.sourceCode { border: 1px solid #e3e5e8; border-radius: 0.4rem; }
+pre.sourceCode code { font-size: 0.9rem; }
+div.cell-output pre {
+  border-left: 4px solid #c9ced6;
+  padding-left: 0.75rem;
+  background: #fbfbfc;
+}
+
+// ---------- Lesson boxes ----------
+// Shared shell: thick coloured left rule, tinted header, icon from the box type.
+@mixin lesson-box($accent, $tint, $icon) {
+  border: 1px solid $accent !important;
+  border-left: 8px solid $accent !important;
+  border-radius: 0.4rem !important;
+  box-shadow: none !important;
+  margin: 1.75rem 0;
+
+  > .callout-header {
+    background: $tint !important;
+    border-bottom: 1px solid rgba($accent, 0.35);
+    .callout-icon-container { display: none; }
+    .callout-title-container {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #262626;
+      &::before { content: $icon; margin-right: 0.5rem; }
+    }
+  }
+}
+
+.callout.overview  { @include lesson-box(#2b6cb0, #e8f0fa, "🧭"); }
+.callout.challenge { @include lesson-box(#e0a800, #fff6d6, "✏️"); }
+.callout.keypoints { @include lesson-box(#2f855a, #e6f4ec, "🔑"); }
+.callout.caution   { @include lesson-box(#c53030, #fdecec, "⚠️"); }
+.callout.callout-box { @include lesson-box(#6b46c1, #f1ecfb, "💡"); }
+
+// Solution: a quieter grey drop-down nested inside a challenge
+.callout.solution {
+  border: 1px solid #c9ced6 !important;
+  border-left: 4px solid #8a929c !important;
+  border-radius: 0.4rem !important;
+  box-shadow: none !important;
+  margin: 1rem 0 0.25rem;
+  > .callout-header {
+    background: #f4f5f7 !important;
+    .callout-icon-container { display: none; }
+    .callout-title-container { font-weight: 700; color: #383838; }
+    .callout-title-container::before { content: "👁️"; margin-right: 0.5rem; }
+  }
+}
+
+// Overview: Questions and Objectives side by side
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  h4 {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #2b6cb0;
+    border: none;
+  }
+  ul { margin-bottom: 0; padding-left: 1.1rem; }
+}
+@media (max-width: 767px) { .overview-grid { grid-template-columns: 1fr; } }
+
+// ---------- Home page bits ----------
+.hero {
+  padding: 1.5rem 1.75rem;
+  border-radius: 0.5rem;
+  background: #383838;
+  color: #fff;
+  border-bottom: 5px solid #ffc700;
+  margin-bottom: 1.5rem;
+  p.lead { font-size: 1.2rem; margin-bottom: 0; }
+}
+
+table.schedule td:first-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  width: 7rem;
+  font-weight: 700;
+}
+table.schedule tr.break td { font-style: italic; opacity: 0.75; background: #f6f7f9; }
+
+.sticky-note { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.25rem; font-weight: 600; }
+.sticky-green { background: #c8f7c5; color: #1e4620; }
+.sticky-pink  { background: #ffd1dc; color: #6b1a2c; }
+
+// Show operators exactly as typed (<=, >=, !=, <-, |>): turn off font ligatures in code
+code, pre, kbd, samp, .sourceCode, div.sourceCode, pre.sourceCode, code span {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0, "clig" 0;
+}
+
+// ================= BIOS 544 additions =================
+
+// "Use:" boxes: the exact column names / values to type
+.use-box { background: #eef3fb; border-left: 4px solid #0f5cad; border-radius: 4px;
+  padding: .45rem .9rem; margin: .5rem 0 1rem; font-size: .95rem;
+  p, ul { margin-bottom: 0; } }
+
+// Instructor notes in the live lesson (collapsed by default)
+.callout.instructor { @include lesson-box(#4a5568, #edf0f4, "🎤"); }
+// "Ask the room" prompts during the demo
+.callout.ask { @include lesson-box(#d53f8c, #fdeaf3, "🙋"); }
+
+// Weekly rhythm cards on the home page
+.rhythm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 2rem; }
+.rhythm > div { border: 1px solid #e3e5e8; border-top: 6px solid #ffc700; border-radius: .4rem; padding: .9rem 1rem; background: #fff; }
+.rhythm h4 { margin: 0 0 .25rem; font-size: 1.05rem; border: none; }
+.rhythm .when { font-size: .85rem; font-weight: 700; color: #6b6b6b; }
+.rhythm p { margin: .4rem 0 0; font-size: .95rem; }
+@media (max-width: 767px) { .rhythm { grid-template-columns: 1fr; } }
+
+// Run-of-show timing table in lessons
+table.runshow td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; width: 6.5rem; }
+
+// Moved/new labels on the schedule
+.tag { display:inline-block; padding:.05rem .45rem; border-radius:999px; font-size:.75rem; font-weight:700; margin-left:.3rem; vertical-align: middle; }
+.tag-moved { background:#fff6d6; color:#7a5a00; }
+.tag-new   { background:#e6f4ec; color:#1e5a3a; }
+.tag-ph    { background:#eef2f7; color:#4a4a4a; }
+
+// Print: hide site chrome (cheat sheets have their own print rules in cheatsheet.scss)
+@media print {
+  .navbar, #quarto-sidebar, #quarto-margin-sidebar, .nav-footer, footer, .page-navigation, .print-note { display: none !important; }
+}
+.print-note { font-size: .9rem; color: #6b6b6b; }

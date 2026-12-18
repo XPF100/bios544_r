@@ -1,0 +1,9 @@
+# Lessons use Quarto Live (format: live-html); give them the site look
+format:
+  live-html:
+    theme: [cosmo, ../theme.scss]
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github

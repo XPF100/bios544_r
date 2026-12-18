@@ -1,174 +1,257 @@
 ---
-title: "Cheat sheet 05: tidy data & dplyr"
-subtitle: "`library(dplyr)` (part of the tidyverse)"
-format: live-html
-engine: knitr
-toc: false
-webr:
-  packages:
-    - dplyr
-  resources:
-    - ../data/covid_testing.csv
+title: "Cheat sheet: Wrangling data with dplyr"
 ---
 
-{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+:::::::: {.cs .cs-dplyr}
 
-```{webr}
-#| include: false
-#| autorun: true
-library(dplyr)
-covid <- read.csv("data/covid_testing.csv") |> as_tibble()
-options(width = 70)
-```
-
-::: {.callout-tip appearance="simple"}
-Examples use `covid` (`medicaldata::covid_testing`). The **Try it** boxes run R in your browser:
-edit the code and click Run. The first run takes a few seconds while R loads.
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
 :::
 
-:::::: {.cheat-grid}
+```{=html}
+<div class="cs-head">
+  <div class="hex">dplyr</div>
+  <div>
+    <h1>Data wrangling with dplyr<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>dplyr gives you a small set of verbs for everyday data work: keep the <b>rows</b> you want, keep the <b>columns</b> you want, sort, make new columns, and <b>summarize by group</b>. Each verb takes a data frame and returns a new one, so you can chain them with the pipe <code>|&gt;</code>. Examples use <code>covid</code>.</p>
+  </div>
+</div>
+```
 
-::::: {.cheat-card}
-### Tidy data rules
-1. Each **variable** is a column
-2. Each **observation** is a row
-3. Each **value** is a cell
+::::::: {.cs-page}
 
-Ask: *what is one row?* In `covid`, one row = one **test**.
-:::::
+:::: {.cs-sec}
+### This week's data
+`covid_testing` from the **medicaldata** package: **15,524 COVID-19 tests** from the first 107 days of the pandemic at the Children's Hospital of Philadelphia (2020). Names are fake.
 
-::::: {.cheat-card}
-### The pipe `|>`
-Read it as **"and then."**
+::: {.cs-note}
+**One row = one test.** Some people were tested more than once.
+:::
+
+| Column | Meaning · values |
+|---|---|
+| `subject_id` | person tested |
+| `gender` | `"female"`, `"male"` |
+| `age` | years |
+| `pan_day` | day of the pandemic, 1–107 |
+| `clinic_name` | where the sample was taken |
+| `result` | `"positive"`, `"negative"`, `"invalid"` |
+| `demo_group` | `"patient"`, `"client"`, `"misc adult"`, `"other adult"`, `"unidentified"` |
+| `drive_thru_ind` | drive-through? `1` yes, `0` no |
+| `ct_result` | PCR cycle threshold (45 = none detected) |
+::::
+
+:::: {.cs-sec}
+### Get started
+```r
+library(tidyverse)
+library(skimr)
+library(medicaldata)
+covid <- covid_testing
+skim(covid)
+```
+::::
+
+:::: {.cs-sec}
+### Tidy data
+dplyr works best with **tidy** data:
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b class="h"></b><b class="g2"></b><b class="g3"></b><b class="h"></b><b class="g2"></b><b class="g3"></b><b class="h"></b><b class="g2"></b><b class="g3"></b><b class="h"></b><b class="g2"></b><b class="g3"></b><b class="h"></b><b class="g2"></b><b class="g3"></b></span><span style="font-size:.75rem">variables in columns, observations in rows</span></div>
+```
+1. each **variable** is a column
+2. each **observation** is a row
+3. each **value** is a cell
+
+Always ask: *what is one row?*
+::::
+
+:::: {.cs-sec}
+### The pipe |>
+`x |> f(y)` is the same as `f(x, y)`. Read it as **"and then"**.
 ```r
 covid |>
   filter(result == "positive") |>
   count(clinic_name)
 ```
-Shortcut: **Cmd/Ctrl + Shift + M**. `%>%` works too.
-:::::
+Type it with **Ctrl/Cmd + Shift + M**. The older `%>%` works the same way.
+::::
 
-::::: {.cheat-card}
-### Rows: `filter()`, `arrange()`
-```r
-filter(covid, age >= 18)
-filter(covid, result == "positive", age < 5)
-filter(covid, gender == "male" | age > 60)
-filter(covid, clinic_name %in% c("nicu", "picu"))
-filter(covid, !is.na(payor_group))
-arrange(covid, age)          # smallest first
-arrange(covid, desc(age))    # largest first
-slice_head(covid, n = 5)     # first 5 rows
+:::: {.cs-sec}
+### Manipulate rows
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b></b><b></b><b></b><b class="h"></b><b class="h"></b><b class="h"></b><b></b><b></b><b></b><b class="h"></b><b class="h"></b><b class="h"></b><b></b><b></b><b></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b></span></div>
 ```
-:::::
+[`filter(.data, ...)`]{.fn} Keep rows that meet **all** the conditions.
+<span class="ex">`filter(covid, result == "positive", age >= 18)`</span>
+<span class="ex">`filter(covid, clinic_name %in% c("nicu", "picu"))`</span>
 
-::::: {.cheat-card}
-### Comparison operators
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b class="s3"></b><b class="s3"></b><b class="s3"></b><b class="s1"></b><b class="s1"></b><b class="s1"></b><b class="s4"></b><b class="s4"></b><b class="s4"></b><b class="s2"></b><b class="s2"></b><b class="s2"></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="s1"></b><b class="s1"></b><b class="s1"></b><b class="s2"></b><b class="s2"></b><b class="s2"></b><b class="s3"></b><b class="s3"></b><b class="s3"></b><b class="s4"></b><b class="s4"></b><b class="s4"></b></span></div>
+```
+[`arrange(.data, ...)`]{.fn} Sort rows, smallest first. `desc()` for largest first.
+<span class="ex">`arrange(covid, desc(age))`</span>
+
+[`slice_head(.data, n = 5)`]{.fn} First 5 rows.
+::::
+
+:::: {.cs-sec}
+### Logical operators
 | Code | Means |
 |---|---|
-| `==` | equal to (two `=`!) |
+| `==` | equal to (**two** `=`) |
 | `!=` | not equal to |
 | `<` `<=` `>` `>=` | less / greater than |
 | `%in%` | matches any value in a list |
-| `is.na()` | is missing |
-| `&` `,` | and |
-| `\|` | or |
-| `!` | not |
-:::::
+| `is.na(x)` | is missing |
+| `!` | not: `!is.na(payor_group)` |
 
-::::: {.cheat-card}
-### Columns: `select()`, `rename()`
-```r
-select(covid, subject_id, age, result)
-select(covid, -fake_first_name)     # drop
-select(covid, subject_id:gender)    # range
-select(covid, starts_with("demo"))
-select(covid, where(is.numeric))
-rename(covid, sex = gender)         # new = old
+Separate conditions with `,` (and). Use a vertical bar for **or**: `gender == "male" | age > 60`.
+::::
+
+:::: {.cs-sec}
+### Manipulate columns
+```{=html}
+<div class="ill"><span class="mt" style="--c:4"><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b><b class="h"></b><b></b></span><span class="to">→</span><span class="mt" style="--c:2"><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b></span></div>
 ```
-:::::
+[`select(.data, ...)`]{.fn} Keep the columns you name; `-` drops one.
+<span class="ex">`select(covid, subject_id, age, result)`</span>
+<span class="ex">`select(covid, -fake_first_name)`</span>
 
-::::: {.cheat-card}
-### Columns: `mutate()`
+[`rename(.data, new = old)`]{.fn} Rename a column.
+<span class="ex">`rename(covid, sex = gender)`</span>
+
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="to">→</span><span class="mt" style="--c:4"><b></b><b></b><b></b><b class="n"></b><b></b><b></b><b></b><b class="n"></b><b></b><b></b><b></b><b class="n"></b><b></b><b></b><b></b><b class="n"></b></span></div>
+```
+[`mutate(.data, ...)`]{.fn} Add new columns made from existing ones.
 ```r
 covid |>
   mutate(
-    age_months = age * 12,
-    positive   = result == "positive",
-    adult      = if_else(age >= 18, "adult", "child")
+    positive = result == "positive",
+    age_group = if_else(
+      age >= 18, "adult", "child")
   )
 ```
-Save changes with `<-`: `covid <- covid |> mutate(...)`
-:::::
+[`if_else(condition, true, false)`]{.fn} One value when the condition is `TRUE`, another when `FALSE`.
+::::
 
-::::: {.cheat-card}
-### Grouped summaries
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Summarize cases
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span><span class="to">→</span><span class="mt" style="--c:2"><b class="n"></b><b class="n"></b></span></div>
+```
+[`summarize(.data, ...)`]{.fn} Collapse the data to one row of summaries.
 ```r
 covid |>
-  group_by(clinic_name) |>
+  summarize(n_tests = n(),
+            mean_age = mean(age))
+```
+
+```{=html}
+<div class="ill"><span class="mt" style="--c:1"><b class="g1"></b><b class="g2"></b><b class="g1"></b><b class="g3"></b><b class="g2"></b><b class="g1"></b></span><span class="to">→</span><span class="mt" style="--c:2"><b class="g1"></b><b class="n"></b><b class="g2"></b><b class="n"></b><b class="g3"></b><b class="n"></b></span></div>
+```
+[`count(.data, ...)`]{.fn} Number of rows for each value.
+<span class="ex">`count(covid, result)`</span>
+<span class="ex">`count(covid, clinic_name, sort = TRUE)`</span>
+<span class="ex">`count(covid, gender, result)`</span>
+::::
+
+:::: {.cs-sec}
+### Group cases
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b class="g1"></b><b></b><b></b><b class="g1"></b><b></b><b></b><b class="g2"></b><b></b><b></b><b class="g2"></b><b></b><b></b><b class="g3"></b><b></b><b></b><b class="g3"></b><b></b><b></b></span><span class="to">→</span><span class="mt" style="--c:2"><b class="g1"></b><b class="n"></b><b class="g2"></b><b class="n"></b><b class="g3"></b><b class="n"></b></span></div>
+```
+[`group_by(.data, ...)`]{.fn} Split the rows into groups. The next `summarize()` then returns **one row per group**.
+```r
+covid |>
+  group_by(gender) |>
   summarize(
-    n            = n(),
-    mean_age     = mean(age),
-    median_age   = median(age),
-    pct_positive = mean(result == "positive") * 100
+    n_tests    = n(),
+    median_age = median(age)
   )
 ```
-One row per group. Add `.groups = "drop"` to ungroup afterward.
-:::::
+[`ungroup()`]{.fn} or `.groups = "drop"` removes the grouping.
+::::
 
-::::: {.cheat-card}
-### Counting shortcuts
+:::: {.cs-sec}
+### Summary functions
+Use inside `summarize()`:
+
+[`n()`]{.fn} number of rows · [`n_distinct(x)`]{.fn} number of different values
+
+[`mean(x)`]{.fn} [`median(x)`]{.fn} [`sd(x)`]{.fn} centre and spread
+
+[`min(x)`]{.fn} [`max(x)`]{.fn} [`sum(x)`]{.fn} smallest, largest, total
+
+Missing values: add `na.rm = TRUE`.
+<span class="ex">`mean(ct_result, na.rm = TRUE)`</span>
+::::
+
+:::: {.cs-sec}
+### Recipe: percent positive by group
+Percent positive = positive tests ÷ all tests × 100
 ```r
-count(covid, result)                     # n per value
-count(covid, result, sort = TRUE)        # biggest first
-count(covid, gender, result)             # combinations
-n_distinct(covid$subject_id)             # unique people
+covid |>
+  filter(result != "invalid") |>
+  group_by(demo_group) |>
+  summarize(
+    n_tests = n(),
+    pct_pos = 100 *
+      mean(result == "positive")
+  ) |>
+  arrange(desc(pct_pos))
 ```
-:::::
+::: {.cs-note}
+`mean(x == "value")` is the **proportion** of `TRUE`s. Always show `n` beside a percentage: a percent from one test means nothing.
+:::
+::::
 
-::::: {.cheat-card}
-### Useful summary functions
-`n()`, `n_distinct()`, `mean()`, `median()`, `sd()`, `min()`, `max()`, `sum()`, `quantile(x, 0.25)`
+:::: {.cs-sec}
+### Tests vs. people
+[`nrow(covid)`]{.fn} number of **tests** (rows)
 
-**Missing values:** add `na.rm = TRUE`, e.g. `mean(ct_result, na.rm = TRUE)`
+[`n_distinct(covid$subject_id)`]{.fn} number of different **people**
+::::
 
-**Proportion trick:** `mean(x == "value")` is the proportion of `TRUE`.
-:::::
+:::: {.cs-sec}
+### Keep your changes
+dplyr never changes your data in place. Save the result with `<-`:
+```r
+covid <- covid |>
+  mutate(
+    positive = result == "positive")
+```
+Save to a **new** name when you remove rows, so you can always go back:
+<span class="ex">`covid_clean <- filter(covid, age <= 100)`</span>
+::::
 
-::::: {.cheat-card}
+:::: {.cs-sec}
 ### Common errors
 | You see | Usually means |
 |---|---|
-| `could not find function "filter"` | run `library(dplyr)` |
-| `object 'positive' not found` | missing quotes: `"positive"` |
-| `We detected a named input` | used `=` instead of `==` |
-| Result is all `NA` | add `na.rm = TRUE` |
-| 0 rows returned | check spelling/capitalization of values |
-:::::
+| `could not find function "filter"` | run `library(tidyverse)` |
+| `object 'positive' not found` | values need quotes: `"positive"` |
+| `We detected a named input` | `=` where you meant `==` |
+| 0 rows returned | check spelling and capitals of the value |
+| your change "disappeared" | you didn't save it with `<-` |
+::::
 
-::::::
+:::: {.cs-sec}
+### Before class
+- [ ] Week 2 exercises uploaded
+- [ ] `install.packages("medicaldata")` in the Console, if not done yet
+- [ ] Why does "one row = one test" make counting **people** harder?
+::::
 
-## Try it
+:::::::
 
-```{webr}
-#| caption: "filter + arrange: the 10 youngest positive patients"
-covid |>
-  filter(result == "positive", demo_group == "patient") |>
-  arrange(age) |>
-  select(subject_id, age, clinic_name) |>
-  slice_head(n = 10)
-```
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [dplyr reference](https://dplyr.tidyverse.org/reference/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
 
-```{webr}
-#| caption: "group_by + summarize: positivity by clinic"
-covid |>
-  group_by(clinic_name) |>
-  summarize(n = n(), pct_positive = mean(result == "positive") * 100) |>
-  arrange(desc(n))
-```
-
-```{webr}
-#| caption: "Sandbox: write anything"
-covid |>
-  count(gender, result)
-```
+::::::::

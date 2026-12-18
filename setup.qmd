@@ -1,0 +1,46 @@
+---
+title: "Setup"
+subtitle: "Do this before the first class (about 30 minutes)"
+---
+
+The live lessons run in your web browser, so you can follow them on any computer. The **exercises** are done in RStudio on your own computer, so you need the following installed.
+
+## 1. Install R
+
+Download R from <https://cloud.r-project.org> and install it with the default options.
+
+- **Mac:** choose the installer for your chip (Apple silicon or Intel).
+- **Windows:** choose *base*, then the download link at the top.
+
+## 2. Install RStudio Desktop
+
+Download the free RStudio Desktop from <https://posit.co/download/rstudio-desktop/> and install it. Always open **RStudio** (not R) to work.
+
+## 3. Install the course packages
+
+Open RStudio, click in the **Console** (bottom-left pane), paste this line and press **Enter**:
+
+```r
+install.packages(c("tidyverse", "skimr", "NHANES", "medicaldata"))
+```
+
+It can take a few minutes. When the `>` prompt comes back, check that it worked:
+
+```r
+library(tidyverse)
+library(skimr)
+library(NHANES)
+```
+
+If you see messages but no line starting with **Error**, you're ready.
+
+::: {.callout-caution .callout}
+## Common problems
+- **"there is no package called ..."**: the install didn't finish. Run the `install.packages()` line again.
+- **Mac asks to install "command line developer tools"**: click *Install*; it's safe.
+- **Still stuck?** Bring your laptop to the first class 10 minutes early, or post on the Canvas discussion board with a screenshot of the error.
+:::
+
+## 4. Make a folder for the course
+
+Create a folder called `bios544` somewhere easy to find, such as your Documents folder. In Week 1 you'll turn it into an **RStudio Project**, and every week's exercises go in it.

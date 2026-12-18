@@ -1,48 +1,51 @@
 ---
-title: "BIOS 544: R Programming"
-subtitle: "Department of Biostatistics and Bioinformatics · Rollins School of Public Health"
+title: "BIOS 544: R Programming for Public Health"
 toc: false
 ---
 
-Welcome! This course teaches R for public health data analysis: importing, wrangling,
-visualizing, and modeling real health data, and reporting it reproducibly with Quarto
-and GitHub.
+::: {.hero}
+<p class="lead">One two-hour session a week. Read the cheat sheet before class, watch and code along in the live lesson, then practise on your own in RStudio.</p>
+:::
 
 ## How each week works
 
-| Material | What it's for |
-|---|---|
-| **Slides** | Concepts and live-coding examples from class (open in a new tab) |
-| **Lab** | Guided, in-class practice; code runs right in your browser |
-| **Cheat sheet** | One page of key functions, for reference |
-| **Assignment** | Independent practice in RStudio; due dates are on the [Schedule](schedule.qmd) |
+::: {.rhythm}
+::: {}
+<span class="when">The week before · 15–20 min</span>
 
-Start with the [Schedule](schedule.qmd) to see the whole semester.
+#### 1. Cheat sheet
 
-## Time commitment
+A one- to two-page sheet that introduces next week's **data, packages, functions and ideas**. Read it (or print it) before class so nothing in the lesson is brand new.
+:::
 
-This is a **2-credit-hour** course. Plan on about **2 hours in class** and **4 hours outside
-class** each week:
+::: {}
+<span class="when">In class · 60 min</span>
 
-| Outside class | About |
-|---|---|
-| Finish the lab and review the slides and cheat sheet | 1 hour |
-| Assignment | 2–3 hours (short assignments, marked on the schedule, take about half that) |
-| Project work in milestone weeks | the time saved by the short assignment |
+#### 2. Live lesson
 
-No calculus or matrix algebra is needed. Statistical ideas are taught through pictures,
-plain-language interpretation, and R output, not derivations.
+The instructor runs the code live in the browser (webR) and explains each step. Nothing to install: open the lesson page and follow along, edit the code, try the quick **Your turn** prompts.
+:::
 
-## Course units
+::: {}
+<span class="when">Rest of class + after · about 90 min</span>
 
-```{=html}
-<p>
-<span class="unit-badge" style="background:#6c757d">Hello world</span>
-<span class="unit-badge" style="background:#6f42c1">Reproducible research</span>
-<span class="unit-badge" style="background:#0d6efd">Exploring data</span>
-<span class="unit-badge" style="background:#198754">Making rigorous conclusions</span>
-</p>
-```
+#### 3. Exercises in RStudio
 
-Ethics is woven through the semester: misleading graphs (week 4),
-privacy (week 7), and algorithmic bias (week 13).
+Download the starter `.qmd`, work through it in **your own RStudio Project**, render it, and upload the `.html` and `.qmd` to **Canvas**. You start in class with help on hand and finish on your own.
+:::
+:::
+
+::: {.callout-box .callout}
+## Why this order?
+The cheat sheet gives you the vocabulary, the lesson shows the ideas working on real public health data, and the exercises make you do it yourself on your own computer. That last step is where the learning sticks, so it is the part that's graded.
+:::
+
+## Who this course is for
+
+Students in health policy and management, epidemiology, global health, and behavioral, social and health education sciences. **No programming or advanced math background is assumed.**
+
+## Quick links
+
+- [Schedule](schedule.qmd): all 14 weeks
+- [Setup](setup.qmd): install R, RStudio and the packages before Week 1
+- Week 1: [cheat sheet](cheatsheets/r-toolkit.qmd) · [lesson](lessons/r-toolkit.qmd) · [exercises](exercises/r-toolkit.qmd)

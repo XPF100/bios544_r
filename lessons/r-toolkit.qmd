@@ -1,0 +1,297 @@
+---
+title: "Live lesson: Meet R, RStudio & Quarto"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - skimr
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+options(width = 70)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What are R, RStudio and Quarto, and how do they fit together?
+- How do I store values and use functions?
+- How do I take a first look at a dataset?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Do calculations and save results as objects with `<-`.
+- Call functions with arguments, including `na.rm = TRUE`.
+- Explain the difference between installing and loading a package.
+- Inspect a data frame with `skim()`, `nrow()`, `$`, `summary()` and `table()`.
+- Open, edit and render a Quarto document in an RStudio Project.
+:::
+::::
+:::
+
+::: {.callout-tip}
+## How to use this page
+Every grey code box runs real R **in your browser**. Click **Run Code** to run it, or edit it first. The first run takes a few seconds while R starts up. You don't need RStudio until the last part of the lesson.
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Welcome and how the course runs |
+| 0:05 | R as a calculator; objects |
+| 0:15 | Functions and vectors |
+| 0:25 | Packages |
+| 0:30 | Meet NHANES |
+| 0:45 | Switch to RStudio: Projects and Quarto |
+| 0:55 | Wrap-up and start the exercises |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- Open this page on the projector before students arrive and click **Run Code** on the first box so webR is warm.
+- Live-code by **editing the boxes**, not by revealing finished code: type slowly, say what you type, and let errors happen.
+- Put green/pink sticky notes (or Zoom reactions) on tables: green = done, pink = stuck. Check them at every **Your turn**.
+- The last 10 minutes are in RStudio, not the browser: have a fresh RStudio window ready with no project open.
+:::
+
+## Welcome (5 min)
+
+Public health work runs on data: surveillance counts, survey responses, clinical records. This course teaches you to **get answers from data with code** so the work is checkable, repeatable and shareable.
+
+Each week: **cheat sheet** before class, this **live lesson**, then **exercises** in RStudio uploaded to Canvas.
+
+::: {.callout-note .ask}
+## Ask the room
+Who has used Excel to calculate an average? What would you have to do to redo it next year with new data? Hold that thought: code fixes that.
+:::
+
+## R as a calculator; objects (10 min)
+
+R does arithmetic like a calculator:
+
+```{webr}
+82 / 1.75^2
+```
+
+That's a BMI: weight (kg) ÷ height (m)². But typing the numbers again every time is error-prone. Instead, store values in **objects** with the assignment arrow `<-`:
+
+```{webr}
+weight_kg <- 82
+height_m <- 1.75
+bmi <- weight_kg / height_m^2
+bmi
+```
+
+Nothing prints when you assign. To see an object, type its name.
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Change `weight_kg` to 70 and run **only** `bmi`: it hasn't changed. Rerun the whole box: now it has. Point: R does exactly what you run, in order. That's why we keep code in documents, not in our heads.
+:::
+
+::: {.callout .challenge}
+## Your turn (1 min)
+Change the numbers to a weight of 60 kg and a height of 1.60 m. Is the BMI under 25?
+:::
+
+```{webr}
+weight_kg <- 82
+height_m <- 1.75
+bmi <- weight_kg / height_m^2
+bmi
+```
+
+## Functions and vectors (10 min)
+
+A **function** does a job. Its inputs, the **arguments**, go in parentheses:
+
+```{webr}
+round(bmi, digits = 1)
+```
+
+`c()` *combines* values into a **vector**. Here are the usual hours of sleep for six people:
+
+```{webr}
+sleep_hrs <- c(7, 6, 8, 5, 9, 7)
+sleep_hrs
+mean(sleep_hrs)
+max(sleep_hrs)
+length(sleep_hrs)
+```
+
+Comparisons give `TRUE` or `FALSE` for every value. R counts `TRUE` as 1, so `sum()` counts them and `mean()` gives a proportion:
+
+```{webr}
+sleep_hrs < 7
+sum(sleep_hrs < 7)
+mean(sleep_hrs < 7)
+```
+
+### Missing values
+
+Real data has gaps. R marks a missing value as `NA`, and most functions refuse to guess:
+
+```{webr}
+sleep_hrs <- c(7, 6, NA, 5, 9, 7)
+mean(sleep_hrs)
+mean(sleep_hrs, na.rm = TRUE)
+```
+
+`na.rm = TRUE` means "remove the NAs, then calculate".
+
+::: {.callout .challenge}
+## Your turn (2 min)
+What proportion of these six people sleep **7 hours or more**? Hint: `>=` and `na.rm = TRUE`.
+:::
+
+```{webr}
+sleep_hrs <- c(7, 6, NA, 5, 9, 7)
+mean(______, na.rm = TRUE)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`mean(sleep_hrs >= 7, na.rm = TRUE)` gives 0.6: 3 of the 5 non-missing values. Ask why the denominator is 5, not 6.
+:::
+
+## Packages (5 min)
+
+R comes with basic functions. **Packages** add more, written by other people. There are two steps, and beginners mix them up all the time:
+
+| Step | Code | How often |
+|---|---|---|
+| Install (download) | `install.packages("NHANES")` | once per computer, in the Console |
+| Load (open) | `library(NHANES)` | every time, at the top of your document |
+
+Think of an app on your phone: you install it once, but you open it every time you use it.
+
+```{webr}
+library(dplyr)
+library(skimr)
+library(NHANES)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+In the browser, webR has already installed the packages, so we only load them. Say this out loud: students will need `install.packages()` once in RStudio for the exercises (they should have done it in Setup).
+:::
+
+## Meet NHANES (15 min)
+
+The **National Health and Nutrition Examination Survey** interviews and examines people across the US. The `NHANES` package holds a teaching version with 10,000 records. Start every new dataset with `skim()` from the **skimr** package. It summarizes every column at once: its type, how many values are missing, and for numbers the mean, spread and a tiny histogram:
+
+```{webr}
+skim(NHANES)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+How many rows and columns? Which columns are factors (categories) and which are numeric? Which columns have the most missing values (`n_missing`)? What does the little histogram for `Age` tell you?
+:::
+
+How big is it?
+
+```{webr}
+nrow(NHANES)
+ncol(NHANES)
+```
+
+Pull out **one column** with `$`. RStudio and the browser both auto-complete column names after you type `$`:
+
+```{webr}
+mean(NHANES$Age)
+median(NHANES$Age)
+```
+
+Now BMI:
+
+```{webr}
+mean(NHANES$BMI)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Why `NA`? What do we add?
+:::
+
+```{webr}
+mean(NHANES$BMI, na.rm = TRUE)
+sum(is.na(NHANES$BMI))
+```
+
+`summary()` gives several numbers at once, and `table()` counts a category:
+
+```{webr}
+summary(NHANES$BPSysAve)
+table(NHANES$Diabetes)
+table(NHANES$Gender, NHANES$Diabetes)
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+1. What is the average hours of sleep (`SleepHrsNight`)? Watch out for missing values.
+2. How many people answered `"Yes"` to `PhysActive`?
+:::
+
+```{webr}
+# 1.
+mean(NHANES$SleepHrsNight, ______)
+
+# 2.
+table(______)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answers
+```r
+mean(NHANES$SleepHrsNight, na.rm = TRUE)
+table(NHANES$PhysActive)
+```
+Point out that `SleepHrsNight` is only asked of people 16 and older, which is why so many values are missing. Missing is not always "bad data"; sometimes it means "not asked".
+:::
+
+::: {.callout-caution .callout}
+## Keep this in mind
+This version of NHANES has no survey weights and some people appear more than once, so its averages are **not** estimates for the US population. It's perfect for learning R, not for publishing.
+:::
+
+## Switch to RStudio: Projects and Quarto (10 min)
+
+The rest is a demo in **RStudio**. Watch now; you'll do these exact steps at the start of the exercises.
+
+1. **Make an RStudio Project.** *File → New Project → Existing Directory*, choose your `bios544` folder, click *Create Project*. The project name now shows in the top-right corner.
+2. **Look at the four panes:** Source, Console, Environment, Files.
+3. **Open a Quarto file.** Download this week's starter `.qmd` into the project folder and open it from the Files pane.
+4. **Read its three parts:** the YAML header between the `---` lines, Markdown text, and grey R code chunks.
+5. **Run a chunk** with the green ▶ button, then click **Render**. An `.html` file appears next to the `.qmd`: that's what you upload to Canvas, along with the `.qmd`.
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Deliberately break something before rendering, e.g. type `mean(nhanes$Age)` with a lowercase name. Render fails; show where the error message names the chunk and line. Fix it and render again. Students will hit this in the first ten minutes of the exercises, so showing it now saves a lot of hands in the air.
+:::
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- R does the work, RStudio is where you type, Quarto mixes text and code into a report.
+- `<-` stores a value in an object; type the object's name to see it.
+- Functions take arguments in parentheses; `na.rm = TRUE` skips missing values.
+- Install a package once (Console); load it with `library()` every time.
+- Start every dataset with `skim()`; use `$` to pull out one column.
+- Work inside an RStudio Project so R can always find your files.
+:::
+
+**Now:** open the [exercises](../exercises/r-toolkit.qmd), set up your project and start. Use the rest of class to get as far as you can while help is in the room.

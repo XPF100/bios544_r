@@ -1,0 +1,41 @@
+---
+title: "Exercises: Wrangling data with dplyr"
+subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+## Before you start
+
+1. Open your **bios544** RStudio Project.
+2. If you haven't yet, run this **once in the Console** (not in your .qmd):
+   ```r
+   install.packages("medicaldata")
+   ```
+3. Download [**dplyr-basics-exercises.qmd**](starters/dplyr-basics-exercises.qmd){download="dplyr-basics-exercises.qmd"}, move it into your `bios544` folder, open it, add your name, and render once.
+
+## What's in it
+
+The same COVID-19 testing data as the lesson: `covid_testing` from the medicaldata package. Run `?covid_testing` in the Console for the full codebook; the columns you need are named in each question.
+
+| Part | Questions | Time |
+|---|---|---|
+| Getting oriented | 1–2: rows vs. people | about 10 min |
+| Rows | 3–4: filtering, and a data-quality check | about 25 min |
+| New columns | 5 | about 15 min |
+| Summaries | 6–7: percent positive by group and over time | about 30 min |
+| Plot and reflect | 8–9 | about 10 min |
+
+Written answers go **below each chunk, in full sentences**.
+
+## Grading (20 points)
+
+| | Points |
+|---|---:|
+| Document renders; both files uploaded | 2 |
+| Correct code and output, questions 1–8 | 12 |
+| Written answers in complete sentences | 6 |
+| **Total** | **20** |

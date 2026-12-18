@@ -1,0 +1,45 @@
+---
+title: "Exercises: Visualizing data with ggplot2"
+subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+## Before you start
+
+1. Open RStudio and check the top-right corner says **bios544**. If not: *File → Open Project* and pick `bios544.Rproj`.
+2. Download [**ggplot-grammar-exercises.qmd**](starters/ggplot-grammar-exercises.qmd){download="ggplot-grammar-exercises.qmd"}, move it into your `bios544` folder and open it.
+3. Put your name in the `author:` line, run the **setup** chunk, and render once to check everything works.
+
+## What's in it
+
+You'll work with **`nhanes_adults`**: NHANES records for adults 18 and over, one row per person. The setup chunk makes it for you. Each question tells you the exact columns to use.
+
+| Part | Questions | Time |
+|---|---|---|
+| Building plots | 1–4: histogram, scatterplot, colour, mapping vs. setting | about 35 min |
+| Comparing groups | 5–7: boxplot, bar chart, facets | about 30 min |
+| Polish and debug | 8–9: a presentation-ready plot; fix broken code | about 20 min |
+| Reflection | 10 | about 5 min |
+
+Written answers go **below each chunk, in full sentences**, not inside the code.
+
+::: {.callout-tip .callout-box}
+## Tips
+- Build each plot one layer at a time and run it after each `+`.
+- The warning *"Removed ... rows containing missing values"* is fine; it's not an error.
+- Your cheat sheet's *Which geom* table answers half of these questions.
+:::
+
+## Grading (20 points)
+
+| | Points |
+|---|---:|
+| Document renders; both files uploaded | 2 |
+| Questions 1–7: correct plots | 10 |
+| Questions 8–9: polished plot and fixed code | 4 |
+| Written answers, in sentences, that describe what the plots show | 4 |
+| **Total** | **20** |

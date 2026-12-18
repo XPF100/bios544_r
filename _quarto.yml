@@ -3,129 +3,66 @@ project:
   output-dir: _site
   resources:
     - data/
-    - homework/starters/
+    - exercises/starters/
   render:
     - "*.qmd"
     - "!README.md"
-    - "!homework/starters/"
+    - "!exercises/starters/"
     - "!instructor/"
 
 website:
   title: "BIOS 544: R Programming"
+  description: "Weekly flipped-classroom R course for public health students."
   page-navigation: true
+  reader-mode: true
+  search: true
   navbar:
     left:
-      - href: index.qmd
-        text: Home
-      - href: syllabus.qmd
-        text: Syllabus
-      - href: schedule.qmd
-        text: Schedule
-      - href: project/index.qmd
-        text: Project
-      - href: resources.qmd
-        text: Resources
+      - text: "Home"
+        href: index.qmd
+      - text: "Schedule"
+        href: schedule.qmd
+      - text: "Setup"
+        href: setup.qmd
   sidebar:
     style: docked
     contents:
-      - section: "Weeks"
+      - index.qmd
+      - schedule.qmd
+      - setup.qmd
+      - section: "Week 1: Meet R, RStudio & Quarto"
         contents:
-          - text: "Week 01: Welcome & the R toolkit"
-            href: weeks/week-01.qmd
-          - text: "Week 02: Reproducible research: Quarto, Git & GitHub"
-            href: weeks/week-02.qmd
-          - text: "Week 03: Data visualization I: the grammar of graphics"
-            href: weeks/week-03.qmd
-          - text: "Week 04: Data visualization II: numeric & categorical data"
-            href: weeks/week-04.qmd
-          - text: "Week 05: Data wrangling I: tidy data & dplyr"
-            href: weeks/week-05.qmd
-          - text: "Week 06: Data wrangling II: joins, reshaping & de-duplication"
-            href: weeks/week-06.qmd
-          - text: "Week 07: Dates with lubridate & cleaning a line list"
-            href: weeks/week-07.qmd
-          - text: "Week 08: Writing your own functions"
-            href: weeks/week-08.qmd
-          - text: "Week 09: Qualitative data in R: analyzing text"
-            href: weeks/week-09.qmd
-          - text: "Week 10: Study design, confounding & Simpson's paradox"
-            href: weeks/week-10.qmd
-          - text: "Week 11: Comparing groups: Table 1, t-tests, chi-square & correlation"
-            href: weeks/week-11.qmd
-          - text: "Week 12: Linear regression: crude and adjusted"
-            href: weeks/week-12.qmd
-          - text: "Week 13: Logistic regression: odds ratios"
-            href: weeks/week-13.qmd
-          - text: "Week 14: Reproducible reporting & final projects"
-            href: weeks/week-14.qmd
-      - section: "Cheat sheets"
-        contents:
-          - text: "Welcome & the R toolkit"
+          - text: "Before class: cheat sheet"
             href: cheatsheets/r-toolkit.qmd
-          - text: "Reproducible research: Quarto, Git & GitHub"
-            href: cheatsheets/quarto-git.qmd
-          - text: "Data visualization I: the grammar of graphics"
-            href: cheatsheets/ggplot-grammar.qmd
-          - text: "Data visualization II: numeric & categorical data"
-            href: cheatsheets/viz-types.qmd
-          - text: "Data wrangling I: tidy data & dplyr"
-            href: cheatsheets/dplyr-basics.qmd
-          - text: "Data wrangling II: joins, reshaping & de-duplication"
-            href: cheatsheets/joins-reshaping.qmd
-          - text: "Dates with lubridate & cleaning a line list"
-            href: cheatsheets/dates-cleaning.qmd
-          - text: "Writing your own functions"
-            href: cheatsheets/functions.qmd
-          - text: "Qualitative data in R: analyzing text"
-            href: cheatsheets/text-analysis.qmd
-          - text: "Study design, confounding & Simpson's paradox"
-            href: cheatsheets/confounding.qmd
-          - text: "Comparing groups: Table 1, t-tests, chi-square & correlation"
-            href: cheatsheets/group-comparisons.qmd
-          - text: "Linear regression: crude and adjusted"
-            href: cheatsheets/linear-regression.qmd
-          - text: "Logistic regression: odds ratios"
-            href: cheatsheets/logistic-regression.qmd
-          - text: "Reproducible reporting & final projects"
-            href: cheatsheets/reproducible-reports.qmd
-      - section: "Assignments"
+          - text: "In class: live lesson"
+            href: lessons/r-toolkit.qmd
+          - text: "After the lesson: exercises"
+            href: exercises/r-toolkit.qmd
+      - section: "Week 2: Visualizing data with ggplot2"
         contents:
-          - text: "HW 01: Reproducible research: Quarto, Git & GitHub"
-            href: homework/quarto-git.qmd
-          - text: "HW 02: Data visualization I: the grammar of graphics"
-            href: homework/ggplot-grammar.qmd
-          - text: "HW 03: Data visualization II: numeric & categorical data"
-            href: homework/viz-types.qmd
-          - text: "HW 04: Data wrangling I: tidy data & dplyr"
-            href: homework/dplyr-basics.qmd
-          - text: "HW 05: Data wrangling II: joins, reshaping & de-duplication"
-            href: homework/joins-reshaping.qmd
-          - text: "HW 06: Dates with lubridate & cleaning a line list"
-            href: homework/dates-cleaning.qmd
-          - text: "HW 07: Writing your own functions"
-            href: homework/functions.qmd
-          - text: "HW 08: Qualitative data in R: analyzing text"
-            href: homework/text-analysis.qmd
-          - text: "HW 09: Study design, confounding & Simpson's paradox"
-            href: homework/confounding.qmd
-          - text: "HW 10: Comparing groups: Table 1, t-tests, chi-square & correlation"
-            href: homework/group-comparisons.qmd
-          - text: "HW 11: Linear regression: crude and adjusted"
-            href: homework/linear-regression.qmd
-          - text: "HW 12: Logistic regression: odds ratios"
-            href: homework/logistic-regression.qmd
-          - text: "HW 13: Reproducible reporting & final projects"
-            href: homework/reproducible-reports.qmd
+          - text: "Before class: cheat sheet"
+            href: cheatsheets/ggplot-grammar.qmd
+          - text: "In class: live lesson"
+            href: lessons/ggplot-grammar.qmd
+          - text: "After the lesson: exercises"
+            href: exercises/ggplot-grammar.qmd
+      - section: "Week 3: Wrangling data with dplyr"
+        contents:
+          - text: "Before class: cheat sheet"
+            href: cheatsheets/dplyr-basics.qmd
+          - text: "In class: live lesson"
+            href: lessons/dplyr-basics.qmd
+          - text: "After the lesson: exercises"
+            href: exercises/dplyr-basics.qmd
   page-footer:
-    left: "Adapted from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0)."
+    left: "Lesson design inspired by The Carpentries teaching model. Adapted in part from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0)."
     right: "Rollins School of Public Health, Emory University"
 
 format:
   html:
-    theme: [cosmo, styles.scss]
+    theme: [cosmo, theme.scss]
     toc: true
+    toc-depth: 3
     code-copy: true
     code-overflow: wrap
-
-execute:
-  freeze: auto
+    highlight-style: github

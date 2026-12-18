@@ -1,0 +1,53 @@
+---
+title: "Exercises: Meet R, RStudio & Quarto"
+subtitle: "About 90 minutes · RStudio · 10 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+One rendered **.html** file and the **.qmd** it came from, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+## Part A: Set up (about 20 minutes)
+
+You only do this once; every later week reuses this project.
+
+1. **Make your RStudio Project.** In RStudio: *File → New Project → Existing Directory*, choose your `bios544` folder, click **Create Project**. Check the top-right corner of RStudio: it should say `bios544`.
+2. **Check the packages.** In the **Console**, run:
+   ```r
+   library(tidyverse)
+   library(skimr)
+   library(NHANES)
+   ```
+   If you get *"there is no package called ..."*, run `install.packages(c("tidyverse", "skimr", "NHANES"))` in the Console and try again.
+3. **Get the starter file.** Download [**r-toolkit-exercises.qmd**](starters/r-toolkit-exercises.qmd){download="r-toolkit-exercises.qmd"} and move it into your `bios544` folder. Open it from RStudio's **Files** pane.
+4. **Render it before you change anything.** Click **Render**. If an `.html` file opens, your setup works. If not, ask for help now, not the night it's due.
+
+## Part B: R building blocks (about 20 minutes)
+
+Questions 1–4 are in the starter file. You'll calculate a BMI, make a vector of values, and use `mean()`, `sum()` and `na.rm = TRUE`.
+
+## Part C: Meet NHANES (about 40 minutes)
+
+Questions 5–9 are in the starter file. You'll use `skim()`, `nrow()`, `$`, `summary()` and `table()` to describe the NHANES data, and write short answers in full sentences.
+
+## Part D: Make it yours and submit (about 10 minutes)
+
+10. Put your name in the `author:` line of the YAML header.
+11. Under the heading **About me**, write two or three sentences: your program, and one health question you'd like to answer with data. Make **one word bold**.
+12. **Render** again. Upload the `.html` **and** the `.qmd` to Canvas.
+
+::: {.callout-caution .callout}
+## If it won't render
+Read the error: it names the chunk and line. The usual culprits are a missing `library()`, a misspelled object name (R is case-sensitive: `NHANES`, not `nhanes`) or an unfinished bracket. Still stuck? Upload the `.qmd` anyway, with a note saying where it breaks. You'll get credit for what works.
+:::
+
+## Grading (10 points)
+
+| | Points |
+|---|---:|
+| Renders, and both files uploaded | 2 |
+| Part B: questions 1–4 run and are correct | 3 |
+| Part C: questions 5–9 run, with written answers in sentences | 4 |
+| Part D: name, About me with bold text | 1 |
+| **Total** | **10** |

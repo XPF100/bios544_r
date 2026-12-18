@@ -1,34 +1,240 @@
 ---
-title: "Cheat sheet: Data visualization I: the grammar of graphics"
-toc: false
+title: "Cheat sheet: Visualizing data with ggplot2"
 ---
 
-## ggplot() template
+:::::::: {.cs .cs-ggplot}
 
-::: stub
-To come.
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
 :::
 
-## Common aesthetics
+```{=html}
+<div class="cs-head">
+  <div class="hex">ggplot2</div>
+  <div>
+    <h1>Data visualization with ggplot2<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>ggplot2 builds every plot from the same pieces: a <b>data</b> frame, <b>aesthetic mappings</b> that link columns to visual properties, and <b>geoms</b> that draw shapes. Add layers one at a time with <code>+</code>. All examples use <code>nhanes_adults</code>.</p>
+  </div>
+</div>
+```
 
-::: stub
-To come.
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Basics
+Every plot needs three things:
+```r
+ggplot(<DATA>, aes(<MAPPINGS>)) +
+  <GEOM_FUNCTION>()
+```
+```r
+ggplot(nhanes_adults,
+       aes(x = Age, y = BPSysAve)) +
+  geom_point()
+```
+| Piece | Says |
+|---|---|
+| **data** | which data frame |
+| **aes()** | which column → which visual property |
+| **geom_\*()** | what shape to draw |
+
+::: {.cs-note}
+`+` goes at the **end** of a line, never at the start of the next one.
+:::
+::::
+
+:::: {.cs-sec}
+### Get the data
+```r
+library(tidyverse)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+`tidyverse` loads ggplot2 and dplyr. Adults only, one row per person. The `filter()` and `distinct()` lines are dplyr: next week's topic. Run them as given.
+::::
+
+:::: {.cs-sec}
+### Columns we'll plot
+| Column | Type |
+|---|---|
+| `Age`, `BMI`, `BPSysAve`, `SleepHrsNight` | numeric |
+| `Gender` (`"female"`, `"male"`) | category |
+| `Diabetes`, `PhysActive` (`"No"`, `"Yes"`) | category |
+| `Race1` (5 groups) | category |
+| `HealthGen` (`"Excellent"` … `"Poor"`) | category: self-rated health |
+::::
+
+:::: {.cs-sec}
+### Aesthetics
+Visual properties you can map a column to:
+
+[`x`, `y`]{.fn} position
+
+[`color`]{.fn} outline / point colour
+
+[`fill`]{.fn} inside colour of bars and boxes
+
+[`size`]{.fn} point size · [`shape`]{.fn} point shape
+
+[`alpha`]{.fn} transparency, 0 (clear) to 1 (solid)
+::::
+
+:::: {.cs-sec}
+### Mapping vs. setting
+**Mapping**, inside `aes()`: the look *depends on a column*, and a legend appears.
+```r
+geom_point(aes(color = Gender))
+```
+**Setting**, outside `aes()`: one fixed value, no legend.
+```r
+geom_point(color = "steelblue", alpha = 0.3)
+```
+::: {.cs-note}
+A column name goes **inside** `aes()`. A fixed value goes **outside**.
+:::
+::::
+
+:::: {.cs-sec}
+### Geoms: one variable
+
+#### Numeric
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="6" y="21" width="5" height="6"/><rect class="fl" x="12" y="12" width="5" height="15"/><rect class="fl" x="18" y="5" width="5" height="22"/><rect class="fl" x="24" y="10" width="5" height="17"/><rect class="fl" x="30" y="17" width="5" height="10"/><rect class="fl" x="36" y="23" width="5" height="4"/></svg>
+<p><code class="fn"><b>geom_histogram(binwidth = 2)</b></code> Counts in bins. Try several bin widths.</p></div>
+```
+<span class="ex">`ggplot(nhanes_adults, aes(x = BMI)) + geom_histogram(binwidth = 2)`</span>
+
+#### Category
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="7" y="8" width="8" height="19"/><rect class="fl" x="19" y="14" width="8" height="13"/><rect class="fl" x="31" y="19" width="8" height="8"/></svg>
+<p><code class="fn"><b>geom_bar()</b></code> Counts the rows in each category for you.</p></div>
+```
+<span class="ex">`ggplot(nhanes_adults, aes(x = HealthGen)) + geom_bar()`</span>
+::::
+
+:::: {.cs-sec}
+### Geoms: two variables
+
+#### Numeric x, numeric y
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><circle class="pt" cx="9" cy="22" r="2"/><circle class="pt" cx="15" cy="19" r="2"/><circle class="pt" cx="19" cy="21" r="2"/><circle class="pt" cx="24" cy="14" r="2"/><circle class="pt" cx="29" cy="15" r="2"/><circle class="pt" cx="34" cy="9" r="2"/><circle class="pt" cx="39" cy="7" r="2"/></svg>
+<p><code class="fn"><b>geom_point()</b></code> Scatterplot. Add <code>alpha = 0.2</code> when points overlap.</p></div>
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><path class="st" d="M6 23C14 21 20 17 26 14S36 8 42 6"/></svg>
+<p><code class="fn"><b>geom_smooth()</b></code> Trend line. <code>method = "lm"</code> for a straight line.</p></div>
+```
+
+#### Category x, numeric y
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><path class="st" d="M14 4V9M14 19V25M10 4H18M10 25H18M32 7V12M32 20V24M28 7H36M28 24H36"/><rect class="fl2" x="9" y="9" width="10" height="10"/><path class="st" d="M9 14H19"/><rect class="fl2" x="27" y="12" width="10" height="8"/><path class="st" d="M27 16H37"/></svg>
+<p><code class="fn"><b>geom_boxplot()</b></code> Median (line), middle half (box), unusual values (dots).</p></div>
+```
+<span class="ex">`ggplot(nhanes_adults, aes(x = Diabetes, y = BPSysAve)) + geom_boxplot()`</span>
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Which geom?
+| You have | Use |
+|---|---|
+| 1 numeric | `geom_histogram()` |
+| 1 category | `geom_bar()` |
+| 2 numeric | `geom_point()` + `geom_smooth()` |
+| numeric by category | `geom_boxplot()` |
+::::
+
+:::: {.cs-sec}
+### Position adjustments
+How bars split by a second category sit:
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="7" y="15" width="8" height="12"/><rect class="fl2" x="7" y="8" width="8" height="7"/><rect class="fl" x="19" y="18" width="8" height="9"/><rect class="fl2" x="19" y="10" width="8" height="8"/><rect class="fl" x="31" y="21" width="8" height="6"/><rect class="fl2" x="31" y="13" width="8" height="8"/></svg>
+<p><code class="fn"><b>"stack"</b></code> default: counts piled up.</p></div>
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="7" y="12" width="8" height="15"/><rect class="fl2" x="7" y="3" width="8" height="9"/><rect class="fl" x="19" y="10" width="8" height="17"/><rect class="fl2" x="19" y="3" width="8" height="7"/><rect class="fl" x="31" y="17" width="8" height="10"/><rect class="fl2" x="31" y="3" width="8" height="14"/></svg>
+<p><code class="fn"><b>"fill"</b></code> every bar to 1: compare <b>proportions</b>.</p></div>
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="6" y="9" width="5" height="18"/><rect class="fl2" x="11" y="15" width="5" height="12"/><rect class="fl" x="20" y="13" width="5" height="14"/><rect class="fl2" x="25" y="17" width="5" height="10"/><rect class="fl" x="34" y="19" width="5" height="8"/><rect class="fl2" x="39" y="12" width="5" height="15"/></svg>
+<p><code class="fn"><b>"dodge"</b></code> side by side: compare <b>counts</b>.</p></div>
+```
+```r
+ggplot(nhanes_adults,
+       aes(x = HealthGen, fill = Diabetes)) +
+  geom_bar(position = "fill")
+```
+::::
+
+:::: {.cs-sec}
+### Facets
+One small panel per group, on shared axes.
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><rect x="2" y="2" width="20" height="12" fill="none" stroke="#888"/><rect x="24" y="2" width="20" height="12" fill="none" stroke="#888"/><rect x="2" y="16" width="20" height="12" fill="none" stroke="#888"/><rect x="24" y="16" width="20" height="12" fill="none" stroke="#888"/><circle class="pt" cx="8" cy="10" r="1.5"/><circle class="pt" cx="14" cy="7" r="1.5"/><circle class="pt" cx="30" cy="9" r="1.5"/><circle class="pt" cx="38" cy="6" r="1.5"/><circle class="pt" cx="9" cy="23" r="1.5"/><circle class="pt" cx="16" cy="20" r="1.5"/><circle class="pt" cx="31" cy="24" r="1.5"/><circle class="pt" cx="39" cy="19" r="1.5"/></svg>
+<p><code class="fn"><b>facet_wrap(~ Race1)</b></code> one panel per value, wrapped into rows.</p></div>
+```
+[`facet_grid(Gender ~ Diabetes)`]{.fn} rows by one category, columns by another.
+```r
+ggplot(nhanes_adults, aes(x = BMI)) +
+  geom_histogram(binwidth = 2) +
+  facet_wrap(~ Race1)
+```
+::::
+
+:::: {.cs-sec}
+### Labels
+```r
+... + labs(
+  title = "BP rises with age",
+  x = "Age (years)",
+  y = "Systolic BP (mmHg)",
+  color = "Sex",
+  caption = "Source: NHANES")
+```
+::: {.cs-note}
+A good title states the **finding**, not just the variable names.
+:::
+::::
+
+:::: {.cs-sec}
+### Themes
+[`theme_minimal()`]{.fn} clean, no background
+
+[`theme_bw()`]{.fn} white background, grid lines
+
+[`theme_classic()`]{.fn} axis lines, no grid
+
+[`theme(legend.position = "bottom")`]{.fn} move the legend
+::::
+
+:::: {.cs-sec}
+### Save a plot
+[`ggsave("bp_by_age.png", width = 6, height = 4)`]{.fn} Saves the last plot into your project folder (inches).
+::::
+
+:::: {.cs-sec}
+### Common errors and warnings
+| You see | Usually means |
+|---|---|
+| `could not find function "ggplot"` | run `library(tidyverse)` |
+| only an empty canvas, or an error on `+ geom_...` | a `+` starts a line: move it to the end of the line above |
+| a legend that says `"blue"` | `color = "blue"` is inside `aes()`: move it out |
+| `object 'BMI' not found` | the column is outside `aes()` |
+| `Removed 312 rows containing missing values` | only a note: NA rows were skipped |
+| a pipe between layers | layers join with `+`; pipes are for data steps |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 1 exercises uploaded
+- [ ] For each row of *Which geom?*, think of one NHANES question it could answer
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [ggplot2 reference](https://ggplot2.tidyverse.org/reference/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
 :::
 
-## Mapping vs. setting
-
-::: stub
-To come.
-:::
-
-## facet_wrap() vs. facet_grid()
-
-::: stub
-To come.
-:::
-
-## Labels with labs()
-
-::: stub
-To come.
-:::
+::::::::

@@ -1,0 +1,274 @@
+---
+title: "Live lesson: Visualizing data with ggplot2"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+options(width = 70)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- Why plot data before analyzing it?
+- How is a ggplot built?
+- How do I compare groups in a plot?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Build a plot from data, `aes()` and a geom, adding layers with `+`.
+- Choose a geom that fits the variable types.
+- Map a column to colour, and tell mapping from setting.
+- Split a plot into panels with `facet_wrap()`.
+- Write titles and axis labels that tell the reader the finding.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Why visualize? |
+| 0:05 | Building a plot layer by layer |
+| 0:20 | Colour: mapping vs. setting |
+| 0:30 | Other geoms: histogram, boxplot, bar |
+| 0:42 | Facets |
+| 0:50 | Labels and themes |
+| 0:55 | Wrap-up and start the exercises |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- The hidden setup box already loaded the packages and made `nhanes_adults` (adults, one row per person). Run any box once before class to warm up webR.
+- Build every plot **one line at a time**: run after each `+` so students see what each layer adds.
+- Expect the warning *"Removed ... rows containing missing values"*. Name it once, early, so nobody panics later.
+:::
+
+## Why visualize? (5 min)
+
+Here are average blood pressures for two groups:
+
+```{webr}
+nhanes_adults |>
+  group_by(Diabetes) |>
+  summarize(mean_sbp = mean(BPSysAve, na.rm = TRUE))
+```
+
+Two numbers. They don't tell us how spread out the values are, whether there are extreme values, or how much the groups overlap. A plot does, at a glance. Plot first, summarize second.
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Don't explain `group_by()` and `summarize()` yet; say "this is next week's tool". The point is only that summaries hide things.
+:::
+
+## Building a plot layer by layer (15 min)
+
+Our data: **`nhanes_adults`**, the NHANES records for adults 18 and over, one row per person.
+
+```{webr}
+nrow(nhanes_adults)
+```
+
+**Step 1: data.** An empty canvas:
+
+```{webr}
+ggplot(data = nhanes_adults)
+```
+
+**Step 2: aesthetics.** Which columns go on which axis. Axes appear, still no data drawn:
+
+```{webr}
+ggplot(data = nhanes_adults, mapping = aes(x = Age, y = BPSysAve))
+```
+
+**Step 3: geom.** What shape to draw. Add it with `+`:
+
+```{webr}
+ggplot(data = nhanes_adults, mapping = aes(x = Age, y = BPSysAve)) +
+  geom_point()
+```
+
+::: {.callout-note .ask}
+## Ask the room
+What's the pattern? Why is there a wall of points at age 80?
+:::
+
+Points overlap heavily. Make them see-through, and add a trend layer:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth()
+```
+
+You can drop `data =` and `mapping =` once you know the order. Most people do.
+
+::: {.callout .challenge}
+## Your turn (2 min)
+Change the plot to show **BMI** on the x-axis and systolic blood pressure on the y-axis.
+:::
+
+```{webr}
+ggplot(nhanes_adults, aes(x = ______, y = BPSysAve)) +
+  geom_point(alpha = 0.2)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Answer: `x = BMI`. Then break it on purpose: move the `+` to the start of the second line and run. Only the empty canvas appears (or an error). "The `+` goes at the end of the line."
+:::
+
+## Colour: mapping vs. setting (10 min)
+
+**Mapping** a column to colour, inside `aes()`, gives every group its own colour and a legend:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve, color = Gender)) +
+  geom_point(alpha = 0.3)
+```
+
+**Setting** a colour, outside `aes()`, paints everything the same:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve)) +
+  geom_point(color = "steelblue", alpha = 0.3)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Predict before running: what happens if we put `color = "steelblue"` **inside** `aes()`?
+:::
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve, color = "steelblue")) +
+  geom_point(alpha = 0.3)
+```
+
+R treats `"steelblue"` as a one-value column, uses its default colour, and makes a legend for it. Rule: **a column name goes inside `aes()`; a fixed value goes outside.**
+
+## Other geoms (12 min)
+
+**One numeric variable: histogram.**
+
+```{webr}
+ggplot(nhanes_adults, aes(x = BMI)) +
+  geom_histogram(binwidth = 2)
+```
+
+Try `binwidth = 1` and `binwidth = 5`: same data, different story. Always try a few.
+
+**Numeric by category: boxplot.** The line is the median, the box holds the middle half of people, dots are unusual values.
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Diabetes, y = BPSysAve)) +
+  geom_boxplot()
+```
+
+**One category: bar chart.** `geom_bar()` counts the rows for you:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = HealthGen)) +
+  geom_bar()
+```
+
+::: {.callout-note .ask}
+## Ask the room
+What is the `NA` bar? Should it be in a report? (We'll learn to remove it with `filter()` next week.)
+:::
+
+Fill bars by a second category; `position = "fill"` turns counts into proportions:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = HealthGen, fill = Diabetes)) +
+  geom_bar(position = "fill")
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Make a boxplot of **hours of sleep** (`SleepHrsNight`) for people who are and aren't physically active (`PhysActive`).
+:::
+
+```{webr}
+ggplot(nhanes_adults, aes(x = ______, y = ______)) +
+  ______
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+```r
+ggplot(nhanes_adults, aes(x = PhysActive, y = SleepHrsNight)) +
+  geom_boxplot()
+```
+Sleep hours are whole numbers, so the boxes look blocky. Good moment to say "look at your data's values, not just the shape".
+:::
+
+## Facets (8 min)
+
+Colour works for two or three groups. For more, give each group its own panel:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = BMI)) +
+  geom_histogram(binwidth = 2) +
+  facet_wrap(~ Race1)
+```
+
+Panels share the same axes by default, so they're easy to compare. Facet by two categories with `facet_grid()`:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve)) +
+  geom_point(alpha = 0.2) +
+  facet_grid(Gender ~ Diabetes)
+```
+
+## Labels and themes (5 min)
+
+A plot for other people needs words. The best titles state the finding:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Age, y = BPSysAve, color = Gender)) +
+  geom_point(alpha = 0.2) +
+  geom_smooth() +
+  labs(
+    title = "Systolic blood pressure rises with age",
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    color = "Sex",
+    caption = "Source: NHANES 2009-2012 teaching data (not weighted)"
+  ) +
+  theme_minimal()
+```
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Every ggplot is **data + `aes()` + a geom**; add layers with `+` at the end of a line.
+- Pick the geom from the variable types: histogram, bar, scatter, boxplot.
+- Column names go **inside** `aes()` (mapping); fixed values go **outside** (setting).
+- `facet_wrap()` gives one panel per group on shared axes.
+- Label everything; a title should say what the reader should see.
+:::
+
+**Now:** open the [exercises](../exercises/ggplot-grammar.qmd) and start in RStudio.

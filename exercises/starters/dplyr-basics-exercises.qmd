@@ -1,0 +1,129 @@
+---
+title: "Exercises: Wrangling data with dplyr"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(medicaldata)
+covid <- covid_testing
+```
+
+## Getting oriented
+
+### 1. First look
+
+Use `skim()` on `covid`.
+
+```{r}
+
+```
+
+*How many rows and columns are there? What does one row represent?*
+
+**Your answer:**
+
+### 2. Tests vs. people
+
+Use `n_distinct()` on `subject_id` to count the number of different people tested.
+
+```{r}
+
+```
+
+*Why is this number smaller than the number of rows?*
+
+**Your answer:**
+
+## Rows
+
+### 3. Filtering
+
+a. Keep the tests with an `"invalid"` `result`. How many are there?
+
+b. Keep the tests collected in the NICU or PICU (`clinic_name` is `"nicu"` or `"picu"`). Use `%in%`.
+
+```{r}
+
+```
+
+### 4. A data-quality check
+
+a. Use `arrange()` with `desc()` to look at the oldest ages. Then use `filter()` to find how many tests have an `age` **over 100**.
+
+b. Make a new data frame called `covid_clean` that **removes** those rows. Use `covid_clean` for the rest of the exercises.
+
+```{r}
+
+```
+
+*Why do you think those ages are in the data? Is removing them the right call, or is there something better to do? (One or two sentences.)*
+
+**Your answer:**
+
+## New columns
+
+### 5. mutate()
+
+Using `covid_clean`, add two columns with `mutate()`:
+
+- `age_group`: `"child"` if `age` is under 18, otherwise `"adult"` (use `if_else()`)
+- `positive`: `TRUE` if `result` is `"positive"`, otherwise `FALSE`
+
+Save the result back to `covid_clean` with `<-`, then use `count()` to show how many tests are in each `age_group`.
+
+```{r}
+
+```
+
+## Summaries
+
+### 6. Percent positive by group
+
+**Exclude invalid tests** (`result != "invalid"`), then compute the number of tests and the percent positive:
+
+a. for each `age_group`
+
+b. for each `demo_group`, sorted from highest to lowest percent positive
+
+```{r}
+
+```
+
+*Write two sentences describing what you found. Is there a group whose percentage you would not trust? Why?*
+
+**Your answer:**
+
+### 7. Early vs. later in the pandemic
+
+Make a new variable `period` that is `"early"` when `pan_day` is 50 or less and `"later"` otherwise. Compare the percent positive between the two periods (excluding invalid tests).
+
+```{r}
+
+```
+
+*Did the percent positive change much between the two periods? The number of tests did change: give one reason why more (or fewer) tests could be done later in the pandemic, and how that could affect the percent positive even if the amount of virus stayed the same.*
+
+**Your answer:**
+
+## Plot and reflect
+
+### 8. Wrangle, then plot
+
+Using `covid_clean` with invalid tests removed, make a bar chart of the **number of positive tests per day** of the pandemic. Hint: `filter()` to positive tests, `count(pan_day)`, then `ggplot()` with `geom_col()`. Add axis labels.
+
+```{r}
+
+```
+
+### 9. Reflection
+
+*Name one question about COVID-19 in Philadelphia that this data **cannot** answer, and explain why. (Hint: who gets tested at a children's hospital?)*
+
+**Your answer:**

@@ -1,0 +1,271 @@
+---
+title: "Live lesson: Wrangling data with dplyr"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - skimr
+  resources:
+    - ../data/covid_testing.csv
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(skimr)
+covid <- read.csv("data/covid_testing.csv") |> as_tibble()
+options(width = 70)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What makes data "tidy"?
+- How do I keep only the rows and columns I need?
+- How do I create new variables and summarize by group?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Say what one row of a dataset represents.
+- Chain steps with the pipe `|>`.
+- Use `filter()`, `select()`, `arrange()` and `mutate()`.
+- Compute counts and percentages by group with `count()`, `group_by()` and `summarize()`.
+- Spot an impossible value and decide what to do about it.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | The data, and what one row is |
+| 0:07 | The pipe |
+| 0:12 | Rows: `filter()` and `arrange()` |
+| 0:25 | Columns: `select()` and `mutate()` |
+| 0:35 | Counting and grouped summaries |
+| 0:50 | Wrangle, then plot |
+| 0:55 | Wrap-up and start the exercises |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- The hidden setup box loaded dplyr and read the data into `covid`. In RStudio, students get it from `medicaldata::covid_testing` instead; the columns are identical.
+- Say "and then" out loud every time you type `|>`.
+- The data-quality moment (ages over 100) is the hook for the exercises. Don't resolve it fully here.
+:::
+
+## The data, and what one row is (7 min)
+
+`covid`: **15,524 COVID-19 tests** from the first 107 days of the pandemic at the Children's Hospital of Philadelphia.
+
+```{webr}
+skim(covid)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Is one row one person or one test? How could we check?
+:::
+
+```{webr}
+nrow(covid)
+n_distinct(covid$subject_id)
+```
+
+Fewer people than rows, so one row is **one test**. Tidy data: each variable a column, each observation a row, each value a cell. Knowing what the observation is tells you what your counts mean.
+
+## The pipe (5 min)
+
+`|>` passes the data on to the next step. Read it as **"and then"**. These two lines do the same thing:
+
+```{webr}
+head(covid, 3)
+covid |> head(3)
+```
+
+The pipe pays off when there are several steps: "take covid, **and then** keep positives, **and then** count by clinic".
+
+## Rows: `filter()` and `arrange()` (13 min)
+
+`filter()` keeps the rows that meet a condition. Note the **double** `==` and the quotes around the value:
+
+```{webr}
+covid |>
+  filter(result == "positive")
+```
+
+Several conditions, separated by commas, must **all** be true:
+
+```{webr}
+covid |>
+  filter(result == "positive", age >= 18)
+```
+
+`%in%` matches any value in a list:
+
+```{webr}
+covid |>
+  filter(clinic_name %in% c("nicu", "picu"))
+```
+
+`arrange()` sorts. `desc()` flips the order:
+
+```{webr}
+covid |>
+  arrange(desc(age)) |>
+  select(subject_id, age, demo_group, clinic_name)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Look at the top ages. Is that possible at a children's hospital? What might have happened?
+:::
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Keep tests that were collected at a drive-through (`drive_thru_ind` is `1`) **and** came back `"positive"`. How many rows?
+:::
+
+```{webr}
+covid |>
+  filter(______, ______)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+```r
+covid |>
+  filter(drive_thru_ind == 1, result == "positive")
+```
+Then show the classic error: `filter(result = "positive")` with one `=`. Read the message together.
+:::
+
+## Columns: `select()` and `mutate()` (10 min)
+
+`select()` keeps the columns you name. A minus sign drops a column:
+
+```{webr}
+covid |>
+  select(subject_id, age, result)
+```
+
+`mutate()` adds new columns made from existing ones:
+
+```{webr}
+covid |>
+  mutate(
+    positive  = result == "positive",
+    age_group = if_else(age >= 18, "adult", "child")
+  ) |>
+  select(subject_id, age, age_group, result, positive)
+```
+
+Nothing changed in `covid` itself: we only printed a result. To **keep** a change, save it with `<-`:
+
+```{webr}
+covid <- covid |>
+  mutate(
+    positive  = result == "positive",
+    age_group = if_else(age >= 18, "adult", "child")
+  )
+```
+
+## Counting and grouped summaries (15 min)
+
+`count()` is the fastest way to tally:
+
+```{webr}
+covid |>
+  count(result)
+```
+
+```{webr}
+covid |>
+  count(clinic_name, sort = TRUE)
+```
+
+`group_by()` + `summarize()` gives one row per group with any summary you like. Percent positive = positive tests ÷ all tests × 100. Since `positive` is `TRUE`/`FALSE`, its mean is the proportion:
+
+```{webr}
+covid |>
+  filter(result != "invalid") |>
+  group_by(age_group) |>
+  summarize(
+    n_tests      = n(),
+    n_positive   = sum(positive),
+    pct_positive = mean(positive) * 100
+  )
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Why did we remove invalid tests first? What would happen to the percentage if we left them in?
+:::
+
+::: {.callout .challenge}
+## Your turn (4 min)
+Compute the number of tests and percent positive for each `demo_group`, excluding invalid tests, sorted from highest to lowest percent positive.
+:::
+
+```{webr}
+covid |>
+  filter(result != "invalid") |>
+  group_by(______) |>
+  summarize(
+    n_tests = n(),
+    pct_positive = ______
+  ) |>
+  arrange(______)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+```r
+covid |>
+  filter(result != "invalid") |>
+  group_by(demo_group) |>
+  summarize(n_tests = n(), pct_positive = mean(positive) * 100) |>
+  arrange(desc(pct_positive))
+```
+Point at `"unidentified"`: one test. A percentage from one test means nothing; always show `n` next to a percent.
+:::
+
+## Wrangle, then plot (5 min)
+
+dplyr and ggplot2 work together: wrangle with `|>`, then hand the result to `ggplot()`. Tests per day of the pandemic:
+
+```{webr}
+covid |>
+  count(pan_day, result) |>
+  ggplot(aes(x = pan_day, y = n, fill = result)) +
+  geom_col() +
+  labs(x = "Day of the pandemic", y = "Number of tests", fill = "Result")
+```
+
+Pipes (`|>`) join data steps; `+` joins plot layers.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Know what one row is before you count anything.
+- `|>` means "and then": data flows through each step.
+- `filter()` picks rows, `select()` picks columns, `arrange()` sorts, `mutate()` adds columns.
+- `count()` tallies; `group_by()` + `summarize()` gives one row per group.
+- `mean(x == "value") * 100` is a percentage. Always show the `n` beside it.
+- Save changes with `<-`, or they disappear.
+:::
+
+**Now:** open the [exercises](../exercises/dplyr-basics.qmd) and start in RStudio.

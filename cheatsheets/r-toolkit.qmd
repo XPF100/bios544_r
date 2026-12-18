@@ -1,34 +1,253 @@
 ---
-title: "Cheat sheet: Welcome & the R toolkit"
-toc: false
+title: "Cheat sheet: Meet R, RStudio & Quarto"
 ---
 
-## RStudio panes & shortcuts
+:::::::: {.cs}
 
-::: stub
-To come.
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
 :::
 
-## Objects and assignment
+```{=html}
+<div class="cs-head">
+  <div class="hex">R +<br>RStudio</div>
+  <div>
+    <h1>R, RStudio &amp; Quarto basics<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p><b>R</b> is the language that does the calculations, <b>RStudio</b> is the program you type it into, and <b>Quarto</b> documents mix text with R code and render to a web page. This week: store values, call functions, load packages, and take a first look at real data.</p>
+  </div>
+</div>
+```
 
-::: stub
-To come.
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### The three tools
+| Tool | What it is |
+|---|---|
+| **R** | the language that does the work |
+| **RStudio** | where you type R (open this one) |
+| **Quarto** `.qmd` | text + R code; click **Render** to make `.html` |
+
+An **RStudio Project** (`.Rproj`) is a folder that RStudio treats as home base, so R can always find your files. *File → New Project → Existing Directory.*
+::::
+
+:::: {.cs-sec}
+### RStudio's four panes
+```{=html}
+<div class="panes">
+  <div><b>Source</b>write and save your .qmd</div>
+  <div><b>Environment</b>objects you've made</div>
+  <div><b>Console</b>one-off commands, installs</div>
+  <div><b>Files · Plots · Help</b>find files, see plots, read help</div>
+</div>
+```
+Run the current line: **Ctrl + Enter** (Win) · **Cmd + Return** (Mac). Run a whole chunk with the green ▶.
+::::
+
+:::: {.cs-sec}
+### Objects and assignment
+`<-` stores a value under a name (read it as "gets").
+
+```r
+weight_kg <- 82
+height_m  <- 1.75
+bmi <- weight_kg / height_m^2
+bmi
+#> [1] 26.8
+```
+BMI = weight (kg) ÷ height (m)²
+
+Type `<-` with **Alt + −** (Win) · **Option + −** (Mac).
+
+#### Naming rules
+- lowercase words joined with `_`: `weight_kg`
+- no spaces; can't start with a number
+- R is case-sensitive: `BMI` ≠ `bmi`
+::::
+
+:::: {.cs-sec}
+### Functions and arguments
+A function does a job. Its inputs, the **arguments**, go in parentheses, separated by commas.
+
+[`round(x, digits = 0)`]{.fn} Round a number. `round(26.7755, digits = 1)` gives 26.8
+
+[`sqrt(x)`]{.fn} Square root.
+
+[`?mean`]{.fn} Open the help page (or put the cursor on a function and press **F1**).
+::::
+
+:::: {.cs-sec}
+### Vectors
+`c()` **combines** values into a vector.
+```{=html}
+<div class="ill"><span class="mt" style="--c:6"><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b></span><span>one vector, six values</span></div>
+```
+```r
+sleep_hrs <- c(7, 6, 8, 5, 9, 7)
+```
+[`mean(x)`]{.fn} average · [`median(x)`]{.fn} middle value
+
+[`min(x)`]{.fn} [`max(x)`]{.fn} smallest, largest · [`sum(x)`]{.fn} total
+
+[`length(x)`]{.fn} how many values
+::::
+
+:::: {.cs-sec}
+### Comparisons make TRUE / FALSE
+| Code | Means |
+|---|---|
+| `==` `!=` | equal, not equal |
+| `<` `<=` `>` `>=` | less / greater than |
+
+```r
+sleep_hrs < 7         # TRUE/FALSE each
+sum(sleep_hrs < 7)    # 2
+mean(sleep_hrs < 7)   # 0.33
+```
+R counts `TRUE` as 1 and `FALSE` as 0, so `sum()` counts **how many** and `mean()` gives the **proportion**.
+::::
+
+:::: {.cs-sec}
+### Missing values: NA
+`NA` marks a missing value. Most functions return `NA` if any value is missing.
+
+[`mean(x, na.rm = TRUE)`]{.fn} Drop the NAs, then calculate.
+
+[`is.na(x)`]{.fn} `TRUE` where a value is missing.
+
+[`sum(is.na(x))`]{.fn} How many are missing.
+::::
+
+:::: {.cs-sec}
+### Packages: install once, load every time
+[`install.packages("skimr")`]{.fn} **Install**: in the Console, once per computer.
+
+[`library(skimr)`]{.fn} **Load**: at the top of your `.qmd`, every time.
+
+Quotes to install, no quotes to load. Never put `install.packages()` in a `.qmd`.
+
+#### This course so far
+[`tidyverse`]{.fn} data tools (ggplot2, dplyr, ...)
+
+[`skimr`]{.fn} quick summaries of a whole dataset
+
+[`NHANES`]{.fn} this week's data
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### This week's data: NHANES
+The **National Health and Nutrition Examination Survey** measures the health of people in the US through CDC interviews and exams. The `NHANES` package has **10,000 records** from 2009–2012, 76 columns.
+
+::: {.cs-note}
+A teaching version: no survey weights, and some people appear twice, so its numbers are **not** national estimates.
 :::
 
-## Functions and arguments
+| Column | Meaning · values |
+|---|---|
+| `ID` | participant ID |
+| `Gender` | `"female"`, `"male"` |
+| `Age` | years, 0–80 (80 = 80+) |
+| `Race1` | `"Black"`, `"Hispanic"`, `"Mexican"`, `"White"`, `"Other"` |
+| `BMI` | body mass index, kg/m² |
+| `BPSysAve` | average systolic BP, mmHg |
+| `Diabetes` | `"No"`, `"Yes"` |
+| `SleepHrsNight` | hours of sleep a night (age 16+) |
+| `PhysActive` | `"No"`, `"Yes"` (sport/fitness) |
+::::
 
-::: stub
-To come.
+:::: {.cs-sec}
+### Look at a whole dataset
+```r
+library(skimr)
+library(NHANES)
+```
+[`skim(data)`]{.fn} **Start here.** One line per column: type, `n_missing`, `complete_rate`; for numbers the mean, sd, quartiles and a tiny histogram; for factors the most common values.
+<span class="ex">`skim(NHANES)`</span>
+
+[`nrow(data)`]{.fn} [`ncol(data)`]{.fn} Number of rows, columns.
+
+[`head(data)`]{.fn} First 6 rows.
+
+[`View(data)`]{.fn} Spreadsheet view (RStudio only; capital V).
+
+[`data$column`]{.fn} Pull out one column.
+<span class="ex">`NHANES$Age`</span>
+::::
+
+:::: {.cs-sec}
+### Summarize one column
+[`mean(NHANES$Age)`]{.fn} average age
+
+[`median(NHANES$BMI, na.rm = TRUE)`]{.fn} median BMI, skipping NAs
+
+[`summary(NHANES$BPSysAve)`]{.fn} min, quartiles, mean, max, NAs
+
+[`table(NHANES$Diabetes)`]{.fn} count each value
+
+[`table(NHANES$Gender, NHANES$Diabetes)`]{.fn} counts for each combination
+::::
+
+:::: {.cs-sec}
+### Data types
+| Type | Example |
+|---|---|
+| numeric | `82`, `26.8` |
+| character | `"female"` (in quotes) |
+| logical | `TRUE`, `FALSE` |
+| factor | categories: `"No"`, `"Yes"` |
+| `NA` | missing |
+
+`skim()` groups columns by type, so it's a quick way to check.
+::::
+
+:::: {.cs-sec}
+### Anatomy of a Quarto document
+````markdown
+---
+title: "My exercises"   # YAML
+author: "Your Name"
+---
+
+## A heading           # Markdown
+Some **bold** text.
+
+```{{r}}
+mean(c(7, 6, 8))      # R chunk
+```
+````
+**Render** turns the `.qmd` into an `.html` file next to it. Upload both to Canvas.
+
+Insert a chunk: **Ctrl + Alt + I** (Win) · **Cmd + Option + I** (Mac).
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `could not find function "skim"` | run `library(skimr)` first |
+| `object 'nhanes' not found` | case matters: `NHANES` |
+| `there is no package called` | install it in the Console |
+| `unexpected ')'` | brackets or quotes don't match |
+| `+` in the Console | R is waiting: finish the line or press **Esc** |
+| Render fails | read the message: it names the chunk and line |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] R, RStudio and packages installed ([Setup](../setup.qmd))
+- [ ] A `bios544` folder on your computer
+- [ ] One question about health in the US a survey like NHANES could answer
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Posit cheat sheets](https://posit.co/resources/cheatsheets/) · [R for Data Science](https://r4ds.hadley.nz)</span>
 :::
 
-## Installing vs. loading packages
-
-::: stub
-To come.
-:::
-
-## Inspecting data: glimpse(), head(), View()
-
-::: stub
-To come.
-:::
+::::::::

@@ -1,30 +1,21 @@
-# BIOS 544: R Programming — course website
+# BIOS 544 · flipped Carpentries-style mockup (weeks 1–3)
 
-Quarto website for BIOS 544 (Rollins School of Public Health, Emory University).
-Adapted from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0); this site is shared under the same license.
+Each week = three files, named by topic (no week numbers or due dates inside, so weeks can be reordered):
 
-**Live site:** https://xpf100.github.io/bios544_r/
+| Piece | File | Format |
+|---|---|---|
+| Cheat sheet (read the week before, prints to 2 pages) | `cheatsheets/<slug>.qmd` | plain HTML |
+| Live lesson (60 min, instructor runs code in webR) | `lessons/<slug>.qmd` | `live-html` (Quarto Live / webR) |
+| Exercises (about 90 min, RStudio, upload to Canvas) | `exercises/<slug>.qmd` + `exercises/starters/<slug>-exercises.qmd` | page + downloadable starter |
+| Answer key (not rendered into the site) | `instructor/<slug>-key.qmd` | render on your own machine |
 
-## Layout
-- `_build/weeks.py`: the topic map. **The order of this list is the course order.**
-- `weeks/week-NN.qmd`, `schedule.qmd`, sidebar: generated; the only places that tie a topic to a week, an assignment number, or a due date
-- `slides/<topic>.qmd`: plain revealjs decks (no webR); slide links open in a new tab
-- `labs/<topic>.qmd`, `cheatsheets/<topic>.qmd`: [Quarto Live](https://github.com/r-wasm/quarto-live) pages, where R runs in the browser via webR
-- `homework/<topic>.qmd`: plain Quarto pages; students complete `homework/starters/<topic>-starter.qmd` in RStudio
-- `data/`: datasets shipped with the site (used by the live pages)
-- `_build/weeks.py`: the 14-week topic map; `_build/make_site.py` regenerates stub pages and never overwrites a finished page
+Slugs built: `r-toolkit`, `ggplot-grammar`, `dplyr-basics`. The week order lives in `_quarto.yml` (sidebar) and `schedule.qmd`.
 
-## Working on it
-- Preview: open `bios544.Rproj` in RStudio and run `quarto preview` in the Terminal (needs R with knitr, rmarkdown, dplyr)
-- Publish: `quarto publish gh-pages`
-- Answer keys live in a local `instructor/` folder, which is git-ignored so keys never become public
+## Render
 
-## Modularity rules
-- Slides, labs, cheat sheets, and assignments never mention week numbers, assignment numbers, due dates, or "next week".
-- Files are named by topic, never by week. To reorder the course, reorder `_build/weeks.py` and rerun `python3 _build/make_site.py .`; no module file changes.
+```bash
+quarto render          # site into _site/
+quarto preview         # webR needs a web server; open lessons through preview, not as files
+```
 
-## Exercise conventions (labs and slide "Your turn" slides)
-- Every exercise prompt ends with a **Use:** box (`::: {.use-box}`) naming the exact column names, values (with quotes for text), functions, and new column names, so students never need the codebook open.
-- Lab exercises have a hint, a solution, and a check block with targeted feedback for common mistakes.
-- Slide "Your turn" code is static with blanks; the answer and its output appear on the next click.
-- No clock-time questions (24-hour times confuse beginners).
+Needs R with `knitr` (the lessons use `engine: knitr`). webR downloads `dplyr`, `ggplot2` and `NHANES` in the browser the first time a lesson page runs.
