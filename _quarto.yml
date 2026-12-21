@@ -26,6 +26,7 @@ website:
         href: setup.qmd
   sidebar:
     style: docked
+    collapse-level: 1
     contents:
       - section: "Week 1: Meet R, RStudio & Quarto"
         contents:
