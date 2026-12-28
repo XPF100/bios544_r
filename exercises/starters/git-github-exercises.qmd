@@ -1,0 +1,95 @@
+---
+title: "Lab: Git & GitHub for your project"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+Most of this lab happens in RStudio's **Git pane** and on **GitHub**, not in code chunks. Record what you did here, then render and upload as usual.
+
+## Part 1: Setup
+
+### 1. Check your setup
+
+Run this chunk. It should show your name and email under *Git global (user)* and a token under *GitHub user*.
+
+```{r}
+usethis::git_sitrep()
+```
+
+*Did everything show up? If you had to fix something, what was it?*
+
+**Your answer:**
+
+### 2. Your GitHub username
+
+**Your answer:**
+
+## Part 2: Your project repository
+
+### 3. Choose your dataset, then clone your repository
+
+Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then accept the email invitation to your project repository, `bios544-project-<your username>` in the **BIOS-R-Programming-Course** organization (also listed at <https://github.com/BIOS-R-Programming-Course>). It already has the files and folders your project needs.
+
+Then clone it as an RStudio Project (**File → New Project → Version Control → Git**).
+
+*Which dataset did you choose, and why? Paste the link to your repository.*
+
+**Your answer:**
+
+### 4. Your first commit
+
+1. Open `README.md`: fill in your name and your dataset, and add one question you're curious about.
+2. **Commit** with a clear message, and **push**.
+
+*Paste the link to your commit. On GitHub: click "commits", then your commit, and copy the address from the browser.*
+
+**Your answer:**
+
+### 5. Add your data and start your project log
+
+This is **Checkpoint 1**.
+
+1. Download your dataset's file(s) from the datasets page into the repository's `data/` folder.
+2. In `project-log.qmd`, under *Week 2*, put your name in the author line, then finish the chunk so it loads your data (`read_csv()`, or `read_excel()` from `library(readxl)`) and runs `skim()`. Render it.
+3. Commit and push.
+
+From now on, every lab's **project step** goes in `project-log.qmd` in this repository, never in a lab file.
+
+*Paste the link to the commit.*
+
+**Your answer:**
+
+### 6. Pull a change made somewhere else
+
+On **GitHub's website**, open `README.md`, click the pencil icon, add one line (for example, the date you started), and commit it there. Back in RStudio, **pull**.
+
+*What changed in your copy after you pulled?*
+
+**Your answer:**
+
+### 7. A rejected push, on purpose
+
+1. On GitHub's website, edit `README.md` again and commit.
+2. **Without pulling**, edit a **different** line of `README.md` in RStudio, commit, and push.
+
+*What did the error message say? What did you do to fix it?*
+
+**Your answer:**
+
+## Part 3: Reflect
+
+### 8. Why this happens in real life
+
+*The rejected push in question 7 happened because two copies of your repository changed. Give one real situation where that could happen to you this semester (hint: think about more than one computer).*
+
+**Your answer:**
+
+### 9. Commit messages
+
+*Rewrite these two commit messages so you would know what changed if you read them in a month: "update" and "fixed stuff".*
+
+**Your answer:**

@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Project datasets – BIOS 544: R Programming</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../project/part1.html" rel="next">
+<link href="../project/index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-25f35880fc59f179d20f9249f5292490.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-c737550d17d15c105f651f6f99df7526.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">BIOS 544: R Programming</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Schedule</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../setup.html"> 
+<span class="menu-text">Setup</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../project/index.html" aria-current="page"> 
+<span class="menu-text">Project</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../project/index.html">Project</a></li><li class="breadcrumb-item"><a href="../project/datasets.html">Project datasets</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 1: Meet R, RStudio &amp; Quarto</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/r-toolkit.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/r-toolkit.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/r-toolkit.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 2: Git &amp; GitHub for your project</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/git-github.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/git-github.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/git-github.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 3: Visualizing data with ggplot2</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/ggplot-grammar.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/ggplot-grammar.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/ggplot-grammar.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 4: Wrangling data with dplyr</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/dplyr-basics.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/dplyr-basics.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/dplyr-basics.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 5: Numeric &amp; categorical data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/viz-types.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/viz-types.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/viz-types.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 6: Joins, reshaping &amp; de-duplication</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/joins-reshaping.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/joins-reshaping.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/joins-reshaping.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 7: Dates &amp; cleaning a line list</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/dates-cleaning.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/dates-cleaning.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/dates-cleaning.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 8: Writing your own functions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/functions.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/functions.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/functions.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 9: Study design &amp; confounding</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/confounding.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/confounding.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/confounding.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 10: Analyzing text</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/text-analysis.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/text-analysis.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/text-analysis.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 11: Comparing groups</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/group-comparisons.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/group-comparisons.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/group-comparisons.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 12: Linear regression</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/linear-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/linear-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/linear-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 13: Logistic regression</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/logistic-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/logistic-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/logistic-regression.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false">
+ <span class="menu-text">Week 14: Reproducible reporting</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cheatsheets/reproducible-reports.html" class="sidebar-item-text sidebar-link"><i class="bi bi-file-earmark-text" role="img">
+</i> 
+ <span class="menu-text">Cheat sheet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/reproducible-reports.html" class="sidebar-item-text sidebar-link"><i class="bi bi-play-btn" role="img">
+</i> 
+ <span class="menu-text">Lecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/reproducible-reports.html" class="sidebar-item-text sidebar-link"><i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Lab</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true">
+ <span class="menu-text">Project</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/index.html" class="sidebar-item-text sidebar-link"><i class="bi bi-person" role="img">
+</i> 
+ <span class="menu-text">Overview &amp; timeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/datasets.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-database" role="img">
+</i> 
+ <span class="menu-text">Project datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/part1.html" class="sidebar-item-text sidebar-link"><i class="bi bi-1-circle" role="img">
+</i> 
+ <span class="menu-text">Part 1: Explore</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/part2.html" class="sidebar-item-text sidebar-link"><i class="bi bi-2-circle" role="img">
+</i> 
+ <span class="menu-text">Part 2: Plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/part3.html" class="sidebar-item-text sidebar-link"><i class="bi bi-3-circle" role="img">
+</i> 
+ <span class="menu-text">Part 3: Analyze &amp; report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/poster.html" class="sidebar-item-text sidebar-link"><i class="bi bi-easel" role="img">
+</i> 
+ <span class="menu-text">Poster guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../project/analysis-guide.html" class="sidebar-item-text sidebar-link"><i class="bi bi-signpost-split" role="img">
+</i> 
+ <span class="menu-text">Analysis guide</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#measles-vaccination-in-schools" id="toc-measles-vaccination-in-schools" class="nav-link active" data-scroll-target="#measles-vaccination-in-schools">Measles vaccination in schools</a></li>
+  <li><a href="#nyc-dog-bites" id="toc-nyc-dog-bites" class="nav-link" data-scroll-target="#nyc-dog-bites">NYC dog bites</a></li>
+  <li><a href="#hiv-by-county-aidsvu" id="toc-hiv-by-county-aidsvu" class="nav-link" data-scroll-target="#hiv-by-county-aidsvu">HIV by county (AIDSVu)</a></li>
+  <li><a href="#hospital-acquired-infections" id="toc-hospital-acquired-infections" class="nav-link" data-scroll-target="#hospital-acquired-infections">Hospital-acquired infections</a></li>
+  <li><a href="#lyme-disease-by-county" id="toc-lyme-disease-by-county" class="nav-link" data-scroll-target="#lyme-disease-by-county">Lyme disease by county</a></li>
+  <li><a href="#emergency-department-injuries-neiss" id="toc-emergency-department-injuries-neiss" class="nav-link" data-scroll-target="#emergency-department-injuries-neiss">Emergency department injuries (NEISS)</a></li>
+  <li><a href="#nyc-restaurant-inspections" id="toc-nyc-restaurant-inspections" class="nav-link" data-scroll-target="#nyc-restaurant-inspections">NYC restaurant inspections</a></li>
+  <li><a href="#sources-and-licenses" id="toc-sources-and-licenses" class="nav-link" data-scroll-target="#sources-and-licenses">Sources and licenses</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../project/index.html">Project</a></li><li class="breadcrumb-item"><a href="../project/datasets.html">Project datasets</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Project datasets</h1>
+<p class="subtitle lead">Choose one in week 2. All seven are real, public and a bit messy.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Every dataset here is real public health data, published as it was collected, <strong>problems included</strong>. Finding and fixing those problems is part of the project, and each one can be cleaned with what you learn in weeks 1–7.</p>
+<p>Each dataset has a <strong>numeric</strong> outcome and a <strong>yes/no</strong> outcome you could study, so you can choose linear regression (week 12) or logistic regression (week 13).</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Some files have extra problems added, on purpose
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Four of these datasets (AIDSVu, NEISS, the CMS hospital information file and the NYC dog-licenses file) were too tidy to practice on, so your instructor added the kinds of data-entry problems real files have. The originals are free from their sources (listed at the bottom of this page). Use these files for this course only, not for real-world conclusions.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+How to choose
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Open two or three, run <code>skim()</code> on each, and pick the one whose questions you care about. Several students may choose the same dataset, but your research question must be your own.</p>
+</div>
+</div>
+<section id="measles-vaccination-in-schools" class="level2">
+<h2 class="anchored" data-anchor-id="measles-vaccination-in-schools">Measles vaccination in schools</h2>
+<p><strong>Theme:</strong> child health · infectious disease · <strong>File:</strong> <a href="../data/project/measles_schools.csv"><code>measles_schools.csv</code></a> (66,113 rows, 7 MB)</p>
+<p>Vaccination rates for schools in 32 US states, 2017–2019, compiled by the <em>Wall Street Journal</em> from state health department reports and published by the TidyTuesday project.</p>
+<p><strong>One row:</strong> one school in one school year (as reported by its state).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>state</code>, <code>city</code>, <code>county</code>, <code>district</code></td>
+<td>location</td>
+</tr>
+<tr class="even">
+<td><code>name</code>, <code>type</code></td>
+<td>school name; type (Public, Private, Charter, …)</td>
+</tr>
+<tr class="odd">
+<td><code>year</code></td>
+<td>school year</td>
+</tr>
+<tr class="even">
+<td><code>enroll</code></td>
+<td>number of students enrolled</td>
+</tr>
+<tr class="odd">
+<td><code>mmr</code></td>
+<td>% of students vaccinated against measles, mumps and rubella</td>
+</tr>
+<tr class="even">
+<td><code>overall</code></td>
+<td>% of students with all required vaccines</td>
+</tr>
+<tr class="odd">
+<td><code>xrel</code>, <code>xmed</code>, <code>xper</code></td>
+<td>religious, medical and personal-belief exemptions (%)</td>
+</tr>
+<tr class="even">
+<td><code>lat</code>, <code>lng</code></td>
+<td>latitude and longitude</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outcomes to consider:</strong> <code>mmr</code> (numeric); below 95% MMR coverage, the level usually needed to prevent outbreaks (yes/no).</p>
+<p><strong>Watch for:</strong> values that can’t be real percentages; columns that some states never report; a <code>year</code> column with more than one format; an exemption column whose type doesn’t match the codebook.</p>
+</section>
+<section id="nyc-dog-bites" class="level2">
+<h2 class="anchored" data-anchor-id="nyc-dog-bites">NYC dog bites</h2>
+<p><strong>Theme:</strong> injury · epidemiology · the weird one · <strong>Files:</strong> <a href="../data/project/nyc_dog_bites.csv"><code>nyc_dog_bites.csv</code></a> (39,082 rows) and <a href="../data/project/nyc_dog_licenses_by_zip.csv"><code>nyc_dog_licenses_by_zip.csv</code></a> (3,158 rows)</p>
+<p>Every dog bite reported to the New York City Department of Health, 2015–2025, from NYC Open Data (via the <code>nycdogs</code> package). Breed, age, sex and neuter status are <strong>as reported</strong> and were not checked by the health department. The second file counts licensed dogs by ZIP code, so you can turn bite counts into <strong>rates</strong>.</p>
+<p><strong>One row:</strong> one reported bite (first file); one ZIP code in one year (second file).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>unique_id</code></td>
+<td>case number</td>
+</tr>
+<tr class="even">
+<td><code>date_of_bite</code></td>
+<td>date</td>
+</tr>
+<tr class="odd">
+<td><code>species</code></td>
+<td>species of animal</td>
+</tr>
+<tr class="even">
+<td><code>breed</code>, <code>age</code>, <code>gender</code>, <code>spay_neuter</code></td>
+<td>the dog, as reported</td>
+</tr>
+<tr class="odd">
+<td><code>borough</code>, <code>zip_code</code></td>
+<td>where the bite happened</td>
+</tr>
+<tr class="even">
+<td><code>extract_year</code>, <code>n_licensed</code></td>
+<td>(licenses file) year of the license extract; number of licensed dogs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outcomes to consider:</strong> bites per 1,000 licensed dogs by ZIP (numeric); whether the biting dog was neutered (yes/no); dog age (numeric, once cleaned).</p>
+<p><strong>Watch for:</strong> an ID that isn’t unique; ages written several different ways; thousands of spellings of the same breed; ZIP codes outside New York, and ZIP codes in more than one format; boroughs named more than one way; license years that don’t match bite years.</p>
+</section>
+<section id="hiv-by-county-aidsvu" class="level2">
+<h2 class="anchored" data-anchor-id="hiv-by-county-aidsvu">HIV by county (AIDSVu)</h2>
+<p><strong>Theme:</strong> HIV · infectious disease · social determinants · <strong>Files</strong> (Excel): <a href="../data/project/aidsvu_county_prevalence_2024.xlsx"><code>aidsvu_county_prevalence_2024.xlsx</code></a>, <a href="../data/project/aidsvu_county_viral_suppression_2024.xlsx"><code>aidsvu_county_viral_suppression_2024.xlsx</code></a>, <a href="../data/project/aidsvu_county_sdoh_2024.xlsx"><code>aidsvu_county_sdoh_2024.xlsx</code></a>, <a href="../data/project/aidsvu_county_prep_2024.xlsx"><code>aidsvu_county_prep_2024.xlsx</code></a> (about 3,200 counties each)</p>
+<p>HIV data for every US county in 2024 from AIDSVu, which is run from Emory’s Rollins School of Public Health using CDC’s national HIV surveillance data. The four files cover people living with diagnosed HIV (by sex, race and ethnicity, age and transmission category), viral suppression, PrEP use, and social determinants of health (poverty, education, income, insurance, housing cost, urban or rural). Each Excel file has a second sheet, <em>Data Methods</em>, that explains its columns and codes: <strong>read it</strong>.</p>
+<p><strong>One row:</strong> one county.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GEO ID</code>, <code>State</code>, <code>State Abbreviation</code>, <code>County Name</code></td>
+<td>the county (<code>GEO ID</code> is its FIPS code)</td>
+</tr>
+<tr class="even">
+<td><code>County Rate</code>, <code>County Cases</code></td>
+<td>(prevalence file) people living with diagnosed HIV per 100,000; number of people</td>
+</tr>
+<tr class="odd">
+<td><code>… Rate Stability</code></td>
+<td><code>Y</code> reliable, <code>N</code> unreliable (fewer than 12 cases)</td>
+</tr>
+<tr class="even">
+<td><code>Percent of Persons Living with HIV who were Virally Suppressed</code></td>
+<td>(viral suppression file) % virally suppressed, overall and by group</td>
+</tr>
+<tr class="odd">
+<td><code>County PrEP Users</code>, <code>County PrEP Rate</code></td>
+<td>(PrEP file) people using PrEP; users per 100,000</td>
+</tr>
+<tr class="even">
+<td><code>Percent Living in Poverty</code>, <code>Median Household Income</code>, <code>Percent Uninsured …</code>, <code>2024 County Urbanicity</code>, …</td>
+<td>(SDOH file) social determinants</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outcomes to consider:</strong> % virally suppressed (numeric); at least 80% virally suppressed (yes/no); HIV prevalence rate (numeric).</p>
+<p><strong>Watch for:</strong> rows above the header; column names with line breaks in them; negative numbers that are codes, not values (the <em>Data Methods</em> sheet lists them); missing values written more than one way; numbers stored as text; percentages on more than one scale; the same category spelled several ways; repeated counties; a county ID that lost its leading zero; one file that names its columns differently from the others; a state whose counties changed.</p>
+<p>Read the Excel files with <code>library(readxl)</code> and <code>read_excel()</code> (readxl comes with the tidyverse install, but <code>library(tidyverse)</code> doesn’t load it).</p>
+</section>
+<section id="hospital-acquired-infections" class="level2">
+<h2 class="anchored" data-anchor-id="hospital-acquired-infections">Hospital-acquired infections</h2>
+<p><strong>Theme:</strong> hospital-acquired infection · <strong>Files:</strong> <a href="../data/project/cms_hai_hospital.csv"><code>cms_hai_hospital.csv</code></a> (172,332 rows, 30 MB) and <a href="../data/project/cms_hospital_info.csv"><code>cms_hospital_info.csv</code></a> (5,435 rows)</p>
+<p>Infection measures for every Medicare-certified US hospital in 2025, from the Centers for Medicare &amp; Medicaid Services (CMS), collected by CDC’s National Healthcare Safety Network. Six infections: central-line bloodstream infections (<code>HAI_1</code>), catheter urinary tract infections (<code>HAI_2</code>), surgical-site infections after colon surgery (<code>HAI_3</code>) and hysterectomy (<code>HAI_4</code>), MRSA bloodstream infections (<code>HAI_5</code>) and <em>C. difficile</em> (<code>HAI_6</code>). The second file describes each hospital.</p>
+<p><strong>One row:</strong> one hospital and one <strong>measure</strong> (first file: long format, 36 measures per hospital); one hospital (second file).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Facility ID</code>, <code>Facility Name</code>, <code>City/Town</code>, <code>State</code>, <code>ZIP Code</code>, <code>County/Parish</code></td>
+<td>the hospital</td>
+</tr>
+<tr class="even">
+<td><code>Measure ID</code>, <code>Measure Name</code></td>
+<td>which infection, and which number: <code>_SIR</code> (standardized infection ratio), <code>_NUMERATOR</code> (observed infections), <code>_ELIGCASES</code> (predicted infections), <code>_DOPC</code> (device days or procedures), <code>_CILOWER</code>/<code>_CIUPPER</code> (95% CI)</td>
+</tr>
+<tr class="odd">
+<td><code>Compared to National</code></td>
+<td>better / no different / worse than the national benchmark</td>
+</tr>
+<tr class="even">
+<td><code>Score</code></td>
+<td>the value of the measure</td>
+</tr>
+<tr class="odd">
+<td><code>Footnote</code></td>
+<td>CMS footnote codes explaining missing or limited data</td>
+</tr>
+<tr class="even">
+<td><code>Hospital Type</code>, <code>Hospital Ownership</code>, <code>Emergency Services</code>, <code>Hospital overall rating</code></td>
+<td>(info file) about the hospital</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>SIR</strong> is observed ÷ predicted infections: 1 means as many infections as expected, below 1 fewer, above 1 more.</p>
+<p><strong>Outcomes to consider:</strong> SIR for one infection (numeric); SIR above 1, more infections than predicted (yes/no). Few hospitals are “worse than the national benchmark”, so that’s usually too rare to model.</p>
+<p><strong>Watch for:</strong> numbers stored as text; a column R reads wrongly unless you tell it the type (check <code>problems()</code>); a long format you’ll need to <code>pivot_wider()</code>; hospitals with too few cases to calculate anything; and in the hospital information file, categories spelled several ways, missing values written several ways, and repeated hospitals.</p>
+</section>
+<section id="lyme-disease-by-county" class="level2">
+<h2 class="anchored" data-anchor-id="lyme-disease-by-county">Lyme disease by county</h2>
+<p><strong>Theme:</strong> infectious disease · <strong>Files:</strong> <a href="../data/project/lyme_1992_2007.csv"><code>lyme_1992_2007.csv</code></a>, <a href="../data/project/lyme_2008_2021.csv"><code>lyme_2008_2021.csv</code></a>, <a href="../data/project/lyme_2022_2023.csv"><code>lyme_2022_2023.csv</code></a> (58,693 rows together) and <a href="../data/project/county_population_2022.csv"><code>county_population_2022.csv</code></a></p>
+<p>Lyme disease cases reported to CDC, 1992–2023, from CDC’s public-use datasets. CDC publishes them in three pieces because <strong>the way cases were counted changed</strong> between them, most recently in 2022. The population file (US Census estimates for 2022, via the <code>usmap</code> package) lets you calculate rates.</p>
+<p><strong>One row:</strong> a count of cases (<code>frequency</code>) for one county, year, case status, sex and age group. Add the rows up to get cases per county per year.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>year</code>, <code>state</code>, <code>fips</code></td>
+<td>year; state; county FIPS code (5 digits)</td>
+</tr>
+<tr class="even">
+<td><code>case_status</code></td>
+<td>Confirmed or Probable</td>
+</tr>
+<tr class="odd">
+<td><code>sex</code>, <code>age_cat_yrs</code></td>
+<td>sex; age group (0–19, 20+)</td>
+</tr>
+<tr class="even">
+<td><code>frequency</code></td>
+<td>number of cases</td>
+</tr>
+<tr class="odd">
+<td><code>fips</code>, <code>abbr</code>, <code>county</code>, <code>pop_2022</code></td>
+<td>(population file) county and its 2022 population</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outcomes to consider:</strong> cases per 100,000 people by county (numeric); a county with 10 or more cases per 100,000 (yes/no).</p>
+<p><strong>Watch for:</strong> “Suppressed” where a number should be; FIPS codes that aren’t five digits; counties that exist in one file but not the other; a big jump in cases that isn’t a real epidemic; and counties with <strong>no</strong> cases, which have no rows at all.</p>
+</section>
+<section id="emergency-department-injuries-neiss" class="level2">
+<h2 class="anchored" data-anchor-id="emergency-department-injuries-neiss">Emergency department injuries (NEISS)</h2>
+<p><strong>Theme:</strong> injury · the weird one · <strong>Files:</strong> <a href="../data/project/neiss_2025_sample.csv"><code>neiss_2025_sample.csv</code></a> (25,000 rows) and <a href="../data/project/neiss_codes.csv"><code>neiss_codes.csv</code></a></p>
+<p>Emergency department visits in 2025 for injuries involving consumer products (stairs, beds, bikes, floors, toys, …), from the Consumer Product Safety Commission’s National Electronic Injury Surveillance System. This is a random sample of 25,000 of the 410,201 visits. Every visit has a short <strong>narrative</strong> of what happened, so the week 10 text skills apply.</p>
+<p><strong>One row:</strong> one emergency department visit.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CPSC_Case_Number</code>, <code>Treatment_Date</code></td>
+<td>case number; date of the visit</td>
+</tr>
+<tr class="even">
+<td><code>Age</code>, <code>Sex</code>, <code>Race</code>, <code>Hispanic</code></td>
+<td>the patient (<strong>codes</strong>)</td>
+</tr>
+<tr class="odd">
+<td><code>Body_Part</code>, <code>Diagnosis</code>, <code>Disposition</code>, <code>Location</code></td>
+<td>the injury and what happened next (<strong>codes</strong>)</td>
+</tr>
+<tr class="even">
+<td><code>Product_1</code>–<code>Product_3</code></td>
+<td>products involved (<strong>codes</strong>)</td>
+</tr>
+<tr class="odd">
+<td><code>Alcohol</code>, <code>Drug</code>, <code>Fire_Involvement</code></td>
+<td>yes/no flags (<strong>codes</strong>)</td>
+</tr>
+<tr class="even">
+<td><code>Narrative_1</code></td>
+<td>what happened, in the clinician’s words</td>
+</tr>
+<tr class="odd">
+<td><code>Stratum</code>, <code>PSU</code>, <code>Weight</code></td>
+<td>survey design variables (not needed in this course)</td>
+</tr>
+<tr class="even">
+<td><code>format</code>, <code>start</code>, <code>end</code>, <code>label</code></td>
+<td>(codes file) what each code means</td>
+</tr>
+</tbody>
+</table>
+<p>Nearly every column is a <strong>number that stands for a label</strong>. <code>neiss_codes.csv</code> is the key: join it to turn codes into words.</p>
+<p><strong>Outcomes to consider:</strong> patient age (numeric); admitted to hospital, <code>Disposition</code> 4 (yes/no).</p>
+<p><strong>Watch for:</strong> an age column where some numbers aren’t years, and some aren’t numbers; codes meaning “not stated”; dates in more than one format; a code column with letters in it; repeated visits.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>NEISS is a sample of hospitals, and each visit has a <code>Weight</code> for making national estimates. Weighted analysis is beyond this course, so describe your results as <strong>visits in the sample</strong>, not national totals.</p>
+</div>
+</div>
+</section>
+<section id="nyc-restaurant-inspections" class="level2">
+<h2 class="anchored" data-anchor-id="nyc-restaurant-inspections">NYC restaurant inspections</h2>
+<p><strong>Theme:</strong> food safety · environmental health · <strong>File:</strong> <a href="../data/project/nyc_restaurant_inspections_2025.csv"><code>nyc_restaurant_inspections_2025.csv</code></a> (87,762 rows, 35 MB)</p>
+<p>Health inspections of New York City restaurants in 2025, from the NYC Department of Health via NYC Open Data. Violations carry points: the more points, the worse the score. A score of 0–13 earns an A, 14–27 a B, and 28 or more a C.</p>
+<p><strong>One row:</strong> one <strong>violation</strong> at one inspection. An inspection with five violations has five rows, with its score and grade repeated on each.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>camis</code>, <code>dba</code></td>
+<td>restaurant ID and name</td>
+</tr>
+<tr class="even">
+<td><code>boro</code>, <code>building</code>, <code>street</code>, <code>zipcode</code>, <code>latitude</code>, <code>longitude</code></td>
+<td>location</td>
+</tr>
+<tr class="odd">
+<td><code>cuisine_description</code></td>
+<td>type of food</td>
+</tr>
+<tr class="even">
+<td><code>inspection_date</code>, <code>inspection_type</code></td>
+<td>when, and what kind of inspection</td>
+</tr>
+<tr class="odd">
+<td><code>action</code></td>
+<td>what the department did</td>
+</tr>
+<tr class="even">
+<td><code>violation_code</code>, <code>violation_description</code>, <code>critical_flag</code></td>
+<td>the violation, and whether it’s critical</td>
+</tr>
+<tr class="odd">
+<td><code>score</code>, <code>grade</code>, <code>grade_date</code></td>
+<td>inspection score and letter grade</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Outcomes to consider:</strong> inspection score (numeric); a C grade or score of 28+ (yes/no).</p>
+<p><strong>Watch for:</strong> a date that can’t be real; rows that aren’t violations at all; grades that aren’t A, B or C; one inspection spread over many rows.</p>
+</section>
+<section id="sources-and-licenses" class="level2">
+<h2 class="anchored" data-anchor-id="sources-and-licenses">Sources and licenses</h2>
+<ul>
+<li>Measles: <em>Wall Street Journal</em>, via <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-25">TidyTuesday, 25 Feb 2020</a>.</li>
+<li>Dog bites and licenses: NYC Department of Health and Mental Hygiene, NYC Open Data, via the <a href="https://github.com/kjhealy/nycdogs"><code>nycdogs</code></a> package (MIT license). Licenses are counted by ZIP and year from the package’s license data, with practice problems added.</li>
+<li>Hospital infections: CMS Provider Data Catalog, <em>Healthcare Associated Infections – Hospital</em> and <em>Hospital General Information</em> (2025 data). Addresses and phone numbers removed; practice problems added to the hospital information file.</li>
+<li>Lyme disease: CDC, <em>Lyme disease public use aggregated data with geography</em> (1992–2007, 2008–2021, 2022–2023), data.cdc.gov. County populations: US Census Bureau 2022 estimates, via the <a href="https://github.com/pdil/usmap"><code>usmap</code></a> package.</li>
+<li>NEISS: US Consumer Product Safety Commission, 2025 annual NEISS file and format codes; random sample of 25,000 visits (seed 544), with practice problems added.</li>
+<li>HIV: AIDSVu (aidsvu.org), Emory University Rollins School of Public Health, 2024 county files. The viral suppression, prevalence and social determinants files have practice problems added; the PrEP file is as downloaded. Cite AIDSVu in your poster and report.</li>
+<li>Restaurants: NYC Department of Health and Mental Hygiene, <em>DOHMH New York City Restaurant Inspection Results</em>, NYC Open Data: inspections in 2025 plus restaurants not yet inspected; map and administrative columns removed.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../project/index.html" class="pagination-link" aria-label="Overview &amp; timeline">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview &amp; timeline</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../project/part1.html" class="pagination-link" aria-label="Part 1: Explore">
+        <span class="nav-page-text">Part 1: Explore</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Lesson design inspired by The Carpentries teaching model. Adapted in part from <a href="https://datasciencebox.org">Data Science in a Box</a> (CC BY-SA 4.0).</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Rollins School of Public Health, Emory University</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

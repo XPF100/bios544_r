@@ -1,0 +1,69 @@
+---
+title: "Lab: Comparing groups"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(gtsummary)
+library(infer)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+This lab is short because **Project Part 2** is due this week. If you haven't yet, run `install.packages(c("gtsummary", "infer"))` in the Console.
+
+### 1. Table 1
+
+Make a Table 1 of `Age`, `Gender`, `BMI`, `SleepHrsNight` and `Diabetes`, split by `PhysActive`, with `missing = "no"`, an overall column and p-values.
+
+```{r}
+
+```
+
+### 2. Correlation
+
+Plot `Age` (x) against `BPSysAve` (y) with `geom_point(alpha = 0.15)`, then run `cor.test()`.
+
+```{r}
+
+```
+
+*Describe the relationship in one sentence, using the correlation and its 95% CI.*
+
+**Your answer:**
+
+### 3. t-test
+
+Difference = mean in people with diabetes − mean in people without
+
+Compare mean `BPSysAve` between `Diabetes` groups with `t_test()`, `order = c("Yes", "No")`.
+
+```{r}
+
+```
+
+*Write the result in one sentence: the difference, 95% CI and p-value.*
+
+**Your answer:**
+
+### 4. Chi-square test
+
+Drop missing values, then compute the percent of adults who are current smokers (`SmokeNow == "Yes"`) in each `Gender` group, and run `chisq_test(SmokeNow ~ Gender)`.
+
+```{r}
+
+```
+
+*Write the result in one sentence. Note: `SmokeNow` is only asked of people who have ever smoked 100 cigarettes, so who does this result describe?*
+
+**Your answer:**

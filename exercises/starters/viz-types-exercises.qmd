@@ -1,0 +1,140 @@
+---
+title: "Lab: Visualizing numeric & categorical data"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(NHANES)
+
+# Adults only, one row per person
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+## Part 1: Numeric variables
+
+### 1. Sleep
+
+Make a **histogram** of `SleepHrsNight` with `binwidth = 1`.
+
+```{r}
+
+```
+
+*Most adults sleep how many hours? Why does the histogram look like separate bars with gaps rather than a smooth shape?*
+
+**Your answer:**
+
+### 2. Blood pressure by diabetes
+
+Make **density** curves of `BPSysAve`, with `fill = Diabetes` and `alpha = 0.4`. Remove people with a missing `Diabetes` value first.
+
+```{r}
+
+```
+
+*Which group's curve sits further to the right, and what does that mean?*
+
+**Your answer:**
+
+### 3. BMI by physical activity
+
+Make a **boxplot** of `BMI` (y) for each value of `PhysActive` (x), with the raw points added using `geom_jitter(alpha = 0.05, width = 0.2)`. Remove missing `PhysActive` first.
+
+```{r}
+
+```
+
+## Part 2: Categories, counts and percentages
+
+### 4. Self-rated health
+
+Remove missing `HealthGen`, then use `count()` and `mutate()` to make a table of the number and **percent** of adults in each `HealthGen` category.
+
+Percent = n ÷ sum(n) × 100
+
+```{r}
+
+```
+
+### 5. Plot your table
+
+Plot the table from question 4 with `geom_col()`, with the percent on the y-axis. Add axis labels.
+
+```{r}
+
+```
+
+### 6. Diabetes by race/ethnicity
+
+Remove missing `Diabetes`. For each `Race1` group, compute the number of adults (`n()`) and the percent with diabetes:
+
+Percent with diabetes = mean(Diabetes == "Yes") × 100
+
+Then plot the percent with `geom_col()`, ordered from lowest to highest with `reorder()`, as horizontal bars (`coord_flip()`).
+
+```{r}
+
+```
+
+*Which group has the highest percent? Why would a bar chart of **counts** of people with diabetes give a misleading answer to this question?*
+
+**Your answer:**
+
+## Part 3: An age-sex pyramid
+
+### 7. Build the pyramid
+
+Follow the recipe on the cheat sheet:
+
+1. Make `age_group` with `cut(Age, breaks = c(17, 29, 39, 49, 59, 69, 80), labels = c("18-29", "30-39", "40-49", "50-59", "60-69", "70-80"))`
+2. `count(age_group, Gender)`
+3. Make the male counts negative with `if_else()`
+4. Plot with `geom_col()`, `x = n`, `y = age_group`, `fill = Gender`, and `scale_x_continuous(labels = abs)`
+
+```{r}
+
+```
+
+*Are there more women or men in the oldest group? Give one reason that could be.*
+
+**Your answer:**
+
+## Part 4: Misleading graphs
+
+### 8. Fix a misleading chart
+
+This chart compares mean systolic blood pressure by `PhysActive`. Run it, then fix it in the second chunk so the bars start at zero (remove the `coord_cartesian()` line) and add a title that states the finding.
+
+```{r}
+bp_by_activity <- nhanes_adults |>
+  filter(!is.na(PhysActive)) |>
+  group_by(PhysActive) |>
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE))
+
+ggplot(bp_by_activity, aes(x = PhysActive, y = mean_bp)) +
+  geom_col() +
+  coord_cartesian(ylim = range(bp_by_activity$mean_bp) + c(-0.5, 0.5))
+```
+
+```{r}
+
+```
+
+*In one or two sentences, why was the first chart misleading?*
+
+**Your answer:**
+
+### 9. Your own red flag
+
+*Describe a chart you've seen (news, social media, a class) that had one of the red flags from the cheat sheet. What would you change?*
+
+**Your answer:**

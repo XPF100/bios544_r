@@ -1,0 +1,77 @@
+---
+title: "Lab: Writing your own functions"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+This lab is short because **Project Part 1** is due this week.
+
+### 1. Mean arterial pressure
+
+Mean arterial pressure (MAP) = (systolic + 2 × diastolic) ÷ 3
+
+Write a function `map_bp(systolic, diastolic)` that returns MAP. Test it: `map_bp(120, 80)` should be about 93.3.
+
+```{r}
+
+```
+
+### 2. Use it on the data
+
+Use your function inside `mutate()` with `BPSysAve` and `BPDiaAve` to add a column `map`, then show the `summary()` of `map`.
+
+```{r}
+
+```
+
+### 3. A function with a default
+
+Write `pct(x, digits = 1)` that returns the percent of `TRUE` values in `x`, ignoring missing values, rounded to `digits`.
+
+Percent = mean(x) × 100
+
+Use it to find the percent of adults with `Diabetes == "Yes"`, and again with `digits = 0`.
+
+```{r}
+
+```
+
+### 4. across()
+
+For each value of `Gender`, use `summarize()` and `across()` to find the **mean** of `BMI`, `BPSysAve`, `BPDiaAve` and `SleepHrsNight`, ignoring missing values.
+
+```{r}
+
+```
+
+### 5. Fix the function
+
+This function should return "high" when systolic pressure is 130 or more and "normal" otherwise. It has **two** mistakes. Fix it in the second chunk and test it on `c(118, 135, NA)`.
+
+```r
+bp_flag <- function(systolic) {
+  if_else(sistolic >= 130, "high" "normal")
+}
+```
+
+```{r}
+
+```
+
+*What were the two mistakes?*
+
+**Your answer:**

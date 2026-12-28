@@ -1,0 +1,121 @@
+---
+title: "Lab: Dates & cleaning a line list"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(outbreaks)
+
+# MERS outbreak, South Korea 2015: one row per case
+mers <- mers_korea_2015$linelist
+```
+
+## Part 1: Meet the line list
+
+### 1. First look
+
+Use `skim()` on `mers`.
+
+```{r}
+
+```
+
+*How many cases are there? Which columns are dates? Which column has the most missing values?*
+
+**Your answer:**
+
+### 2. Clean the sex column
+
+Use `count()` to see the values of `sex`. Then use `mutate()` and `case_when()` to make a new column `sex_label` with `"female"` and `"male"`, and count it.
+
+```{r}
+
+```
+
+## Part 2: Dates
+
+### 3. Parse text dates
+
+Turn each of these into a real date with the right lubridate function (`ymd()`, `mdy()` or `dmy()`), and check that all three give the same date.
+
+```{r}
+a <- "2015-05-20"
+b <- "05/20/2015"
+c <- "20 May 2015"
+
+```
+
+### 4. Days from onset to diagnosis
+
+Days to diagnosis = `dt_diag` − `dt_onset`
+
+Add `days_to_diag` with `as.numeric()`, then use `summary()` and make a histogram (`binwidth = 1`).
+
+```{r}
+
+```
+
+*What is the median? Are there any negative values, and what could they mean?*
+
+**Your answer:**
+
+### 5. Weekday of reporting
+
+Use `wday(dt_report, label = TRUE)` to count the reports by day of the week.
+
+```{r}
+
+```
+
+*Are reports spread evenly over the week? Why might they not be?*
+
+**Your answer:**
+
+## Part 3: The epidemic curve
+
+### 6. Cases by week of onset
+
+Drop missing `dt_onset`, make `week = floor_date(dt_onset, unit = "week")`, count by week, and plot with `geom_col()`. Add a title and axis labels.
+
+```{r}
+
+```
+
+*Describe the shape of the outbreak: when did it start, peak and end?*
+
+**Your answer:**
+
+### 7. By outcome
+
+Make the same epicurve with `fill = outcome`. Count `week` and `outcome` together first.
+
+```{r}
+
+```
+
+## Part 4: Missing data and privacy
+
+### 8. Missing outcomes
+
+Count `outcome`, including missing values.
+
+```{r}
+
+```
+
+*If you dropped the cases with missing outcome, would your estimate of the percent who died be too high, too low, or unaffected? Explain your thinking.*
+
+**Your answer:**
+
+### 9. Privacy
+
+*This line list has no names. Explain how someone could still identify a person from it, and name two changes you'd make before sharing it publicly.*
+
+**Your answer:**

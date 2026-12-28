@@ -1,0 +1,104 @@
+---
+title: "Lab: Logistic regression: odds ratios"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(broom)
+library(gtsummary)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+This lab asks: **is current smoking associated with diabetes?** Smoking status here: `Smoke100 == "No"` means never smoked (fewer than 100 cigarettes); otherwise use `SmokeNow`.
+
+### 1. The analysis data
+
+Make `smk_data`:
+
+- keep rows where `Diabetes`, `Smoke100`, `Age`, `BMI` and `Gender` are not missing
+- add `smoker = case_when(Smoke100 == "No" ~ "Never", SmokeNow == "No" ~ "Former", SmokeNow == "Yes" ~ "Current")`
+- drop rows where `smoker` is missing
+- make `smoker` a factor with `Never` as the reference: `factor(smoker, levels = c("Never", "Former", "Current"))`
+
+Count `smoker`.
+
+```{r}
+
+```
+
+### 2. Odds by hand
+
+Odds = p ÷ (1 − p)
+
+For each `smoker` group, compute `n`, the proportion with diabetes, and the odds.
+
+```{r}
+
+```
+
+### 3. Odds ratio by hand
+
+OR = odds in current smokers ÷ odds in never smokers
+
+```{r}
+
+```
+
+### 4. Crude model
+
+Fit `glm(Diabetes ~ smoker, family = binomial)` and show odds ratios with 95% CIs.
+
+```{r}
+
+```
+
+*Does the OR for current smokers match your answer to question 3? Interpret it in a sentence.*
+
+**Your answer:**
+
+### 5. Adjusted model
+
+Add `Age`, `BMI` and `Gender`. Show odds ratios with 95% CIs.
+
+```{r}
+
+```
+
+*Interpret the adjusted OR for **former** smokers in a sentence. Why might the crude and adjusted ORs for former smokers be so different? (Think about age.)*
+
+**Your answer:**
+
+### 6. Age per 10 years
+
+OR for 10 years = OR per year ^ 10
+
+Using the adjusted model, compute the OR for 10 years of age.
+
+```{r}
+
+```
+
+### 7. Report table
+
+Make a crude vs adjusted table with `tbl_regression(exponentiate = TRUE)` and `tbl_merge()`.
+
+```{r}
+
+```
+
+### 8. Bias
+
+*A hospital wants to use a model like this one to decide who gets a free diabetes prevention program. Name two questions you'd ask before using it, and why.*
+
+**Your answer:**
