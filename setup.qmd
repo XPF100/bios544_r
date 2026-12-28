@@ -59,4 +59,6 @@ In Week 2 you'll create a GitHub repository for your project. Do these two steps
 1. **Install Git:** <https://git-scm.com/downloads>. On a Mac, you can instead open RStudio's **Terminal** tab, type `git --version`, and accept the offer to install. Then restart RStudio.
 2. **Make a GitHub account** at <https://github.com>. Use your Emory email and a username you'd be happy to show an employer.
 
-The Week 2 cheat sheet walks you through connecting the two to RStudio.
+Then **submit your GitHub username** on Canvas (the *GitHub username* assignment in Week 1). Before Week 2 you'll get an email invitation to your private project repository; accept it.
+
+The Week 2 cheat sheet walks you through connecting Git and GitHub to RStudio.

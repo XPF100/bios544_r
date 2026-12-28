@@ -35,7 +35,7 @@ Git runs on your own computer, not in the browser, so this lesson is a live demo
 |---|---|
 | 0:00 | Why version control? |
 | 0:07 | One-time setup check |
-| 0:20 | Create and clone your project repo |
+| 0:20 | Clone your project repo |
 | 0:30 | The everyday loop: pull, commit, push |
 | 0:42 | Two copies, one file: a rejected push and a conflict |
 | 0:52 | What never goes on GitHub |
@@ -47,7 +47,7 @@ Git runs on your own computer, not in the browser, so this lesson is a live demo
 ## Instructor notes
 - **Before class:** create a demo repo, e.g. `bios544-git-demo`, with a `README.md` and a small `.qmd`. Add a TA as a collaborator so you can stage a real conflict live.
 - Expect 20–30% of laptops to need setup help. Start the setup check at 0:07 sharp and have the TA circulate.
-- Students create their own `bios544-project` repository from the course project template in the lab (post the template link on Canvas before class). If you want to see them, ask students to add you (and the TA) as collaborators, or use GitHub Classroom. Private repos are needed only for non-public data.
+- Each student's private repository is created from the template by `instructor/github/create_student_repos.R` after week 1 (from the GitHub usernames submitted on Canvas). Remind students to accept the invitation before class; a student without one can be added in class by rerunning the script. If you want to see them, ask students to add you (and the TA) as collaborators, or use GitHub Classroom. Private repos are needed only for non-public data.
 :::
 
 ## Why version control? (7 min)
@@ -90,9 +90,9 @@ gitcreds::gitcreds_set()         # paste it here
 The two most common problems: (1) Git not installed. On a Mac, run `git --version` in the Terminal and accept the Xcode tools prompt; on Windows, install from git-scm.com and **restart RStudio**. (2) A token copied with a trailing space. Re-run `gitcreds_set()`.
 :::
 
-## Create and clone your project repo (10 min)
+## Clone your project repo (10 min)
 
-1. On GitHub, open the course **project template** (link on Canvas) → **Use this template → Create a new repository** → name it `bios544-project` → **Create**. Then the green **Code** button → copy the **HTTPS** link.
+1. On GitHub, open your project repository, `bios544-project-<username>` in the **BIOS-R-Programming-Course** organization (from the email invitation). Then the green **Code** button → copy the **HTTPS** link.
 2. In RStudio: **File → New Project → Version Control → Git**, paste the link, choose a folder, **Create Project**.
 3. A **Git** tab appears in the top-right pane.
 

@@ -6,7 +6,7 @@ toc: true
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-One rendered **.html** and its **.qmd** (`part2.qmd` in your project repository), uploaded to Canvas. Released week 8; due week 10. Exact date on Canvas.
+`part2.qmd` and its rendered **.html**, **pushed to your project repository** by the deadline. Nothing goes to Canvas. Released week 8; due week 10. Exact date on Canvas.
 :::
 
 ## The goal

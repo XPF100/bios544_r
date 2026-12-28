@@ -40,7 +40,7 @@ Each question names the exact columns and values to use. Written answers go **be
 #### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
 **This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
 
-**Checkpoint 3.** Run your **crude** model (or test) on your data, then the adjusted one if your plan is approved. Commit and push, and submit the link to the commit on Canvas. Not graded on the result: graded on it running.
+**Checkpoint 3.** Run your **crude** model (or test) on your data, then the adjusted one if your plan is approved. Commit and push by the deadline. Not graded on the result: graded on it running.
 
 When you're done: **commit and push** your repository.
 :::

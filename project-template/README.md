@@ -20,4 +20,6 @@
 
 Open `bios544-project.Rproj` in RStudio, open a `.qmd`, then **Session → Restart R** and **Render**.
 
+**You turn in by pushing.** At each deadline, whatever you have pushed here is what's graded. Push the `.qmd` and its rendered `.html`.
+
 **Lab work never goes in this repository.** Labs go in your `bios544` course folder and are uploaded to Canvas. This repository is only for your project.

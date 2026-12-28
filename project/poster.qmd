@@ -6,7 +6,7 @@ toc: true
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-One **PDF** poster, 48 × 36 inches, landscape, uploaded to Canvas in **week 14**. Exact date on Canvas. Your final report is due later, in finals week, so use the poster feedback to improve it.
+One **PDF** poster, 48 × 36 inches, landscape, saved in your repository's `poster/` folder and **pushed** by the **week 14** deadline. Exact date on Canvas. Your final report is due later, in finals week, so use the poster feedback to improve it.
 :::
 
 ## The goal

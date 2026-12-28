@@ -30,9 +30,9 @@ usethis::git_sitrep()
 
 ## Part 2: Your project repository
 
-### 3. Choose your dataset, then create and clone your repository
+### 3. Choose your dataset, then clone your repository
 
-Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then open the **course project template** (link on Canvas), click **Use this template → Create a new repository**, and name it `bios544-project`. It comes with the files and folders your project needs.
+Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then accept the email invitation to your project repository, `bios544-project-<your username>` in the **BIOS-R-Programming-Course** organization (also listed at <https://github.com/BIOS-R-Programming-Course>). It already has the files and folders your project needs.
 
 Then clone it as an RStudio Project (**File → New Project → Version Control → Git**).
 

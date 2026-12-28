@@ -66,7 +66,7 @@ usethis::git_sitrep()
 
 :::: {.cs-sec}
 ### Create & clone your repo
-1. Open the course **project template** (link on Canvas) → **Use this template** → name it `bios544-project` → green **Code** button → copy the HTTPS link.
+1. Accept the email invitation to `bios544-project-<you>` (BIOS-R-Programming-Course) → open it → green **Code** button → copy the HTTPS link.
 2. In RStudio: **File → New Project → Version Control → Git**.
 3. Paste the link, choose where to save it, **Create Project**.
 
@@ -170,7 +170,7 @@ bios544-project/
 :::: {.cs-sec}
 ### Before class
 - [ ] Week 1 lab uploaded
-- [ ] **Install Git and make a GitHub account** before class (see Setup). It saves 20 minutes.
+- [ ] **Install Git, make a GitHub account, accept your repository invitation** (see Setup)
 - [ ] Browse the [project datasets](../project/datasets.qmd): you choose one this week
 ::::
 

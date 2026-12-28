@@ -71,12 +71,22 @@ Early on you'll **find** problems faster than you can fix them. That's expected:
 
 Choose one dataset from the [project datasets](datasets.qmd) in week 2. Several students may choose the same dataset, but **each research question must be your own**. Your instructor gives feedback on your first question at Checkpoint 2, and you can change it freely until Part 1 is due.
 
-Everything lives in your own **GitHub repository** (`bios544-project`, set up in week 2). Each part is a rendered `.html` report plus its `.qmd`, built from that repository.
+Everything lives in your own **private GitHub repository** in the course organization, `bios544-project-<your username>`, which you'll be invited to before week 2. Only you, your instructor and the TAs can see it.
 
 ::: {.callout-caution .callout}
 ## Data rules
 All the course datasets are public. If you use any other data, it must be approved by your instructor, and if it isn't public, keep your repository **private**. Never include names or other identifying details in a report.
 :::
+
+## How you turn things in
+
+**You turn in by pushing.** Nothing project-related is uploaded to Canvas. At each deadline (Eastern time), whatever you have **pushed** to your repository is what gets graded: your instructor records that exact version. Work pushed after the deadline isn't in it.
+
+- Push the `.qmd` **and** its rendered `.html` (and the poster PDF in `poster/`).
+- GitHub records when each push arrives. A commit made before the deadline but pushed after it is late.
+- Push early and often. If you're stuck, push what you have.
+
+Grades and feedback come back on Canvas.
 
 ## How each part builds on the last
 

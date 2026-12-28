@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-Install **Git** and make a **GitHub account** before class (see [Setup](../setup.qmd)). Look over the [project datasets](../project/datasets.qmd): this week you choose one and create the GitHub repository it will live in all semester.
+Install **Git** and make a **GitHub account** before class (see [Setup](../setup.qmd)). Accept the email invitation to your private project repository, and look over the [project datasets](../project/datasets.qmd): this week you choose one and set up the repository it will live in all semester.
 :::
 
 ## Before you start
@@ -44,5 +44,5 @@ Written answers go **below each question, in full sentences**.
 
 ::: {.project-step}
 #### <i class="bi bi-folder2-open"></i> Project step: this week, the lab *is* the project step
-Questions 3–5 choose your dataset and set up your `bios544-project` repository with your data and project log. Submitting this lab completes **Checkpoint 1**. From next week on, project work never goes in a lab file: it goes in your repository.
+Questions 3–5 choose your dataset and set up your `bios544-project` repository with your data and project log. **Pushing** that work completes **Checkpoint 1**. From next week on, project work never goes in a lab file: it goes in your repository.
 :::

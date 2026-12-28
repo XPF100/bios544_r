@@ -6,7 +6,7 @@ toc: true
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-One rendered **.html** report and its **.qmd** (`part1.qmd` in your project repository), uploaded to Canvas. Released week 2; due week 8. Exact date on Canvas. Your project log is the first draft.
+`part1.qmd` and its rendered **.html**, **pushed to your project repository** by the deadline. Nothing goes to Canvas. Released week 2; due week 8. Exact date on Canvas. Your project log is the first draft.
 :::
 
 ## The goal

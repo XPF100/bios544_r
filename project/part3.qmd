@@ -6,8 +6,8 @@ toc: true
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-- A **poster** (PDF) in week 14.
-- A **final report**: rendered **.html** and its **.qmd** (`report.qmd` in your project repository), uploaded to Canvas in finals week. Exact dates on Canvas.
+- A **poster** (PDF) in your repository's `poster/` folder, pushed by the week 14 deadline.
+- A **final report**: `report.qmd` and its rendered **.html**, pushed to your project repository by the finals-week deadline. Nothing goes to Canvas. Exact dates on Canvas.
 :::
 
 ## The goal
