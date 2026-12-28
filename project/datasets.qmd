@@ -1,12 +1,17 @@
 ---
 title: "Project datasets"
-subtitle: "Choose one in week 2. All six are real, public and a bit messy."
+subtitle: "Choose one in week 2. All seven are real, public and a bit messy."
 toc: true
 ---
 
 Every dataset here is real public health data, published as it was collected, **problems included**. Finding and fixing those problems is part of the project, and each one can be cleaned with what you learn in weeks 1–7.
 
 Each dataset has a **numeric** outcome and a **yes/no** outcome you could study, so you can choose linear regression (week 12) or logistic regression (week 13).
+
+::: {.callout-important}
+## Some files have extra problems added, on purpose
+Four of these datasets (AIDSVu, NEISS, the CMS hospital information file and the NYC dog-licenses file) were too tidy to practice on, so your instructor added the kinds of data-entry problems real files have. The originals are free from their sources (listed at the bottom of this page). Use these files for this course only, not for real-world conclusions.
+:::
 
 ::: {.callout-tip}
 ## How to choose
@@ -55,7 +60,30 @@ Every dog bite reported to the New York City Department of Health, 2015–2025, 
 
 **Outcomes to consider:** bites per 1,000 licensed dogs by ZIP (numeric); whether the biting dog was neutered (yes/no); dog age (numeric, once cleaned).
 
-**Watch for:** an ID that isn't unique; ages written several different ways; thousands of spellings of the same breed; ZIP codes outside New York; license years that don't match bite years.
+**Watch for:** an ID that isn't unique; ages written several different ways; thousands of spellings of the same breed; ZIP codes outside New York, and ZIP codes in more than one format; boroughs named more than one way; license years that don't match bite years.
+
+## HIV by county (AIDSVu)
+
+**Theme:** HIV · infectious disease · social determinants · **Files** (Excel): [`aidsvu_county_prevalence_2024.xlsx`](../data/project/aidsvu_county_prevalence_2024.xlsx), [`aidsvu_county_viral_suppression_2024.xlsx`](../data/project/aidsvu_county_viral_suppression_2024.xlsx), [`aidsvu_county_sdoh_2024.xlsx`](../data/project/aidsvu_county_sdoh_2024.xlsx), [`aidsvu_county_prep_2024.xlsx`](../data/project/aidsvu_county_prep_2024.xlsx) (about 3,200 counties each)
+
+HIV data for every US county in 2024 from AIDSVu, which is run from Emory's Rollins School of Public Health using CDC's national HIV surveillance data. The four files cover people living with diagnosed HIV (by sex, race and ethnicity, age and transmission category), viral suppression, PrEP use, and social determinants of health (poverty, education, income, insurance, housing cost, urban or rural). Each Excel file has a second sheet, *Data Methods*, that explains its columns and codes: **read it**.
+
+**One row:** one county.
+
+| Column | What it is |
+|---|---|
+| `GEO ID`, `State`, `State Abbreviation`, `County Name` | the county (`GEO ID` is its FIPS code) |
+| `County Rate`, `County Cases` | (prevalence file) people living with diagnosed HIV per 100,000; number of people |
+| `… Rate Stability` | `Y` reliable, `N` unreliable (fewer than 12 cases) |
+| `Percent of Persons Living with HIV who were Virally Suppressed` | (viral suppression file) % virally suppressed, overall and by group |
+| `County PrEP Users`, `County PrEP Rate` | (PrEP file) people using PrEP; users per 100,000 |
+| `Percent Living in Poverty`, `Median Household Income`, `Percent Uninsured …`, `2024 County Urbanicity`, … | (SDOH file) social determinants |
+
+**Outcomes to consider:** % virally suppressed (numeric); at least 80% virally suppressed (yes/no); HIV prevalence rate (numeric).
+
+**Watch for:** rows above the header; column names with line breaks in them; negative numbers that are codes, not values (the *Data Methods* sheet lists them); missing values written more than one way; numbers stored as text; percentages on more than one scale; the same category spelled several ways; repeated counties; a county ID that lost its leading zero; one file that names its columns differently from the others; a state whose counties changed.
+
+Read the Excel files with `library(readxl)` and `read_excel()` (readxl comes with the tidyverse install, but `library(tidyverse)` doesn't load it).
 
 ## Hospital-acquired infections
 
@@ -78,7 +106,7 @@ The **SIR** is observed ÷ predicted infections: 1 means as many infections as e
 
 **Outcomes to consider:** SIR for one infection (numeric); SIR above 1, more infections than predicted (yes/no). Few hospitals are "worse than the national benchmark", so that's usually too rare to model.
 
-**Watch for:** numbers stored as text; a column R reads wrongly unless you tell it the type (check `problems()`); a long format you'll need to `pivot_wider()`; hospitals with too few cases to calculate anything.
+**Watch for:** numbers stored as text; a column R reads wrongly unless you tell it the type (check `problems()`); a long format you'll need to `pivot_wider()`; hospitals with too few cases to calculate anything; and in the hospital information file, categories spelled several ways, missing values written several ways, and repeated hospitals.
 
 ## Lyme disease by county
 
@@ -123,7 +151,7 @@ Nearly every column is a **number that stands for a label**. `neiss_codes.csv` i
 
 **Outcomes to consider:** patient age (numeric); admitted to hospital, `Disposition` 4 (yes/no).
 
-**Watch for:** an age column where some numbers aren't years; codes meaning "not stated"; a date stored as text.
+**Watch for:** an age column where some numbers aren't years, and some aren't numbers; codes meaning "not stated"; dates in more than one format; a code column with letters in it; repeated visits.
 
 ::: {.callout-note}
 NEISS is a sample of hospitals, and each visit has a `Weight` for making national estimates. Weighted analysis is beyond this course, so describe your results as **visits in the sample**, not national totals.
@@ -154,8 +182,9 @@ Health inspections of New York City restaurants in 2025, from the NYC Department
 ## Sources and licenses
 
 - Measles: *Wall Street Journal*, via [TidyTuesday, 25 Feb 2020](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-25).
-- Dog bites and licenses: NYC Department of Health and Mental Hygiene, NYC Open Data, via the [`nycdogs`](https://github.com/kjhealy/nycdogs) package (MIT license). Licenses are counted by ZIP and year from the package's license data.
-- Hospital infections: CMS Provider Data Catalog, *Healthcare Associated Infections – Hospital* and *Hospital General Information* (2025 data). Addresses and phone numbers removed; otherwise as published.
+- Dog bites and licenses: NYC Department of Health and Mental Hygiene, NYC Open Data, via the [`nycdogs`](https://github.com/kjhealy/nycdogs) package (MIT license). Licenses are counted by ZIP and year from the package's license data, with practice problems added.
+- Hospital infections: CMS Provider Data Catalog, *Healthcare Associated Infections – Hospital* and *Hospital General Information* (2025 data). Addresses and phone numbers removed; practice problems added to the hospital information file.
 - Lyme disease: CDC, *Lyme disease public use aggregated data with geography* (1992–2007, 2008–2021, 2022–2023), data.cdc.gov. County populations: US Census Bureau 2022 estimates, via the [`usmap`](https://github.com/pdil/usmap) package.
-- NEISS: US Consumer Product Safety Commission, 2025 annual NEISS file and format codes; random sample of 25,000 visits (seed 544).
+- NEISS: US Consumer Product Safety Commission, 2025 annual NEISS file and format codes; random sample of 25,000 visits (seed 544), with practice problems added.
+- HIV: AIDSVu (aidsvu.org), Emory University Rollins School of Public Health, 2024 county files. The viral suppression, prevalence and social determinants files have practice problems added; the PrEP file is as downloaded. Cite AIDSVu in your poster and report.
 - Restaurants: NYC Department of Health and Mental Hygiene, *DOHMH New York City Restaurant Inspection Results*, NYC Open Data: inspections in 2025 plus restaurants not yet inspected; map and administrative columns removed.

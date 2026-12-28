@@ -30,32 +30,34 @@ usethis::git_sitrep()
 
 ## Part 2: Your project repository
 
-### 3. Create and clone it
+### 3. Choose your dataset, then create and clone your repository
 
-On GitHub, create a new repository named `bios544-project`. Tick **Add a README file**. If your project dataset is **not** public, choose **Private**.
+Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then, on GitHub, create a new repository named `bios544-project`. Tick **Add a README file**. All the course datasets are public, so it can be public too.
 
 Then clone it as an RStudio Project (**File → New Project → Version Control → Git**).
 
-*Paste the link to your repository:*
+*Which dataset did you choose, and why? Paste the link to your repository.*
 
 **Your answer:**
 
 ### 4. Your first commit
 
-1. Open `README.md` and add a heading `## My project` with one sentence on which dataset you chose and what you've found so far.
+1. Open `README.md` and add a heading `## My project` with one sentence on which dataset you chose and one question you're curious about.
 2. **Commit** with a clear message, and **push**.
 
 *Paste the link to your commit. On GitHub: click "commits", then your commit, and copy the address from the browser.*
 
 **Your answer:**
 
-### 5. Move your project work in
+### 5. Add your data and start your project log
 
-Add these to the repository, then commit and push:
+Add these to the repository, then commit and push. This is **Checkpoint 1**.
 
-- your **project log** from weeks 2–5 (`project-log.qmd`) and your data file, in a `data/` folder
-- a file `part1.qmd` with a title, you as author, and empty headings: *The data*, *Descriptive statistics*, *Graphs*, *Research question*
+- your dataset's file(s), downloaded from the datasets page, in a `data/` folder
+- a file `project-log.qmd` with a title, you as author, and one chunk that loads your data with `read_csv()` (or `read_excel()`) and runs `skim()` on it. Render it.
 - a `.gitignore` that includes `.Rproj.user/` and `.Rhistory`
+
+From now on, every lab's **project step** goes in `project-log.qmd`, and you commit and push it each week.
 
 *Paste the link to the commit.*
 

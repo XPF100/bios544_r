@@ -33,7 +33,7 @@ Each question names the exact columns and values to use. Written answers go **be
 ## Your own dataset
 **Checkpoint 3.** Run your **crude** model (or test) on your data, then the adjusted one if your plan is approved. Commit and push, and submit the link to the commit on Canvas. Not graded on the result: graded on it running.
 
-Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
 :::
 
 ## Grading (20 points)

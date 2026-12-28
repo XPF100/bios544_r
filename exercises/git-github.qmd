@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-Install **Git** and make a **GitHub account** before class (see the cheat sheet). Bring your project log and your project data: this week they move into your own GitHub repository.
+Install **Git** and make a **GitHub account** before class (see [Setup](../setup.qmd)). Look over the [project datasets](../project/datasets.qmd): this week you choose one and create the GitHub repository it will live in all semester.
 :::
 
 ## Before you start
@@ -27,7 +27,7 @@ Install **Git** and make a **GitHub account** before class (see the cheat sheet)
 | Part | Questions | Time |
 |---|---|---|
 | Setup | 1–2: check Git, GitHub and your token | about 20 min |
-| Your project repository | 3–7: create, clone, commit, pull, fix a rejected push | about 55 min |
+| Your project repository | 3–7: choose your dataset; create, clone, commit, pull, fix a rejected push | about 55 min |
 | Reflect | 8–9 | about 10 min |
 
 Written answers go **below each question, in full sentences**.
@@ -36,7 +36,7 @@ Written answers go **below each question, in full sentences**.
 
 ::: {.callout-note .callout-box}
 ## Your own dataset
-This week's lab **is** the project step: questions 3–5 move your project log and data into your repository. That repository link is **Checkpoint 2**.
+This week's lab **is** the project step: questions 3–5 choose your dataset and set up your repository with your data and project log. Submitting this lab completes **Checkpoint 1**.
 :::
 
 ## Grading (20 points)

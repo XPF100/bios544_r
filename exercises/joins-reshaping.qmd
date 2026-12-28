@@ -30,7 +30,7 @@ Each question names the exact columns and values to use. Written answers go **be
 ## Your own dataset
 If your data needs it: **reshape** it (long ↔ wide), **join** a second file, check for **duplicates** with `count()` and `distinct()`, or **calculate a rate**. If yours needs none of these, check your data for duplicate rows anyway and write down what you found.
 
-Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
 :::
 
 ## Grading (20 points)

@@ -37,7 +37,7 @@ Written answers go **below each chunk, in full sentences**.
 ## Your own dataset
 In your project log: use `select()`, `filter()` and `mutate()` on your data, and make **one summary table** with `group_by()` and `summarize()`. Add to your **problem list**: every value, code or format that will need fixing.
 
-Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
 :::
 
 ## Grading (20 points)

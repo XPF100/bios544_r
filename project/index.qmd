@@ -42,11 +42,11 @@ Run the analysis you planned, make a **digital academic poster**, and write a re
 
 | Week | In class | Project |
 |---:|---|---|
-| 2 | Grammar of graphics | **Choose your dataset**; start your project log; first graphs |
-| 3 | Data wrangling | Recode simple variables; first summary table; list problems you see |
-| 4 | Choosing the right graph | **Checkpoint 1:** project log with problem list and first graphs |
-| 5 | Joins & reshaping | Join or reshape your data if it needs it; calculate rates |
-| 6 | Git & GitHub | **Checkpoint 2:** your project repository, with the log moved in |
+| 2 | Git & GitHub | **Choose your dataset**; create your project repository with your data and project log (**Checkpoint 1**) |
+| 3 | Grammar of graphics | First graphs of your data |
+| 4 | Data wrangling | Recode simple variables; first summary table; list problems you see |
+| 5 | Choosing the right graph | **Checkpoint 2:** project log with graphs and problem list |
+| 6 | Joins & reshaping | Join or reshape your data if it needs it; calculate rates |
 | 7 | Dates & cleaning | Fix dates and messy text; write up your cleaning |
 | 8 | Writing functions (short lab) | **Part 1 due** (midterm) |
 | 9 | Study design & confounding | Part 1 feedback; list confounders for your question |
@@ -63,15 +63,15 @@ Exact due dates are on Canvas.
 
 ## Your project log
 
-From week 2, every lab ends with a short **project step** (about 15 minutes) that applies that week's skill to your own dataset. Record each step in a file called `project-log.qmd`: the code, the output, and a sentence on what you found. In week 6 the log moves into your GitHub repository. Your log becomes the first draft of Part 1.
+From week 3, every lab ends with a short **project step** (about 15 minutes) that applies that week's skill to your own dataset. Record each step in `project-log.qmd` in your GitHub repository: the code, the output, and a sentence on what you found. Commit and push each week. Your log becomes the first draft of Part 1.
 
-Early on you'll **find** problems faster than you can fix them. That's expected: write each one down. Your problem list from weeks 2–4 is your cleaning to-do list for weeks 5 and 7.
+Early on you'll **find** problems faster than you can fix them. That's expected: write each one down. Your problem list from weeks 3–5 is your cleaning to-do list for weeks 6 and 7.
 
 ## Your dataset
 
-Choose one dataset from the [project datasets](datasets.qmd) in week 2. Several students may choose the same dataset, but **each research question must be your own**. Your instructor approves your question at Checkpoint 1, and you can change it freely until Part 1 is due.
+Choose one dataset from the [project datasets](datasets.qmd) in week 2. Several students may choose the same dataset, but **each research question must be your own**. Your instructor gives feedback on your first question at Checkpoint 2, and you can change it freely until Part 1 is due.
 
-Everything lives in your own **GitHub repository** (`bios544-project`, set up in week 6). Each part is a rendered `.html` report plus its `.qmd`, built from that repository.
+Everything lives in your own **GitHub repository** (`bios544-project`, set up in week 2). Each part is a rendered `.html` report plus its `.qmd`, built from that repository.
 
 ::: {.callout-caution .callout}
 ## Data rules

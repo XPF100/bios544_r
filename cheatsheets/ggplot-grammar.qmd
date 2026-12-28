@@ -226,8 +226,8 @@ A good title states the **finding**, not just the variable names.
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 1 exercises uploaded
-- [ ] Browse the [project datasets](../project/datasets.qmd): you choose one this week
+- [ ] Week 2 lab uploaded; your project repository is set up
+- [ ] Pull your project repository: this week's project step adds your first graphs
 ::::
 
 :::::::

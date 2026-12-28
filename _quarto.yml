@@ -43,51 +43,7 @@ website:
           - text: "Lab"
             icon: laptop
             href: exercises/r-toolkit.qmd
-      - section: "Week 2: Visualizing data with ggplot2"
-        contents:
-          - text: "Cheat sheet"
-            icon: file-earmark-text
-            href: cheatsheets/ggplot-grammar.qmd
-          - text: "Lecture"
-            icon: play-btn
-            href: lessons/ggplot-grammar.qmd
-          - text: "Lab"
-            icon: laptop
-            href: exercises/ggplot-grammar.qmd
-      - section: "Week 3: Wrangling data with dplyr"
-        contents:
-          - text: "Cheat sheet"
-            icon: file-earmark-text
-            href: cheatsheets/dplyr-basics.qmd
-          - text: "Lecture"
-            icon: play-btn
-            href: lessons/dplyr-basics.qmd
-          - text: "Lab"
-            icon: laptop
-            href: exercises/dplyr-basics.qmd
-      - section: "Week 4: Numeric & categorical data"
-        contents:
-          - text: "Cheat sheet"
-            icon: file-earmark-text
-            href: cheatsheets/viz-types.qmd
-          - text: "Lecture"
-            icon: play-btn
-            href: lessons/viz-types.qmd
-          - text: "Lab"
-            icon: laptop
-            href: exercises/viz-types.qmd
-      - section: "Week 5: Joins, reshaping & de-duplication"
-        contents:
-          - text: "Cheat sheet"
-            icon: file-earmark-text
-            href: cheatsheets/joins-reshaping.qmd
-          - text: "Lecture"
-            icon: play-btn
-            href: lessons/joins-reshaping.qmd
-          - text: "Lab"
-            icon: laptop
-            href: exercises/joins-reshaping.qmd
-      - section: "Week 6: Git & GitHub for your project"
+      - section: "Week 2: Git & GitHub for your project"
         contents:
           - text: "Cheat sheet"
             icon: file-earmark-text
@@ -98,6 +54,50 @@ website:
           - text: "Lab"
             icon: laptop
             href: exercises/git-github.qmd
+      - section: "Week 3: Visualizing data with ggplot2"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/ggplot-grammar.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/ggplot-grammar.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/ggplot-grammar.qmd
+      - section: "Week 4: Wrangling data with dplyr"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/dplyr-basics.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/dplyr-basics.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/dplyr-basics.qmd
+      - section: "Week 5: Numeric & categorical data"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/viz-types.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/viz-types.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/viz-types.qmd
+      - section: "Week 6: Joins, reshaping & de-duplication"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/joins-reshaping.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/joins-reshaping.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/joins-reshaping.qmd
       - section: "Week 7: Dates & cleaning a line list"
         contents:
           - text: "Cheat sheet"

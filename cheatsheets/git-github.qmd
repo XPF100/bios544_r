@@ -13,7 +13,7 @@ Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, lan
   <div class="hex">Git +<br>GitHub</div>
   <div>
     <h1>Git &amp; GitHub for your project<span class="cs-label">:: CHEAT SHEET</span></h1>
-    <p><b>Git</b> keeps a history of every saved version of your project. <b>GitHub</b> stores that history online, so every computer you use (and your instructor) sees the same copy. This week you'll set both up, connect them to RStudio, and create your own project repository.</p>
+    <p><b>Git</b> keeps a history of every saved version of your project. <b>GitHub</b> stores that history online, so every computer you use (and your instructor) sees the same copy. This week you'll set both up, connect them to RStudio, choose your project dataset and create the repository it will live in all semester.</p>
   </div>
 </div>
 ```
@@ -169,9 +169,9 @@ bios544-project/
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 5 lab uploaded
-- [ ] **Install Git and make a GitHub account** before class. It saves 20 minutes.
-- [ ] Bring your project log and your project data
+- [ ] Week 1 lab uploaded
+- [ ] **Install Git and make a GitHub account** before class (see Setup). It saves 20 minutes.
+- [ ] Browse the [project datasets](../project/datasets.qmd): you choose one this week
 ::::
 
 :::::::

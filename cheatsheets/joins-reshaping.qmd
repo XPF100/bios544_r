@@ -174,7 +174,7 @@ covid |>
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 4 lab uploaded
+- [ ] Week 5 lab uploaded
 - [ ] Find a news story that compares places by **number** of cases. Would a rate change the story?
 ::::
 

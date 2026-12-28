@@ -113,7 +113,7 @@ Live demo:
 
 ::: {.callout .challenge}
 ## Your turn (5 min)
-In **your** project repo: add one line to `README.md` with your dataset and one problem you've found in it so far, then commit and push.
+In **your** project repo: add one line to `README.md` with the dataset you're leaning toward and one question you'd like to ask of it, then commit and push.
 :::
 
 ## Two copies, one file (10 min)

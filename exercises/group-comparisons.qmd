@@ -37,7 +37,7 @@ Each question names the exact columns and values to use. Written answers go **be
 ## Your own dataset
 Build the **Table 1** from your plan with `tbl_summary()`, and run one test from today on your own outcome and exposure. Save both in your repository.
 
-Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
 :::
 
 ## Grading (10 points)

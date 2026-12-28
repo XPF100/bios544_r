@@ -30,7 +30,7 @@ Each question names the exact columns and values to use. Written answers go **be
 ## Your own dataset
 Finish your analysis: crude and adjusted estimates in a table, and the figure from your plan. Save figures with `ggsave(width = 12, height = 8, dpi = 300)` so they're ready for your poster.
 
-Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
 :::
 
 ## Grading (20 points)

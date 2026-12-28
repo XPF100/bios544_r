@@ -242,7 +242,7 @@ Save to a **new** name when you remove rows, so you can always go back:
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 2 exercises uploaded
+- [ ] Week 3 lab uploaded and pushed
 - [ ] `install.packages("medicaldata")` in the Console, if not done yet
 - [ ] Why does "one row = one test" make counting **people** harder?
 ::::
