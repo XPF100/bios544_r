@@ -63,7 +63,7 @@ options(width = 72)
 ## Instructor notes
 - `who2` and `population` come with tidyr, so there is nothing to download.
 - The `anti_join()` moment, when two countries don't match because of accents, lands better if you let students guess why first.
-- Project teams and datasets are assigned this week. If you're announcing them in class, do it at the end, so the lesson gets full attention.
+- Students chose their project datasets in week 2. Today's joins and reshaping are exactly what several datasets need (hospital infections, Lyme, dog licenses), so say so.
 :::
 
 ## Meet the WHO TB data (5 min)

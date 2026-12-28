@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-This lab is **short** (about 45 minutes) because **Project Part 1** is due this week. Use the rest of class to work with your team.
+This lab is **short** (about 45 minutes) because **Project Part 1** is due this week. Use the rest of class to finish Part 1.
 :::
 
 ## Before you start
@@ -27,6 +27,13 @@ This lab is **short** (about 45 minutes) because **Project Part 1** is due this 
 | Debugging | 5 | about 10 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+**Part 1 is due this week.** Use the rest of class to finish it. Restart R and render from scratch before you upload.
+:::
 
 ## Grading (10 points)
 

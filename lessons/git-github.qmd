@@ -1,5 +1,5 @@
 ---
-title: "Lecture: Git & GitHub for team projects"
+title: "Lecture: Git & GitHub for your project"
 subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
 ---
 
@@ -12,13 +12,13 @@ subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
 
 - Why use version control for a data analysis?
 - How do Git, GitHub and RStudio fit together?
-- How does a team share one project without overwriting each other?
+- What happens when two copies of a project change at once?
 :::
 ::: {.overview-col}
 #### Objectives
 
 - Connect RStudio to Git and GitHub.
-- Clone a team repository as an RStudio Project.
+- Create a repository on GitHub and clone it as an RStudio Project.
 - Pull, commit and push from the Git pane.
 - Fix a rejected push and read a merge conflict.
 - Keep private data out of a repository.
@@ -28,16 +28,16 @@ subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
 
 ::: {.callout-tip}
 ## Why there's no "Run Code" this week
-Git runs on your own computer, not in the browser, so this lesson is a live demo in RStudio. Follow along on your laptop: by the end of class you should have cloned your team's repository and made a commit.
+Git runs on your own computer, not in the browser, so this lesson is a live demo in RStudio. Follow along on your laptop: by the end of class you should have created your own project repository and made a commit.
 :::
 
 | Time | Section |
 |---|---|
 | 0:00 | Why version control? |
 | 0:07 | One-time setup check |
-| 0:20 | Clone your team repo |
+| 0:20 | Create and clone your project repo |
 | 0:30 | The everyday loop: pull, commit, push |
-| 0:42 | Two people, one file: a rejected push and a conflict |
+| 0:42 | Two copies, one file: a rejected push and a conflict |
 | 0:52 | What never goes on GitHub |
 | 0:55 | Wrap-up and start the lab |
 
@@ -47,7 +47,7 @@ Git runs on your own computer, not in the browser, so this lesson is a live demo
 ## Instructor notes
 - **Before class:** create a demo repo, e.g. `bios544-git-demo`, with a `README.md` and a small `.qmd`. Add a TA as a collaborator so you can stage a real conflict live.
 - Expect 20–30% of laptops to need setup help. Start the setup check at 0:07 sharp and have the TA circulate.
-- Team repos: decide whether you create them (e.g. through GitHub Classroom or an organization) or one student per team creates one and invites the others. The lab instructions say "your team's repository" either way.
+- Students create their own `bios544-project` repository in the lab. If you want to see them, ask students to add you (and the TA) as collaborators, or use GitHub Classroom. Private repos are needed only for non-public data.
 :::
 
 ## Why version control? (7 min)
@@ -57,12 +57,12 @@ Show a folder everyone recognizes:
 ```
 analysis.qmd
 analysis_v2.qmd
-analysis_v2_Maria_edits.qmd
+analysis_v2_laptop.qmd
 analysis_FINAL.qmd
 analysis_FINAL_really.qmd
 ```
 
-Git replaces that with **one file and a history**. Every **commit** is a snapshot with a message, author and time. GitHub stores the history online so the whole team works from the same copy.
+Git replaces that with **one file and a history**. Every **commit** is a snapshot with a message, author and time. GitHub stores the history online, so your laptop, a lab computer and your instructor all see the same copy.
 
 ::: {.callout-note .ask}
 ## Ask the room
@@ -90,9 +90,9 @@ gitcreds::gitcreds_set()         # paste it here
 The two most common problems: (1) Git not installed. On a Mac, run `git --version` in the Terminal and accept the Xcode tools prompt; on Windows, install from git-scm.com and **restart RStudio**. (2) A token copied with a trailing space. Re-run `gitcreds_set()`.
 :::
 
-## Clone your team repo (10 min)
+## Create and clone your project repo (10 min)
 
-1. On GitHub, open your team's repository → green **Code** button → copy the **HTTPS** link.
+1. On GitHub: **New repository** → name it `bios544-project`, tick **Add a README file**, choose **Private** if your data isn't public → **Create**. Then the green **Code** button → copy the **HTTPS** link.
 2. In RStudio: **File → New Project → Version Control → Git**, paste the link, choose a folder, **Create Project**.
 3. A **Git** tab appears in the top-right pane.
 
@@ -106,29 +106,29 @@ Demo this with your demo repo on the projector. Point out that the cloned folder
 Live demo:
 
 1. **Pull** (blue down arrow): nothing new yet.
-2. Open `README.md`, add a line with your name, save.
+2. Open `README.md`, add a line saying which dataset you chose, save.
 3. The Git pane shows `README.md` with an **M** (modified). Click **Diff** to see the change in green.
-4. Tick **Staged**, click **Commit**, write `Add my name to README`, **Commit**.
+4. Tick **Staged**, click **Commit**, write `Describe my dataset in README`, **Commit**.
 5. **Push** (green up arrow). Refresh GitHub: the change and message are there.
 
 ::: {.callout .challenge}
 ## Your turn (5 min)
-In **your team's** repo: pull, add one line to `README.md` with your name and the part of the project you'll start on, then commit and push.
+In **your** project repo: add one line to `README.md` with your dataset and one problem you've found in it so far, then commit and push.
 :::
 
-## Two people, one file (10 min)
+## Two copies, one file (10 min)
 
-Demo with the TA:
+Even working alone you have more than one copy: your laptop, a lab computer, and GitHub itself. Demo:
 
-1. The TA pushes a change to line 3 of `README.md`.
+1. On **GitHub's website**, edit line 3 of `README.md` and commit there (or have the TA push a change).
 2. You change line 3 too, commit, and **push** → **rejected**: *"Updates were rejected because the remote contains work that you do not have locally."*
 3. **Pull.** Git can't decide which line 3 wins, so you get a **conflict**:
 
 ```
 <<<<<<< HEAD
-Our question: does BMI differ by activity level?
+My question: does BMI differ by activity level?
 =======
-Our question: is physical activity related to BMI?
+My question: is physical activity related to BMI?
 >>>>>>> 3f2a1c
 ```
 
@@ -136,7 +136,7 @@ Our question: is physical activity related to BMI?
 
 ::: {.callout-note .keypoints icon=false}
 ## Avoiding conflicts
-Pull before you start. Commit small. Push when you finish a piece. **Tell your team which file you're working on.** If two people need the same file, take turns.
+Pull before you start, on every computer. Commit small. Push when you finish a piece. Then the copies never drift apart.
 :::
 
 ## What never goes on GitHub (3 min)
@@ -151,11 +151,11 @@ List them in `.gitignore` so Git never tracks them.
 
 ::: {.callout-note .keypoints icon=false}
 ## Key points
-- Git keeps a history of commits; GitHub shares it with your team.
+- Git keeps a history of commits; GitHub keeps a copy online that every computer (and your instructor) can reach.
 - Set up once: `use_git_config()`, a token, `git_sitrep()` to check.
 - Clone a repo as an RStudio Project to get the Git pane.
 - Everyday loop: **pull → edit → stage → commit → push**.
 - A rejected push means pull first; a conflict means choose the right lines and remove the markers.
 :::
 
-**Now:** open the [lab](../exercises/git-github.qmd). Most of it is done with your team.
+**Now:** open the [lab](../exercises/git-github.qmd). You'll set up your project repository and move your project log into it.

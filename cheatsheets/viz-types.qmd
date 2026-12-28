@@ -198,7 +198,7 @@ nhanes_adults |>
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 3 lab uploaded
+- [ ] Week 3 lab uploaded; **Checkpoint 1** is due this week
 - [ ] Find one public health chart in the news. Does it have any red flag above?
 ::::
 

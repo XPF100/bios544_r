@@ -68,8 +68,8 @@ options(width = 72)
 
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
-- `bp_data` keeps only people with all four variables, so crude and adjusted models use the **same people**. Point this out; teams need to do it in Part 3.
-- **Project Part 3 is released this week**, after teams have their approved plans.
+- `bp_data` keeps only people with all four variables, so crude and adjusted models use the **same people**. Point this out; students need to do it in Part 3.
+- **Checkpoint 3 is this week:** students run their first model on their own data (plans were approved in week 11).
 :::
 
 ## Outcome, predictor, line (8 min)
@@ -179,7 +179,7 @@ t_adj <- tbl_regression(model_adj)
 tbl_merge(list(t_crude, t_adj), tab_spanner = c("**Crude**", "**Adjusted**"))
 ```
 
-This is the table teams should put in their final report.
+This is the table students should put in their final report.
 
 ## Wrap-up (5 min)
 

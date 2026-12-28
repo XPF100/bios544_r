@@ -36,8 +36,7 @@ Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, lan
 ---
 title: "Physical activity and diabetes"
 author:
-  - Team member 1
-  - Team member 2
+  - Your Name
 date: today
 format:
   html:
@@ -76,7 +75,7 @@ ggplot(...)
 ### Cross-references
 Label a figure chunk `fig-…`, then write `@fig-bmi` in your text:
 
-> As @fig-bmi shows, …
+> `As @fig-bmi shows, …`
 
 renders as "As **Figure 1** shows, …". Tables: label `tbl-…` and `tbl-cap`, refer with `@tbl-…`.
 ::::
@@ -115,9 +114,9 @@ Regression tables: `tbl_regression()` + `tbl_merge()` (weeks 12–13). Give ever
 :::: {.cs-sec}
 ### A tidy project folder
 ```
-team-project/
+bios544-project/
 ├── README.md        what, who, how to run
-├── team-project.Rproj
+├── bios544-project.Rproj
 ├── data/            raw data (never edited)
 ├── report.qmd       the final report
 └── figures/         saved plots, if any
@@ -134,7 +133,7 @@ team-project/
 - [ ] No `setwd()` or full file paths
 - [ ] Every number in the text comes from inline R
 - [ ] Every figure and table has a caption and is referred to in the text
-- [ ] A teammate can clone the repo and render it
+- [ ] It renders from a fresh clone of your repo (try a lab computer)
 ::::
 
 :::: {.cs-sec}

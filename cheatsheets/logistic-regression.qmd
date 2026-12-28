@@ -146,7 +146,7 @@ The **tidymodels** packages fit the same model with a consistent grammar, built 
 :::: {.cs-sec}
 ### Before class
 - [ ] Week 12 lab uploaded
-- [ ] Your team's plan: is your outcome yes/no? Then this is your model.
+- [ ] Your project plan: is your outcome yes/no? Then this is your model.
 ::::
 
 :::::::

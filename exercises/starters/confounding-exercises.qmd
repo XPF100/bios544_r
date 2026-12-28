@@ -100,8 +100,8 @@ Make a bar chart of the risk of death by `age_group`, with `fill = smoker` and `
 
 ## Part 3: Your project
 
-### 8. Confounders for your team's question
+### 8. Confounders for your project question
 
-*Write your team's research question. Then name three variables in your dataset that could confound it, and for each one say how it could be related to both your exposure and your outcome.*
+*Write your project's research question. Then name three variables in your dataset that could confound it, and for each one say how it could be related to both your exposure and your outcome.*
 
 **Your answer:**

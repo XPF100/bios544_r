@@ -1,0 +1,59 @@
+---
+title: "Poster guide"
+subtitle: "Part 3 · individual · 30 points · due week 14"
+toc: true
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+One **PDF** poster, 48 × 36 inches, landscape, uploaded to Canvas in **week 14**. Exact date on Canvas. Your final report is due later, in finals week, so use the poster feedback to improve it.
+:::
+
+## The goal
+
+A poster tells your whole project at a glance: someone walking past should get your question and your answer in **30 seconds**, and the details in five minutes. Think of it as a one-page version of your report, with far fewer words and bigger figures.
+
+## The template
+
+Download the [**BIOS 544 poster template**](bios544-poster-template.pptx){download="bios544-poster-template.pptx"} (PowerPoint, 48 × 36 inches). It also opens in **Google Slides** (File → Open → Upload) and **Keynote**. Replace every instruction in it with your own content.
+
+Keep the size. Export to PDF when you're done: **File → Export → PDF** in PowerPoint, **File → Download → PDF** in Google Slides.
+
+## Getting your R output onto the poster
+
+**Figures:** save each one from R at a size and resolution made for print, then insert the image file.
+
+```r
+ggsave("figures/fig1.png", width = 12, height = 8, dpi = 300)
+```
+
+Make text big enough to read from a few feet away: add `theme_minimal(base_size = 18)` (or larger) to your plot.
+
+**Tables:** save a gtsummary table as a small PowerPoint file, then copy the table onto your poster. It stays an editable table, so you can make the font bigger.
+
+```r
+# install.packages("flextable") once, then:
+tbl |> as_flex_table() |> flextable::save_as_pptx(path = "figures/table1.pptx")
+```
+
+If that gives you trouble, a screenshot of the table from your rendered report, zoomed in, is fine.
+
+## What makes a good poster
+
+- **A title that says what you found**, not just the topic: *"Schools with lower MMR coverage cluster in private schools"* beats *"MMR vaccination in schools"*.
+- **About 600–800 words in total.** Bullets, not paragraphs.
+- **Figures do the work.** Your main figure should be the biggest thing on the poster.
+- **Every figure and table has a caption** that says what it shows.
+- **Body text at least 28 pt**, headings 48 pt or larger.
+- **Numbers match your report.** The estimates on the poster come from the same R code.
+
+## Grading (30 points)
+
+| Criterion | Points |
+|---|---:|
+| Clear question and motivation (title, background, research question) | 5 |
+| Data and methods described accurately and briefly | 6 |
+| Figures and tables: readable, captioned, show the main result | 9 |
+| Results and conclusions in plain words, consistent with the analysis | 6 |
+| Design: layout, readability, word count, correct size and PDF format | 4 |
+| **Total** | **30** |

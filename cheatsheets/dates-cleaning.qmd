@@ -164,7 +164,7 @@ Ways to protect people:
 ### Before class
 - [ ] Week 6 lab uploaded
 - [ ] `install.packages("outbreaks")` in the Console
-- [ ] Work on Project Part 1 with your team
+- [ ] Clean your project data: fix the problems on your project-log list
 ::::
 
 :::::::

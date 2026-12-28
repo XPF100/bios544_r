@@ -68,7 +68,7 @@ options(width = 72)
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
 - Do the by-hand OR slowly; it makes the model output make sense.
-- Teams are running their Part 3 analyses now. Encourage them to bring their own models to the lab hour.
+- Students are running their Part 3 analyses now. Encourage them to bring their own models to the lab hour.
 :::
 
 ## Yes/no outcomes and odds (10 min)

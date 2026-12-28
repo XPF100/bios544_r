@@ -4,6 +4,7 @@ project:
   resources:
     - data/
     - exercises/starters/
+    - project/bios544-poster-template.pptx
   render:
     - "*.qmd"
     - "!README.md"
@@ -86,7 +87,7 @@ website:
           - text: "Lab"
             icon: laptop
             href: exercises/joins-reshaping.qmd
-      - section: "Week 6: Git & GitHub for team projects"
+      - section: "Week 6: Git & GitHub for your project"
         contents:
           - text: "Cheat sheet"
             icon: file-earmark-text
@@ -185,11 +186,14 @@ website:
           - text: "Lab"
             icon: laptop
             href: exercises/reproducible-reports.qmd
-      - section: "Team project"
+      - section: "Project"
         contents:
           - text: "Overview & timeline"
-            icon: people
+            icon: person
             href: project/index.qmd
+          - text: "Project datasets"
+            icon: database
+            href: project/datasets.qmd
           - text: "Part 1: Explore"
             icon: 1-circle
             href: project/part1.qmd
@@ -199,6 +203,9 @@ website:
           - text: "Part 3: Analyze & report"
             icon: 3-circle
             href: project/part3.qmd
+          - text: "Poster guide"
+            icon: easel
+            href: project/poster.qmd
           - text: "Analysis guide"
             icon: signpost-split
             href: project/analysis-guide.qmd

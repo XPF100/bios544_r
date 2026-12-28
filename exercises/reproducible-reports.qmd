@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-This lab is **short** (about 45 minutes). Use the rest of class for **Project Part 3** and your presentation.
+This lab is **short** (about 45 minutes). Use the rest of class for your **poster** (due this week) and your **Part 3 report**.
 :::
 
 ## Before you start
@@ -23,9 +23,16 @@ This lab is **short** (about 45 minutes). Use the rest of class for **Project Pa
 | Part | Questions | Time |
 |---|---|---|
 | Make it a report | Steps 1–4: hide code, inline numbers, captions, cross-references | about 30 min |
-| Check it | Steps 5–6: render from scratch, plan your team report | about 15 min |
+| Check it | Steps 5–6: render from scratch, plan your report | about 15 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+**Your poster is due this week**: see the [poster guide](../project/poster.qmd). Your final report is due in finals week.
+:::
 
 ## Grading (10 points)
 
@@ -36,5 +43,5 @@ Each question names the exact columns and values to use. Written answers go **be
 | Numbers from inline R | 2 |
 | Captioned, cross-referenced figure | 2 |
 | Captioned, cross-referenced table | 2 |
-| Render-from-scratch check and team to-do list | 1 |
+| Render-from-scratch check and report to-do list | 1 |
 | **Total** | **10** |

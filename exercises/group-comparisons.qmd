@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-This lab is **short** (about 45 minutes) because **Project Part 2** is due this week. Use the rest of class to finish your plan with your team.
+This lab is **short** (about 45 minutes) because **Project Part 2** is due this week. Use the rest of class to finish your plan.
 :::
 
 ## Before you start
@@ -30,6 +30,15 @@ This lab is **short** (about 45 minutes) because **Project Part 2** is due this 
 | Tests | 2–4: correlation, t-test, chi-square, and a sentence for each | about 35 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+Build the **Table 1** from your plan with `tbl_summary()`, and run one test from today on your own outcome and exposure. Save both in your repository.
+
+Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+:::
 
 ## Grading (10 points)
 

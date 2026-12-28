@@ -59,7 +59,7 @@ options(width = 72)
 
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
-- Project Part 1 is due this week, and today's lab is short, so leave the second hour for teams to finish Part 1 with help on hand.
+- Project Part 1 is due this week, and today's lab is short, so leave the second hour for students to finish Part 1 with help on hand.
 - `\(x)` is R's short form for `function(x)`. Say both out loud the first time.
 :::
 
@@ -228,4 +228,4 @@ Read the **last line** of the error: `object 'hight_m' not found`. That's a spel
 - `across()` applies one function to many columns, in `summarize()` or `mutate()`.
 :::
 
-**Now:** the [lab](../exercises/functions.qmd) is short this week. Then use the time to finish **Project Part 1** with your team.
+**Now:** the [lab](../exercises/functions.qmd) is short this week. Then use the time to finish **Project Part 1**.

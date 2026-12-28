@@ -66,7 +66,7 @@ options(width = 72)
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
 - gtsummary is large; it can take 20–30 seconds to load in the browser. Run the setup before class.
-- **Project Part 2 is due this week.** Today's lab is short, so teams get the second hour to finish their plans. The [analysis guide](../project/analysis-guide.qmd) helps here.
+- **Project Part 2 was due last week.** Return plan feedback before or during this class if you can. Today's lab is short, so students get the second hour to build the Table 1 from their plan.
 :::
 
 ## Which test? (5 min)
@@ -202,4 +202,4 @@ Write the sentence for the t-test above, with the real numbers. Round to one dec
 - Tests don't remove confounding; regression (next week) helps with that.
 :::
 
-**Now:** the [lab](../exercises/group-comparisons.qmd) is short this week. Then finish **Project Part 2** with your team.
+**Now:** the [lab](../exercises/group-comparisons.qmd) is short this week. Then build the **Table 1** from your project plan.

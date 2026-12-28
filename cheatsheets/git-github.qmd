@@ -1,5 +1,5 @@
 ---
-title: "Cheat sheet: Git & GitHub for team projects"
+title: "Cheat sheet: Git & GitHub for your project"
 ---
 
 :::::::: {.cs}
@@ -12,8 +12,8 @@ Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, lan
 <div class="cs-head">
   <div class="hex">Git +<br>GitHub</div>
   <div>
-    <h1>Git &amp; GitHub for team projects<span class="cs-label">:: CHEAT SHEET</span></h1>
-    <p><b>Git</b> keeps a history of every saved version of your project. <b>GitHub</b> stores that history online so your team can share one copy. This week you'll set both up, connect them to RStudio, and make your first commits to your team's project repository.</p>
+    <h1>Git &amp; GitHub for your project<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p><b>Git</b> keeps a history of every saved version of your project. <b>GitHub</b> stores that history online, so every computer you use (and your instructor) sees the same copy. This week you'll set both up, connect them to RStudio, and create your own project repository.</p>
   </div>
 </div>
 ```
@@ -23,7 +23,7 @@ Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, lan
 :::: {.cs-sec}
 ### Why bother?
 - **No more** `final_v2_REAL_final.qmd`: every saved version is kept, with a note.
-- **One shared copy** for the team instead of emailing files.
+- **One copy online** instead of files emailed to yourself or lost on a lab computer.
 - **See who changed what**, and undo mistakes.
 - **Reproducible research:** anyone can get the exact code behind a result.
 ::::
@@ -35,7 +35,7 @@ Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, lan
 | **repository** (repo) | a project folder tracked by Git |
 | **commit** | a saved snapshot, with a message |
 | **push** | send your commits up to GitHub |
-| **pull** | bring teammates' commits down to you |
+| **pull** | bring commits from GitHub down to this computer |
 | **clone** | copy a GitHub repo to your computer |
 | **stage** | tick a file to include it in the next commit |
 | **conflict** | two people changed the same lines |
@@ -65,8 +65,8 @@ usethis::git_sitrep()
 ::::
 
 :::: {.cs-sec}
-### Clone your team's repo
-1. On GitHub, open the team repo → green **Code** button → copy the HTTPS link.
+### Create & clone your repo
+1. On GitHub: **New repository** → `bios544-project`, tick **Add a README** (**Private** if your data isn't public) → green **Code** button → copy the HTTPS link.
 2. In RStudio: **File → New Project → Version Control → Git**.
 3. Paste the link, choose where to save it, **Create Project**.
 
@@ -79,7 +79,7 @@ A **Git** tab now appears in the top-right pane.
 <div class="panes">
   <div><b>Diff</b>see exactly what changed</div>
   <div><b>Commit</b>save a snapshot with a message</div>
-  <div><b>Pull ↓</b>get teammates' work</div>
+  <div><b>Pull ↓</b>get changes made elsewhere</div>
   <div><b>Push ↑</b>send your work up</div>
 </div>
 ```
@@ -92,14 +92,14 @@ File status letters: **M** modified · **?** new, not tracked yet · **A** added
 
 :::: {.cs-sec}
 ### The everyday loop
-1. **Pull** before you start working.
+1. **Pull** before you start working, on every computer.
 2. Edit, run, save your files.
 3. In the Git pane, **tick** (stage) the files you changed.
 4. **Commit** with a short message that says what you did: `Add histogram of age by sex`.
 5. **Push.**
 
 ::: {.cs-note}
-Pull first, commit small, push often. Tell your team what you're working on, so two people don't edit the same lines at once.
+Pull first, commit small, push often. Then your laptop, a lab computer and GitHub never drift apart.
 :::
 ::::
 
@@ -114,7 +114,7 @@ Pull first, commit small, push often. Tell your team what you're working on, so 
 
 :::: {.cs-sec}
 ### When push is rejected
-`! [rejected] … (fetch first)` means a teammate pushed first.
+`! [rejected] … (fetch first)` means GitHub has commits you don't (from another computer, or an edit on the website).
 
 1. **Pull**.
 2. If Git merges cleanly, **push** again.
@@ -123,7 +123,7 @@ Pull first, commit small, push often. Tell your team what you're working on, so 
 <<<<<<< HEAD
 your version
 =======
-their version
+the version on GitHub
 >>>>>>> 3f2a1c
 ```
 Keep what's right, delete the marker lines, save, commit, push.
@@ -131,7 +131,7 @@ Keep what's right, delete the marker lines, save, commit, push.
 
 :::: {.cs-sec}
 ### What not to put on GitHub
-- **Private or identifiable data**, ever. If your team's data isn't public, keep the repo **private** and follow your instructor's data rules.
+- **Private or identifiable data**, ever. If your project data isn't public, keep the repo **private** and follow your instructor's data rules.
 - Passwords and tokens.
 - Huge files (over about 50 MB).
 
@@ -146,11 +146,12 @@ data/raw/
 :::: {.cs-sec}
 ### A tidy project repo
 ```
-team-project/
+bios544-project/
 ├── README.md       what, who, how to run
-├── team-project.Rproj
+├── bios544-project.Rproj
 ├── data/           (or .gitignore'd)
-├── analysis.qmd
+├── project-log.qmd
+├── part1.qmd
 └── figures/
 ```
 ::::
@@ -170,7 +171,7 @@ team-project/
 ### Before class
 - [ ] Week 5 lab uploaded
 - [ ] **Install Git and make a GitHub account** before class. It saves 20 minutes.
-- [ ] Know your team and your team's dataset
+- [ ] Bring your project log and your project data
 ::::
 
 :::::::

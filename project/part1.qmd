@@ -1,27 +1,27 @@
 ---
 title: "Project Part 1: Explore your data"
-subtitle: "Midterm · team · 50 points · due week 8"
+subtitle: "Midterm · individual · 45 points · due week 8"
 toc: true
 ---
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-One rendered **.html** report and its **.qmd** (`part1.qmd` in your team's repository), uploaded to Canvas by one team member. Released week 5; due week 8. Exact date on Canvas.
+One rendered **.html** report and its **.qmd** (`part1.qmd` in your project repository), uploaded to Canvas. Released week 2; due week 8. Exact date on Canvas. Your project log is the first draft.
 :::
 
 ## The goal
 
-Get to know your dataset well enough to ask a good question of it. By the end of Part 1 your team should be able to say: **what one row is, who is in the data, what the main variables look like, what's missing, and what question you want to answer.**
+Get to know your dataset well enough to ask a good question of it. By the end of Part 1 you should be able to say: **what one row is, who is in the data, what the main variables look like, what's missing, and what question you want to answer.**
 
 ## What to include
 
 Use these headings in `part1.qmd`.
 
-### 1. The data (5 pts)
+### 1. The data and how you cleaned it (8 pts)
 
 - Where the data come from: who collected them, when, how, and for what purpose.
 - **What one row represents** (a person? a test? a county-year?), and how many rows and columns.
-- Any cleaning you did: renamed columns, fixed values, removed impossible values, de-duplicated. Show the code and **say why**.
+- **Every cleaning step**, from the problem list in your project log: renamed columns, fixed placeholder codes, recoded messy text, fixed dates, removed impossible values, de-duplicated, joined or reshaped. Show the code, **say why**, and give the number of rows before and after.
 
 ### 2. Descriptive statistics (10 pts)
 
@@ -30,7 +30,7 @@ Use these headings in `part1.qmd`.
 - For your key **categorical** variables: counts and percentages.
 - **Missing data:** how much is missing in your key variables, and a sentence on why it might be missing.
 
-### 3. Graphs (15 pts)
+### 3. Graphs (12 pts)
 
 At least **four** graphs, each with clear labels, a title that states what it shows, and one or two sentences of interpretation:
 
@@ -39,7 +39,7 @@ At least **four** graphs, each with clear labels, a title that states what it sh
 3. a **numeric variable by group** (boxplot or violin)
 4. a **relationship between two variables** (scatterplot, filled bars or percentages by group)
 
-### 4. Research question (15 pts)
+### 4. Research question (12 pts)
 
 Write one question your data can answer, in this form:
 
@@ -52,26 +52,22 @@ Then state:
 - **why it matters** for public health (two or three sentences)
 - **other variables** in your data that might also affect the outcome (you'll use these in week 9)
 
-### 5. Contribution statement (5 pts)
-
-Two or three sentences: who did what.
-
 ## Requirements
 
 - The report **renders from scratch**: restart R, then Render.
 - Code is shown (you'll hide it in the final report).
-- Everything is in your team's GitHub repository, with commits from every member.
+- Everything is in your project repository, with commits across the weeks you worked on it.
 
 ## Grading (50 points)
 
 | Section | Points |
 |---|---:|
-| The data | 5 |
+| The data and cleaning | 8 |
 | Descriptive statistics and missing data | 10 |
-| Four graphs, labelled and interpreted | 15 |
-| Research question, variables and rationale | 15 |
-| Contribution statement; renders; repository | 5 |
-| **Total** | **50** |
+| Four graphs, labelled and interpreted | 12 |
+| Research question, variables and rationale | 12 |
+| Renders; repository | 3 |
+| **Total** | **45** |
 
 ## What comes next
 

@@ -59,8 +59,8 @@ options(width = 72)
 
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
-- **Project Part 2 (analysis plan) is released this week.** Today's last section has teams list confounders for their own question, which goes straight into Part 2.
-- Return Part 1 feedback before or during this class if you can, so teams plan from an approved question.
+- **Project Part 2 (analysis plan) is due next week.** Today's last section has students list confounders for their own question, which goes straight into Part 2.
+- Return Part 1 feedback before or during this class if you can, so students plan from an approved question.
 :::
 
 ## How were the data collected? (8 min)
@@ -195,8 +195,8 @@ Ways to handle confounding:
 ## Your project: list confounders (5 min)
 
 ::: {.callout .challenge}
-## Your turn with your team (5 min)
-Write your team's research question as *Is [exposure] associated with [outcome]?* Then list **three** variables in your dataset that could be related to both. These go into Project Part 2.
+## Your turn: your own project (5 min)
+Write your project's research question as *Is [exposure] associated with [outcome]?* Then list **three** variables in your dataset that could be related to both. These go into Project Part 2.
 :::
 
 ## Wrap-up (5 min)

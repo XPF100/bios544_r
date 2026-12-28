@@ -34,6 +34,13 @@ The data, **sg_advisories.csv**, is read straight from the course site. If that 
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+**Part 2 (analysis plan) is due this week.** If your dataset has free text (breed names, injury narratives, violation descriptions), try `unnest_tokens()` and `count()` on it: you may find a variable worth adding.
+:::
+
 ## Grading (20 points)
 
 | | Points |

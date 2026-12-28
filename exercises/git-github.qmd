@@ -1,5 +1,5 @@
 ---
-title: "Lab: Git & GitHub for team projects"
+title: "Lab: Git & GitHub for your project"
 subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
 ---
 
@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-Install **Git** and make a **GitHub account** before class (see the cheat sheet). You'll need your team's repository link.
+Install **Git** and make a **GitHub account** before class (see the cheat sheet). Bring your project log and your project data: this week they move into your own GitHub repository.
 :::
 
 ## Before you start
@@ -26,11 +26,18 @@ Install **Git** and make a **GitHub account** before class (see the cheat sheet)
 
 | Part | Questions | Time |
 |---|---|---|
-| Setup | 1–2: check Git, GitHub and your token | about 25 min |
-| Your team's repository | 3–6: clone, commit, pull, project skeleton | about 50 min |
-| Reflect | 7–9 | about 10 min |
+| Setup | 1–2: check Git, GitHub and your token | about 20 min |
+| Your project repository | 3–7: create, clone, commit, pull, fix a rejected push | about 55 min |
+| Reflect | 8–9 | about 10 min |
 
-Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+Written answers go **below each question, in full sentences**.
+
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+This week's lab **is** the project step: questions 3–5 move your project log and data into your repository. That repository link is **Checkpoint 2**.
+:::
 
 ## Grading (20 points)
 
@@ -38,6 +45,6 @@ Each question names the exact columns and values to use. Written answers go **be
 |---|---:|
 | Document renders; both files uploaded | 2 |
 | Setup | 3 |
-| Team repository and commits | 9 |
-| Reflection | 6 |
+| Repository, commits, pull and rejected push | 10 |
+| Reflection | 5 |
 | **Total** | **20** |

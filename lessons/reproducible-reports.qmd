@@ -12,7 +12,7 @@ subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
 
 - What makes an analysis reproducible?
 - How do I turn a working `.qmd` into a polished report?
-- How should we present our project?
+- How do I turn my results into a poster?
 :::
 ::: {.overview-col}
 #### Objectives
@@ -27,7 +27,7 @@ subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
 
 ::: {.callout-tip}
 ## Why there's no "Run Code" this week
-Rendering a report happens in RStudio, so this lesson is a live demo. Open your team's project and follow along.
+Rendering a report happens in RStudio, so this lesson is a live demo. Open your project and follow along.
 :::
 
 | Time | Section |
@@ -39,15 +39,15 @@ Rendering a report happens in RStudio, so this lesson is a live demo. Open your 
 | 0:38 | Tables for the report |
 | 0:45 | Project folder and the render-from-scratch test |
 | 0:52 | Presenting your results |
-| 0:55 | Wrap-up; teams work on Part 3 |
+| 0:55 | Wrap-up; work on your poster and report |
 
 : Run of show {.runshow}
 
 ::: {.callout-note .instructor collapse="true"}
 ## Instructor notes
 - **Before class:** prepare a "messy" `.qmd`: code everywhere, package messages, numbers typed by hand, no captions. Fix it live, step by step, into a clean report. The starter file for today's lab is a good base.
-- Final presentations: confirm the format and time per team (e.g. 8 minutes + 2 for questions) and when teams present.
-- The lab is short; most of the second hour is for Part 3.
+- The **poster** is due this week (PDF to Canvas); the report is due in finals week. Show one good example poster at the end if you have one.
+- The lab is short; most of the second hour is for posters and reports.
 :::
 
 ## What "reproducible" means (5 min)
@@ -86,7 +86,7 @@ In the text, write `@fig-bmi-activity`. It renders as "Figure 1" with a link, an
 
 ::: {.callout .challenge}
 ## Your turn (3 min)
-In your team's report, give one figure a `fig-` label and caption, and refer to it in a sentence. Render.
+In your project report, give one figure a `fig-` label and caption, and refer to it in a sentence. Render.
 :::
 
 ## Numbers written by R (8 min)
@@ -121,15 +121,15 @@ Give each table a `tbl-` label and `tbl-cap` so you can refer to it. Regression 
 ## Project folder and the render-from-scratch test (7 min)
 
 ```
-team-project/
+bios544-project/
 ├── README.md
-├── team-project.Rproj
+├── bios544-project.Rproj
 ├── data/
 ├── report.qmd
 └── figures/
 ```
 
-The test: **Session → Restart R**, then **Render**. If it fails, something depends on what's in your Console's memory. Then a teammate clones the repo and renders it on **their** computer.
+The test: **Session → Restart R**, then **Render**. If it fails, something depends on what's in your Console's memory. Then clone your repo onto a different computer (a lab machine) and render it there.
 
 ## Presenting your results (3 min)
 
@@ -147,4 +147,4 @@ The test: **Session → Restart R**, then **Render**. If it fails, something dep
 - Raw data stays raw; relative paths; one `.qmd` that runs top to bottom.
 :::
 
-**Now:** the [lab](../exercises/reproducible-reports.qmd) is short. Then work on **Project Part 3** with your team.
+**Now:** the [lab](../exercises/reproducible-reports.qmd) is short. Then work on your **poster** (due this week) and your **Part 3 report**.

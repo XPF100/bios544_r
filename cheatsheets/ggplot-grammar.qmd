@@ -227,7 +227,7 @@ A good title states the **finding**, not just the variable names.
 :::: {.cs-sec}
 ### Before class
 - [ ] Week 1 exercises uploaded
-- [ ] For each row of *Which geom?*, think of one NHANES question it could answer
+- [ ] Browse the [project datasets](../project/datasets.qmd): you choose one this week
 ::::
 
 :::::::

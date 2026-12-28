@@ -4,26 +4,26 @@ page-layout: full
 toc: false
 ---
 
-Every week has the same three pieces: a **cheat sheet** to read the week before, a **60-minute lecture** (live lesson) in class, and a **lab** (about 90 minutes of exercises) done in RStudio and uploaded to Canvas. Labs are started in class and finished before the next session. In weeks with a project deadline (8, 11, 14) the lab is **short**, and the rest of class is for team work.
+Every week has the same three pieces: a **cheat sheet** to read the week before, a **60-minute lecture** (live lesson) in class, and a **lab** (about 90 minutes of exercises) done in RStudio and uploaded to Canvas. Labs are started in class and finished before the next session. From week 2, each lab ends with a short **project step** on your own dataset. In weeks 8, 11 and 14 the lab is **short**, so the rest of class is for your project.
 
 | Week | Topic | Main packages & functions | Data | Lab | Project |
 |---:|---|---|---|---|---|
 | 1 | [Meet R, RStudio & Quarto](cheatsheets/r-toolkit.qmd) | `<-`, `c()`, `mean()`, `skim()`, `$`; rendering a `.qmd` | NHANES | [Lab](exercises/r-toolkit.qmd) | |
-| 2 | [Visualizing data with ggplot2](cheatsheets/ggplot-grammar.qmd) | `ggplot()`, `aes()`, `geom_*()`, `facet_wrap()`, `labs()` | NHANES adults | [Lab](exercises/ggplot-grammar.qmd) | |
-| 3 | [Wrangling data with dplyr](cheatsheets/dplyr-basics.qmd) | `filter()`, `select()`, `mutate()`, `group_by()`, `summarize()`, `count()` | COVID-19 testing (`medicaldata`) | [Lab](exercises/dplyr-basics.qmd) | |
-| 4 | [Numeric & categorical data; misleading graphs](cheatsheets/viz-types.qmd) | `geom_density()`, `geom_col()`, percentages, age-sex pyramid | NHANES adults | [Lab](exercises/viz-types.qmd) | |
-| 5 | [Joins, reshaping & de-duplication](cheatsheets/joins-reshaping.qmd) | `pivot_longer()`, `left_join()`, `anti_join()`, `distinct()`; rates per 100,000 | WHO tuberculosis (`tidyr`); COVID-19 testing | [Lab](exercises/joins-reshaping.qmd) | **Teams & datasets assigned; [Part 1](project/part1.qmd) released** |
-| 6 | [Git & GitHub for team projects](cheatsheets/git-github.qmd) | usethis; the Git pane: clone, commit, push, pull | Your team's repository | [Lab](exercises/git-github.qmd) | Team repository set up |
-| 7 | [Dates & cleaning a line list](cheatsheets/dates-cleaning.qmd) | lubridate: `ymd()`, `floor_date()`; `na_if()`, `case_when()`; epicurves | H7N9 China 2013; MERS Korea 2015 (`outbreaks`) | [Lab](exercises/dates-cleaning.qmd) | Work on Part 1 |
+| 2 | [Visualizing data with ggplot2](cheatsheets/ggplot-grammar.qmd) | `ggplot()`, `aes()`, `geom_*()`, `facet_wrap()`, `labs()` | NHANES adults | [Lab](exercises/ggplot-grammar.qmd) | **Choose your [dataset](project/datasets.qmd)**; start your project log |
+| 3 | [Wrangling data with dplyr](cheatsheets/dplyr-basics.qmd) | `filter()`, `select()`, `mutate()`, `group_by()`, `summarize()`, `count()` | COVID-19 testing (`medicaldata`) | [Lab](exercises/dplyr-basics.qmd) | Summary table; problem list |
+| 4 | [Numeric & categorical data; misleading graphs](cheatsheets/viz-types.qmd) | `geom_density()`, `geom_col()`, percentages, age-sex pyramid | NHANES adults | [Lab](exercises/viz-types.qmd) | **Checkpoint 1:** project log |
+| 5 | [Joins, reshaping & de-duplication](cheatsheets/joins-reshaping.qmd) | `pivot_longer()`, `left_join()`, `anti_join()`, `distinct()`; rates per 100,000 | WHO tuberculosis (`tidyr`); COVID-19 testing | [Lab](exercises/joins-reshaping.qmd) | Join, reshape or calculate rates |
+| 6 | [Git & GitHub for your project](cheatsheets/git-github.qmd) | usethis; the Git pane: clone, commit, push, pull | Your project repository | [Lab](exercises/git-github.qmd) | **Checkpoint 2:** your project repository |
+| 7 | [Dates & cleaning a line list](cheatsheets/dates-cleaning.qmd) | lubridate: `ymd()`, `floor_date()`; `na_if()`, `case_when()`; epicurves | H7N9 China 2013; MERS Korea 2015 (`outbreaks`) | [Lab](exercises/dates-cleaning.qmd) | Clean your data |
 | 8 | [Writing your own functions](cheatsheets/functions.qmd) | `function()`, defaults, `across()` | NHANES adults | [Short lab](exercises/functions.qmd) | **[Part 1](project/part1.qmd) due (midterm)** |
-| 9 | [Study design, confounding & Simpson's paradox](cheatsheets/confounding.qmd) | risks, risk ratios, stratifying with `group_by()` | Whickham (`mosaicData`) | [Lab](exercises/confounding.qmd) | Part 1 feedback; **[Part 2](project/part2.qmd) released** |
-| 10 | [Qualitative data in R: analyzing text](cheatsheets/text-analysis.qmd) | tidytext: `unnest_tokens()`, sentiment; stringr codebooks | U.S. Surgeon General's Advisories | [Lab](exercises/text-analysis.qmd) | Draft analysis plan |
-| 11 | [Comparing groups](cheatsheets/group-comparisons.qmd) | gtsummary Table 1; `cor.test()`, infer `t_test()`, `chisq_test()` | NHANES adults | [Short lab](exercises/group-comparisons.qmd) | **[Part 2](project/part2.qmd) due** |
-| 12 | [Linear regression: crude and adjusted](cheatsheets/linear-regression.qmd) | `lm()`, broom `tidy()`, `tbl_regression()` | NHANES adults | [Lab](exercises/linear-regression.qmd) | Plans approved; **[Part 3](project/part3.qmd) released** |
-| 13 | [Logistic regression: odds ratios](cheatsheets/logistic-regression.qmd) | `glm(family = binomial)`, odds ratios | NHANES adults | [Lab](exercises/logistic-regression.qmd) | Run your analysis |
-| 14 | [Reproducible reporting & final projects](cheatsheets/reproducible-reports.qmd) | chunk options, cross-references, inline R | Your team's data | [Short lab](exercises/reproducible-reports.qmd) | **Presentations** |
+| 9 | [Study design, confounding & Simpson's paradox](cheatsheets/confounding.qmd) | risks, risk ratios, stratifying with `group_by()` | Whickham (`mosaicData`) | [Lab](exercises/confounding.qmd) | Part 1 feedback; confounders for your question |
+| 10 | [Qualitative data in R: analyzing text](cheatsheets/text-analysis.qmd) | tidytext: `unnest_tokens()`, sentiment; stringr codebooks | U.S. Surgeon General's Advisories | [Lab](exercises/text-analysis.qmd) | **[Part 2](project/part2.qmd) due** |
+| 11 | [Comparing groups](cheatsheets/group-comparisons.qmd) | gtsummary Table 1; `cor.test()`, infer `t_test()`, `chisq_test()` | NHANES adults | [Short lab](exercises/group-comparisons.qmd) | Plan feedback; Table 1 for your data |
+| 12 | [Linear regression: crude and adjusted](cheatsheets/linear-regression.qmd) | `lm()`, broom `tidy()`, `tbl_regression()` | NHANES adults | [Lab](exercises/linear-regression.qmd) | **Checkpoint 3:** first model run |
+| 13 | [Logistic regression: odds ratios](cheatsheets/logistic-regression.qmd) | `glm(family = binomial)`, odds ratios | NHANES adults | [Lab](exercises/logistic-regression.qmd) | Finish your analysis |
+| 14 | [Reproducible reporting & final projects](cheatsheets/reproducible-reports.qmd) | chunk options, cross-references, inline R | Your project data | [Short lab](exercises/reproducible-reports.qmd) | **[Poster](project/poster.qmd) due** |
 | Finals | | | | | **[Part 3](project/part3.qmd) report due** |
 
 : {tbl-colwidths="[5,24,25,16,8,22]"}
 
-The [analysis guide](project/analysis-guide.qmd) helps your team choose a test or model for Part 2.
+The [analysis guide](project/analysis-guide.qmd) helps you choose a test or model for Part 2. All project materials are on the [project page](project/index.qmd).

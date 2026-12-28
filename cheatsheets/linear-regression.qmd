@@ -155,8 +155,8 @@ The share of variation in y explained by the model, 0 to 1. A low R² is common 
 
 :::: {.cs-sec}
 ### Before class
-- [ ] Week 11 lab uploaded and Project Part 2 submitted
-- [ ] Your team's plan: is your outcome numeric? Then this is your model.
+- [ ] Week 11 lab uploaded; Table 1 for your project built
+- [ ] Your project plan: is your outcome numeric? Then this is your model.
 ::::
 
 :::::::

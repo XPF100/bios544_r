@@ -24,6 +24,15 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+Finish your analysis: crude and adjusted estimates in a table, and the figure from your plan. Save figures with `ggsave(width = 12, height = 8, dpi = 300)` so they're ready for your poster.
+
+Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+:::
+
 ## Grading (20 points)
 
 | | Points |

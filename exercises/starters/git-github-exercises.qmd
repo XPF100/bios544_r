@@ -1,5 +1,5 @@
 ---
-title: "Lab: Git & GitHub for team projects"
+title: "Lab: Git & GitHub for your project"
 author: "YOUR NAME HERE"
 date: today
 format:
@@ -10,7 +10,7 @@ format:
 
 Most of this lab happens in RStudio's **Git pane** and on **GitHub**, not in code chunks. Record what you did here, then render and upload as usual.
 
-## Part 1: Setup (on your own)
+## Part 1: Setup
 
 ### 1. Check your setup
 
@@ -28,64 +28,66 @@ usethis::git_sitrep()
 
 **Your answer:**
 
-## Part 2: Your team's repository
+## Part 2: Your project repository
 
-### 3. Clone it
+### 3. Create and clone it
 
-Clone your team's repository as an RStudio Project (**File → New Project → Version Control → Git**).
+On GitHub, create a new repository named `bios544-project`. Tick **Add a README file**. If your project dataset is **not** public, choose **Private**.
 
-*Paste the link to your team's repository:*
+Then clone it as an RStudio Project (**File → New Project → Version Control → Git**).
+
+*Paste the link to your repository:*
 
 **Your answer:**
 
 ### 4. Your first commit
 
-In the team repo:
-
-1. **Pull.**
-2. Open `README.md` and add a line under a heading `## Team` with your name and one thing you'll work on first.
-3. **Commit** with a clear message, and **push**.
+1. Open `README.md` and add a heading `## My project` with one sentence on which dataset you chose and what you've found so far.
+2. **Commit** with a clear message, and **push**.
 
 *Paste the link to your commit. On GitHub: click "commits", then your commit, and copy the address from the browser.*
 
 **Your answer:**
 
-### 5. Pull a teammate's change
+### 5. Move your project work in
 
-Wait until at least one teammate has pushed, then **pull**.
+Add these to the repository, then commit and push:
 
-*Whose change did you pull, and what did it change?*
+- your **project log** from weeks 2–5 (`project-log.qmd`) and your data file, in a `data/` folder
+- a file `part1.qmd` with a title, you as author, and empty headings: *The data*, *Descriptive statistics*, *Graphs*, *Research question*
+- a `.gitignore` that includes `.Rproj.user/` and `.Rhistory`
+
+*Paste the link to the commit.*
 
 **Your answer:**
 
-### 6. Set up the project skeleton (one person per team)
+### 6. Pull a change made somewhere else
 
-One teammate adds these to the repo, and everyone else pulls them:
+On **GitHub's website**, open `README.md`, click the pencil icon, add one line (for example, the date you started), and commit it there. Back in RStudio, **pull**.
 
-- a file `part1.qmd` with a title, your team members as authors, and empty headings: *The data*, *Descriptive statistics*, *Graphs*, *Research question*
-- a `.gitignore` that includes `.Rproj.user/` and `.Rhistory`
-- if your data is **not** public: add the data folder to `.gitignore` and make sure the repository is **private**
+*What changed in your copy after you pulled?*
 
-*Who did this step? Paste the link to the commit.*
+**Your answer:**
+
+### 7. A rejected push, on purpose
+
+1. On GitHub's website, edit `README.md` again and commit.
+2. **Without pulling**, edit a **different** line of `README.md` in RStudio, commit, and push.
+
+*What did the error message say? What did you do to fix it?*
 
 **Your answer:**
 
 ## Part 3: Reflect
 
-### 7. A rejected push
+### 8. Why this happens in real life
 
-*Your push is rejected with "Updates were rejected because the remote contains work that you do not have locally." What happened, and what do you do?*
-
-**Your answer:**
-
-### 8. Commit messages
-
-*Rewrite these two commit messages so a teammate would know what changed: "update" and "fixed stuff".*
+*The rejected push in question 7 happened because two copies of your repository changed. Give one real situation where that could happen to you this semester (hint: think about more than one computer).*
 
 **Your answer:**
 
-### 9. Team plan
+### 9. Commit messages
 
-*Agree as a team on one rule for working on shared files (for example, who works on which file, or announcing in your group chat before editing). Write it here.*
+*Rewrite these two commit messages so you would know what changed if you read them in a month: "update" and "fixed stuff".*
 
 **Your answer:**

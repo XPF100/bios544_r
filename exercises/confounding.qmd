@@ -28,9 +28,16 @@ Question 8 feeds straight into **Project Part 2**, which is released this week.
 |---|---|---|
 | Study designs | 1 | about 10 min |
 | The Whickham study | 2–7: crude risk, age, stratify, risk ratios, plot | about 55 min |
-| Your project | 8: confounders for your team's question | about 15 min |
+| Your project | 8: confounders for your project question | about 15 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+Question 8 is your project step: list confounders for **your** research question. They go straight into Part 2, due next week.
+:::
 
 ## Grading (20 points)
 

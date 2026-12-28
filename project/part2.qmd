@@ -1,17 +1,17 @@
 ---
 title: "Project Part 2: Analysis plan"
-subtitle: "Team · 30 points · due week 11"
+subtitle: "Individual · 30 points · due week 10"
 toc: true
 ---
 
 ::: {.callout-note .overview icon=false}
 ## What you'll hand in
-One rendered **.html** and its **.qmd** (`part2.qmd` in your team's repository), uploaded to Canvas by one team member. Released week 9; due week 11. Exact date on Canvas.
+One rendered **.html** and its **.qmd** (`part2.qmd` in your project repository), uploaded to Canvas. Released week 8; due week 10. Exact date on Canvas.
 :::
 
 ## The goal
 
-Decide **exactly** what you'll do in Part 3, **before** you see the results. Writing the plan first keeps you from trying analyses until one "works". Your instructor approves the plan (or asks for changes) in week 12.
+Decide **exactly** what you'll do in Part 3, **before** you see the results. Writing the plan first keeps you from trying analyses until one "works". Your instructor approves the plan (or asks for changes) in week 11, before you run it.
 
 Use the [analysis guide](analysis-guide.qmd) to choose your test or model.
 
@@ -40,7 +40,7 @@ A table with one row per variable you'll use:
 
 ### 4. Descriptive analysis (3 pts)
 
-The Table 1 you'll present: which variables, split by what. Include it, built with `tbl_summary()`.
+The Table 1 you'll present: which variables, split by what (for example, all your model variables split by exposure). A **table shell** is enough; you'll build it with `tbl_summary()` in week 11.
 
 ### 5. Main analysis (8 pts)
 
@@ -53,16 +53,14 @@ The Table 1 you'll present: which variables, split by what. Include it, built wi
 - A **table shell** with the rows and columns but no numbers yet, e.g. crude vs adjusted estimates.
 - A description or rough sketch of the **figure** you'll make.
 
-### 7. Limitations you expect (2 pts)
+### 7. Limitations you expect (3 pts)
 
 Two or three: study design (can it show cause?), missing data, how variables were measured, who isn't in the data.
 
-### 8. Contribution statement (1 pt)
-
 ## Requirements
 
-- Renders from scratch; in your team repository.
-- You **may** run descriptive statistics and Table 1. **Don't** run the main model yet; that's Part 3.
+- Renders from scratch; in your project repository.
+- You **may** run descriptive statistics. **Don't** run the main model yet; that comes after your plan is approved.
 
 ## Grading (30 points)
 
@@ -74,6 +72,5 @@ Two or three: study design (can it show cause?), missing data, how variables wer
 | Descriptive analysis | 3 |
 | Main analysis, with justification and confounders | 8 |
 | Table shell and figure plan | 3 |
-| Limitations | 2 |
-| Contribution statement | 1 |
+| Limitations | 3 |
 | **Total** | **30** |

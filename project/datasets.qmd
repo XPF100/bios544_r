@@ -1,0 +1,161 @@
+---
+title: "Project datasets"
+subtitle: "Choose one in week 2. All six are real, public and a bit messy."
+toc: true
+---
+
+Every dataset here is real public health data, published as it was collected, **problems included**. Finding and fixing those problems is part of the project, and each one can be cleaned with what you learn in weeks 1–7.
+
+Each dataset has a **numeric** outcome and a **yes/no** outcome you could study, so you can choose linear regression (week 12) or logistic regression (week 13).
+
+::: {.callout-tip}
+## How to choose
+Open two or three, run `skim()` on each, and pick the one whose questions you care about. Several students may choose the same dataset, but your research question must be your own.
+:::
+
+## Measles vaccination in schools
+
+**Theme:** child health · infectious disease · **File:** [`measles_schools.csv`](../data/project/measles_schools.csv) (66,113 rows, 7 MB)
+
+Vaccination rates for schools in 32 US states, 2017–2019, compiled by the *Wall Street Journal* from state health department reports and published by the TidyTuesday project.
+
+**One row:** one school in one school year (as reported by its state).
+
+| Column | What it is |
+|---|---|
+| `state`, `city`, `county`, `district` | location |
+| `name`, `type` | school name; type (Public, Private, Charter, …) |
+| `year` | school year |
+| `enroll` | number of students enrolled |
+| `mmr` | % of students vaccinated against measles, mumps and rubella |
+| `overall` | % of students with all required vaccines |
+| `xrel`, `xmed`, `xper` | religious, medical and personal-belief exemptions (%) |
+| `lat`, `lng` | latitude and longitude |
+
+**Outcomes to consider:** `mmr` (numeric); below 95% MMR coverage, the level usually needed to prevent outbreaks (yes/no).
+
+**Watch for:** values that can't be real percentages; columns that some states never report; a `year` column with more than one format; an exemption column whose type doesn't match the codebook.
+
+## NYC dog bites
+
+**Theme:** injury · epidemiology · the weird one · **Files:** [`nyc_dog_bites.csv`](../data/project/nyc_dog_bites.csv) (39,082 rows) and [`nyc_dog_licenses_by_zip.csv`](../data/project/nyc_dog_licenses_by_zip.csv) (3,158 rows)
+
+Every dog bite reported to the New York City Department of Health, 2015–2025, from NYC Open Data (via the `nycdogs` package). Breed, age, sex and neuter status are **as reported** and were not checked by the health department. The second file counts licensed dogs by ZIP code, so you can turn bite counts into **rates**.
+
+**One row:** one reported bite (first file); one ZIP code in one year (second file).
+
+| Column | What it is |
+|---|---|
+| `unique_id` | case number |
+| `date_of_bite` | date |
+| `species` | species of animal |
+| `breed`, `age`, `gender`, `spay_neuter` | the dog, as reported |
+| `borough`, `zip_code` | where the bite happened |
+| `extract_year`, `n_licensed` | (licenses file) year of the license extract; number of licensed dogs |
+
+**Outcomes to consider:** bites per 1,000 licensed dogs by ZIP (numeric); whether the biting dog was neutered (yes/no); dog age (numeric, once cleaned).
+
+**Watch for:** an ID that isn't unique; ages written several different ways; thousands of spellings of the same breed; ZIP codes outside New York; license years that don't match bite years.
+
+## Hospital-acquired infections
+
+**Theme:** hospital-acquired infection · **Files:** [`cms_hai_hospital.csv`](../data/project/cms_hai_hospital.csv) (172,332 rows, 30 MB) and [`cms_hospital_info.csv`](../data/project/cms_hospital_info.csv) (5,435 rows)
+
+Infection measures for every Medicare-certified US hospital in 2025, from the Centers for Medicare & Medicaid Services (CMS), collected by CDC's National Healthcare Safety Network. Six infections: central-line bloodstream infections (`HAI_1`), catheter urinary tract infections (`HAI_2`), surgical-site infections after colon surgery (`HAI_3`) and hysterectomy (`HAI_4`), MRSA bloodstream infections (`HAI_5`) and *C. difficile* (`HAI_6`). The second file describes each hospital.
+
+**One row:** one hospital and one **measure** (first file: long format, 36 measures per hospital); one hospital (second file).
+
+| Column | What it is |
+|---|---|
+| `Facility ID`, `Facility Name`, `City/Town`, `State`, `ZIP Code`, `County/Parish` | the hospital |
+| `Measure ID`, `Measure Name` | which infection, and which number: `_SIR` (standardized infection ratio), `_NUMERATOR` (observed infections), `_ELIGCASES` (predicted infections), `_DOPC` (device days or procedures), `_CILOWER`/`_CIUPPER` (95% CI) |
+| `Compared to National` | better / no different / worse than the national benchmark |
+| `Score` | the value of the measure |
+| `Footnote` | CMS footnote codes explaining missing or limited data |
+| `Hospital Type`, `Hospital Ownership`, `Emergency Services`, `Hospital overall rating` | (info file) about the hospital |
+
+The **SIR** is observed ÷ predicted infections: 1 means as many infections as expected, below 1 fewer, above 1 more.
+
+**Outcomes to consider:** SIR for one infection (numeric); SIR above 1, more infections than predicted (yes/no). Few hospitals are "worse than the national benchmark", so that's usually too rare to model.
+
+**Watch for:** numbers stored as text; a column R reads wrongly unless you tell it the type (check `problems()`); a long format you'll need to `pivot_wider()`; hospitals with too few cases to calculate anything.
+
+## Lyme disease by county
+
+**Theme:** infectious disease · **Files:** [`lyme_1992_2007.csv`](../data/project/lyme_1992_2007.csv), [`lyme_2008_2021.csv`](../data/project/lyme_2008_2021.csv), [`lyme_2022_2023.csv`](../data/project/lyme_2022_2023.csv) (58,693 rows together) and [`county_population_2022.csv`](../data/project/county_population_2022.csv)
+
+Lyme disease cases reported to CDC, 1992–2023, from CDC's public-use datasets. CDC publishes them in three pieces because **the way cases were counted changed** between them, most recently in 2022. The population file (US Census estimates for 2022, via the `usmap` package) lets you calculate rates.
+
+**One row:** a count of cases (`frequency`) for one county, year, case status, sex and age group. Add the rows up to get cases per county per year.
+
+| Column | What it is |
+|---|---|
+| `year`, `state`, `fips` | year; state; county FIPS code (5 digits) |
+| `case_status` | Confirmed or Probable |
+| `sex`, `age_cat_yrs` | sex; age group (0–19, 20+) |
+| `frequency` | number of cases |
+| `fips`, `abbr`, `county`, `pop_2022` | (population file) county and its 2022 population |
+
+**Outcomes to consider:** cases per 100,000 people by county (numeric); a county with 10 or more cases per 100,000 (yes/no).
+
+**Watch for:** "Suppressed" where a number should be; FIPS codes that aren't five digits; counties that exist in one file but not the other; a big jump in cases that isn't a real epidemic; and counties with **no** cases, which have no rows at all.
+
+## Emergency department injuries (NEISS)
+
+**Theme:** injury · the weird one · **Files:** [`neiss_2025_sample.csv`](../data/project/neiss_2025_sample.csv) (25,000 rows) and [`neiss_codes.csv`](../data/project/neiss_codes.csv)
+
+Emergency department visits in 2025 for injuries involving consumer products (stairs, beds, bikes, floors, toys, …), from the Consumer Product Safety Commission's National Electronic Injury Surveillance System. This is a random sample of 25,000 of the 410,201 visits. Every visit has a short **narrative** of what happened, so the week 10 text skills apply.
+
+**One row:** one emergency department visit.
+
+| Column | What it is |
+|---|---|
+| `CPSC_Case_Number`, `Treatment_Date` | case number; date of the visit |
+| `Age`, `Sex`, `Race`, `Hispanic` | the patient (**codes**) |
+| `Body_Part`, `Diagnosis`, `Disposition`, `Location` | the injury and what happened next (**codes**) |
+| `Product_1`–`Product_3` | products involved (**codes**) |
+| `Alcohol`, `Drug`, `Fire_Involvement` | yes/no flags (**codes**) |
+| `Narrative_1` | what happened, in the clinician's words |
+| `Stratum`, `PSU`, `Weight` | survey design variables (not needed in this course) |
+| `format`, `start`, `end`, `label` | (codes file) what each code means |
+
+Nearly every column is a **number that stands for a label**. `neiss_codes.csv` is the key: join it to turn codes into words.
+
+**Outcomes to consider:** patient age (numeric); admitted to hospital, `Disposition` 4 (yes/no).
+
+**Watch for:** an age column where some numbers aren't years; codes meaning "not stated"; a date stored as text.
+
+::: {.callout-note}
+NEISS is a sample of hospitals, and each visit has a `Weight` for making national estimates. Weighted analysis is beyond this course, so describe your results as **visits in the sample**, not national totals.
+:::
+
+## NYC restaurant inspections
+
+**Theme:** food safety · environmental health · **File:** [`nyc_restaurant_inspections_2025.csv`](../data/project/nyc_restaurant_inspections_2025.csv) (87,762 rows, 35 MB)
+
+Health inspections of New York City restaurants in 2025, from the NYC Department of Health via NYC Open Data. Violations carry points: the more points, the worse the score. A score of 0–13 earns an A, 14–27 a B, and 28 or more a C.
+
+**One row:** one **violation** at one inspection. An inspection with five violations has five rows, with its score and grade repeated on each.
+
+| Column | What it is |
+|---|---|
+| `camis`, `dba` | restaurant ID and name |
+| `boro`, `building`, `street`, `zipcode`, `latitude`, `longitude` | location |
+| `cuisine_description` | type of food |
+| `inspection_date`, `inspection_type` | when, and what kind of inspection |
+| `action` | what the department did |
+| `violation_code`, `violation_description`, `critical_flag` | the violation, and whether it's critical |
+| `score`, `grade`, `grade_date` | inspection score and letter grade |
+
+**Outcomes to consider:** inspection score (numeric); a C grade or score of 28+ (yes/no).
+
+**Watch for:** a date that can't be real; rows that aren't violations at all; grades that aren't A, B or C; one inspection spread over many rows.
+
+## Sources and licenses
+
+- Measles: *Wall Street Journal*, via [TidyTuesday, 25 Feb 2020](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-25).
+- Dog bites and licenses: NYC Department of Health and Mental Hygiene, NYC Open Data, via the [`nycdogs`](https://github.com/kjhealy/nycdogs) package (MIT license). Licenses are counted by ZIP and year from the package's license data.
+- Hospital infections: CMS Provider Data Catalog, *Healthcare Associated Infections – Hospital* and *Hospital General Information* (2025 data). Addresses and phone numbers removed; otherwise as published.
+- Lyme disease: CDC, *Lyme disease public use aggregated data with geography* (1992–2007, 2008–2021, 2022–2023), data.cdc.gov. County populations: US Census Bureau 2022 estimates, via the [`usmap`](https://github.com/pdil/usmap) package.
+- NEISS: US Consumer Product Safety Commission, 2025 annual NEISS file and format codes; random sample of 25,000 visits (seed 544).
+- Restaurants: NYC Department of Health and Mental Hygiene, *DOHMH New York City Restaurant Inspection Results*, NYC Open Data: inspections in 2025 plus restaurants not yet inspected; map and administrative columns removed.

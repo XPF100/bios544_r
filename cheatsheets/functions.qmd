@@ -182,7 +182,7 @@ weight_kg / height_m^2
 :::: {.cs-sec}
 ### Before class
 - [ ] Week 7 lab uploaded
-- [ ] **Project Part 1 is due this week**: check your team's progress
+- [ ] **Project Part 1 is due this week**: check it renders from scratch
 ::::
 
 :::::::

@@ -28,6 +28,15 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+Work through your **problem list**: fix dates, recode messy text with `str_to_lower()` / `str_detect()` / `case_when()`, turn placeholder codes into `NA`. Write each fix into the *The data* section of `part1.qmd`, with the number of rows before and after.
+
+Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+:::
+
 ## Grading (20 points)
 
 | | Points |

@@ -34,6 +34,15 @@ Written answers go **below each chunk, in full sentences**, not inside the code.
 - Your cheat sheet's *Which geom* table answers half of these questions.
 :::
 
+## Project step (about 15 minutes)
+
+::: {.callout-note .callout-box}
+## Your own dataset
+**Choose your dataset** from the [project datasets](../project/datasets.qmd). Make a new file `project-log.qmd`, load your data with `read_csv()`, run `skim()`, and make **two** ggplots of variables you find interesting. Under each, write one sentence on what you see, and list anything that looks wrong (strange values, lots of missing).
+
+Record it in your project log (or your project repository from week 6). It isn't part of this lab's grade; it feeds your project.
+:::
+
 ## Grading (20 points)
 
 | | Points |

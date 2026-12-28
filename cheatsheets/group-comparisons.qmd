@@ -163,7 +163,7 @@ Numbers here are made-up examples. Round sensibly; write p < 0.001 rather than 0
 :::: {.cs-sec}
 ### Before class
 - [ ] Week 10 lab uploaded
-- [ ] **Project Part 2 is due this week**
+- [ ] Read your **Part 2 feedback**: you'll build its Table 1 this week
 - [ ] Look at the [analysis guide](../project/analysis-guide.qmd)
 ::::
 
