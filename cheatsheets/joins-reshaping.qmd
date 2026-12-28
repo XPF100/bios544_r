@@ -1,0 +1,188 @@
+---
+title: "Cheat sheet: Joins, reshaping & de-duplication"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">tidyr<br>+ dplyr</div>
+  <div>
+    <h1>Joins, reshaping &amp; de-duplication<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Real data comes in pieces and in the wrong shape. This week: turn wide tables long with <b>tidyr</b>, combine two tables with <b>joins</b>, compute <b>rates per 100,000</b>, and keep <b>one row per person</b>. Examples use WHO tuberculosis counts and the COVID testing data.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### This week's data
+**`who2`** (tidyr package): tuberculosis cases reported to the WHO, **one row per country per year** (1980–2013), with **56 count columns** like `sp_m_014`.
+
+| Part of the name | Means |
+|---|---|
+| `sp` `sn` `ep` `rel` | how TB was diagnosed |
+| `m` / `f` | male / female |
+| `014` `1524` … `65` | age group: 0–14, 15–24 … 65+ |
+
+**`population`** (tidyr package): `country`, `year`, `population`, 1995–2013.
+
+**`covid`** (medicaldata): one row per **test**; some people tested more than once.
+::::
+
+:::: {.cs-sec}
+### Wide vs. long
+```{=html}
+<div class="ill"><span class="mt" style="--c:4"><b class="h"></b><b class="g1"></b><b class="g2"></b><b class="g3"></b><b class="h"></b><b class="g1"></b><b class="g2"></b><b class="g3"></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b><b class="h"></b><b class="g3"></b><b class="n"></b><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b><b class="h"></b><b class="g3"></b><b class="n"></b></span></div>
+```
+**Wide:** a variable (sex, age) is hidden in the column names. **Long (tidy):** every variable is its own column. ggplot2 and dplyr want long.
+::::
+
+:::: {.cs-sec}
+### pivot_longer(): wide → long
+```r
+who_long <- who2 |>
+  pivot_longer(
+    cols = -c(country, year),
+    names_to = c("diagnosis", "sex", "age"),
+    names_sep = "_",
+    values_to = "count"
+  )
+```
+[`cols`]{.fn} which columns to stack (here: all but country and year)
+
+[`names_to`]{.fn} new column(s) for the old names
+
+[`names_sep`]{.fn} split the names at `_`
+
+[`values_to`]{.fn} new column for the values
+::::
+
+:::: {.cs-sec}
+### pivot_wider(): long → wide
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b><b class="h"></b><b class="g3"></b><b class="n"></b></span><span class="to">→</span><span class="mt" style="--c:4"><b class="h"></b><b class="n"></b><b class="n"></b><b class="n"></b></span></div>
+```
+Handy for a table people will read:
+```r
+rates |>
+  pivot_wider(names_from = year,
+              values_from = rate)
+```
+::::
+
+:::: {.cs-sec}
+### Joins: combine two tables
+A **key** is the column(s) that match rows across tables: here `country` **and** `year`.
+```{=html}
+<div class="ill"><span class="mt" style="--c:2"><b class="g1"></b><b class="h"></b><b class="g2"></b><b class="h"></b><b class="g3"></b><b class="h"></b></span><span class="to">+</span><span class="mt" style="--c:2"><b class="g1"></b><b class="n"></b><b class="g2"></b><b class="n"></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="g1"></b><b class="h"></b><b class="n"></b><b class="g2"></b><b class="h"></b><b class="n"></b><b class="g3"></b><b class="h"></b><b class="x"></b></span></div>
+```
+[`left_join(x, y, by = c("country", "year"))`]{.fn} keep **every row of x**; add y's columns where the key matches, `NA` where it doesn't.
+
+[`inner_join(x, y, by = ...)`]{.fn} keep only rows that match in **both**.
+
+[`anti_join(x, y, by = ...)`]{.fn} rows of x with **no match** in y. Use it to find problems.
+
+[`full_join(x, y, by = ...)`]{.fn} every row from both.
+::::
+
+:::: {.cs-sec}
+### Why rows don't match
+- Different spellings: `"Cote d'Ivoire"` vs `"Côte d'Ivoire"`
+- Years outside the other table's range
+- Codes in one table, names in the other
+- Extra spaces or different capitals
+
+Always run `anti_join()` both ways after a join.
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Recipe: TB cases → rate per 100,000
+Rate per 100,000 = cases ÷ population × 100,000
+```r
+tb_rates <- who_long |>
+  filter(!is.na(count)) |>
+  group_by(country, year) |>
+  summarize(cases = sum(count),
+            .groups = "drop") |>
+  left_join(population,
+            by = c("country", "year")) |>
+  mutate(rate = cases / population * 100000)
+```
+1. Make the data long.
+2. Add up cases for each country and year.
+3. Join the population.
+4. Divide and multiply.
+
+::: {.cs-note}
+Why per 100,000? Rates let you compare places of very different sizes. A big country always has more cases; the **rate** says how common TB is there.
+:::
+::::
+
+:::: {.cs-sec}
+### De-duplication: one row per person
+```r
+n_distinct(covid$subject_id)   # people
+nrow(covid)                    # tests
+```
+[`distinct(.data, ..., .keep_all = TRUE)`]{.fn} keep the first row for each value.
+```r
+first_tests <- covid |>
+  arrange(subject_id, pan_day) |>
+  distinct(subject_id, .keep_all = TRUE)
+```
+Sort first, so "first" means **earliest test**.
+
+[`group_by() + summarize()`]{.fn} one row per person with a summary:
+```r
+covid |>
+  group_by(subject_id) |>
+  summarize(n_tests = n(),
+    ever_positive = any(result == "positive"))
+```
+[`any(x)`]{.fn} `TRUE` if at least one value is `TRUE`.
+::::
+
+:::: {.cs-sec}
+### Check your work
+[`nrow()`]{.fn} before and after every join: a left join should **not** add rows. If it does, the key isn't unique in y.
+
+[`count(y, country, year) |> filter(n > 1)`]{.fn} find duplicate keys.
+
+[`sum(is.na(df$population))`]{.fn} how many rows didn't match.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| more rows after a join | duplicate keys in the second table |
+| lots of `NA` after a join | keys don't match: spelling, type, years |
+| `Can't combine <character> and <double>` | key is text in one table, number in the other |
+| `names_sep` error | some names don't have the same number of parts |
+| rate looks 1,000× too big | forgot to divide by population, or wrong multiplier |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 4 lab uploaded
+- [ ] Find a news story that compares places by **number** of cases. Would a rate change the story?
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [tidyr reference](https://tidyr.tidyverse.org/reference/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

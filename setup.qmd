@@ -24,6 +24,13 @@ Open RStudio, click in the **Console** (bottom-left pane), paste this line and p
 install.packages(c("tidyverse", "skimr", "NHANES", "medicaldata"))
 ```
 
+Later weeks add a few more packages; each lab says which one to install. If you'd rather do it all now:
+
+```r
+install.packages(c("outbreaks", "mosaicData", "tidytext", "gtsummary",
+                   "infer", "broom", "usethis"))
+```
+
 It can take a few minutes. When the `>` prompt comes back, check that it worked:
 
 ```r

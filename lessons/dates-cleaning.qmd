@@ -1,0 +1,259 @@
+---
+title: "Lecture: Dates & cleaning a line list"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - lubridate
+    - skimr
+    - outbreaks
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(lubridate)
+library(skimr)
+library(outbreaks)
+flu <- fluH7N9_china_2013
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What is a line list, and what goes wrong in one?
+- How does R work with dates?
+- How do I draw an epidemic curve?
+- What's missing, and who could be identified?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Clean a factor column and recode values with `case_when()`.
+- Parse text dates with `ymd()`, `mdy()` and `dmy()`.
+- Compute days between two dates.
+- Count cases by week with `floor_date()` and plot an epicurve.
+- Describe missing data and privacy risks in a line list.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Meet the line list |
+| 0:07 | Cleaning messy values |
+| 0:17 | Parsing dates from text |
+| 0:25 | Days between events |
+| 0:35 | The epidemic curve |
+| 0:45 | Missing data and privacy |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- `outbreaks` downloads in the browser the first time; run a box before class.
+- No clock times anywhere today: dates only.
+- Teams are working on Project Part 1 now. The cleaning steps here are exactly what they need for their own data, so say so.
+:::
+
+## Meet the line list (7 min)
+
+A **line list** has one row per case. This one is the 2013 H7N9 avian influenza outbreak in China:
+
+```{webr}
+skim(flu)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+What type is `age`? Is that right? Which date column has the most missing values?
+:::
+
+## Cleaning messy values (10 min)
+
+`age` is a **factor**, and some ages are `"?"`:
+
+```{webr}
+levels(flu$age)
+```
+
+To make it a number: `"?"` → `NA`, then character → number. **Always go through `as.character()`**:
+
+```{webr}
+as.numeric(flu$age)[1:8]                 # wrong: internal codes
+as.numeric(as.character(flu$age))[1:8]   # right
+```
+
+```{webr}
+flu <- flu |>
+  mutate(
+    age = as.numeric(na_if(as.character(age), "?")),
+    sex = case_when(
+      gender == "f" ~ "female",
+      gender == "m" ~ "male"
+    )
+  )
+summary(flu$age)
+count(flu, sex)
+```
+
+::: {.callout .challenge}
+## Your turn (2 min)
+Make a new column `died` that is `TRUE` when `outcome` is `"Death"`, and count it.
+:::
+
+```{webr}
+flu |>
+  mutate(died = ______) |>
+  count(died)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`died = outcome == "Death"`. Point out the `NA` row: an unknown outcome stays unknown.
+:::
+
+## Parsing dates from text (8 min)
+
+`flu` already has real dates (the package did the work). Data you read from a file usually doesn't:
+
+```{webr}
+class(flu$date_of_onset)
+class("2013-03-19")
+```
+
+Pick the lubridate function that matches the **order** of year, month and day:
+
+```{webr}
+ymd("2013-03-19")
+mdy("03/19/2013")
+dmy("19/03/2013")
+dmy("19 March 2013")
+```
+
+A real date knows things text doesn't:
+
+```{webr}
+d <- ymd("2013-03-19")
+d + 14
+month(d, label = TRUE)
+wday(d, label = TRUE)
+```
+
+## Days between events (10 min)
+
+Subtract two dates to get days:
+
+Days from onset to hospital = date_of_hospitalisation − date_of_onset
+
+```{webr}
+flu <- flu |>
+  mutate(days_to_hosp = as.numeric(date_of_hospitalisation - date_of_onset))
+summary(flu$days_to_hosp)
+```
+
+```{webr}
+ggplot(flu, aes(x = days_to_hosp)) +
+  geom_histogram(binwidth = 1) +
+  labs(x = "Days from symptom onset to hospital", y = "Cases")
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Is there any negative value? What would a negative number mean, and what would you do with it?
+:::
+
+## The epidemic curve (10 min)
+
+An **epicurve** counts new cases per week by date of onset. `floor_date()` rounds each date down to the start of its week:
+
+```{webr}
+flu |>
+  mutate(week = floor_date(date_of_onset, unit = "week")) |>
+  count(week)
+```
+
+```{webr}
+flu |>
+  filter(!is.na(date_of_onset)) |>
+  mutate(week = floor_date(date_of_onset, unit = "week")) |>
+  count(week, outcome) |>
+  ggplot(aes(x = week, y = n, fill = outcome)) +
+  geom_col() +
+  labs(x = "Week of symptom onset", y = "New cases", fill = "Outcome",
+       title = "H7N9 cases by week of onset, China 2013")
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Count the cases by **month** of onset instead. Hint: `month(date_of_onset, label = TRUE)`.
+:::
+
+```{webr}
+flu |>
+  filter(!is.na(date_of_onset)) |>
+  mutate(onset_month = ______) |>
+  count(onset_month)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`onset_month = month(date_of_onset, label = TRUE)`. Ask: what would you lose by reporting months instead of weeks? (Detail about the peak.)
+:::
+
+## Missing data and privacy (10 min)
+
+```{webr}
+flu |>
+  summarize(
+    missing_onset = sum(is.na(date_of_onset)),
+    missing_outcome = sum(is.na(outcome)),
+    missing_age = sum(is.na(age))
+  )
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Why might so many **outcomes** be missing in a line list made during an outbreak? Is dropping those cases the right choice for estimating how deadly the virus is?
+:::
+
+**Privacy.** There are no names here, but a row with an exact onset date, age, sex and province could identify one person in a small place. Safer ways to share:
+
+- weeks instead of exact dates
+- age groups instead of exact ages
+- no tables with very small counts
+
+```{webr}
+flu |>
+  mutate(age_group = cut(age, breaks = c(0, 19, 39, 59, 100))) |>
+  count(province, age_group) |>
+  filter(n < 3)
+```
+
+These combinations have fewer than 3 people: too few to publish as they are.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Clean factors with `as.numeric(as.character(x))`; turn placeholders into `NA` with `na_if()`.
+- Parse text dates with the function that matches the order: `ymd()`, `mdy()`, `dmy()`.
+- Days between events = later date − earlier date; check for negatives.
+- Epicurve: `floor_date(date, "week")` → `count()` → `geom_col()`.
+- Ask why data are missing before dropping them, and protect people's privacy.
+:::
+
+**Now:** open the [lab](../exercises/dates-cleaning.qmd) and start in RStudio.

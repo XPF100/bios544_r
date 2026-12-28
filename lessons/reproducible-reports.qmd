@@ -1,0 +1,150 @@
+---
+title: "Lecture: Reproducible reporting & final projects"
+subtitle: "60 minutes · instructor-led, demonstrated live in RStudio"
+---
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What makes an analysis reproducible?
+- How do I turn a working `.qmd` into a polished report?
+- How should we present our project?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Structure a report: introduction, methods, results, discussion.
+- Hide code and messages, and add captions and cross-references.
+- Write numbers into the text with inline R.
+- Organize a project folder that renders from scratch.
+:::
+::::
+:::
+
+::: {.callout-tip}
+## Why there's no "Run Code" this week
+Rendering a report happens in RStudio, so this lesson is a live demo. Open your team's project and follow along.
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | What "reproducible" means |
+| 0:05 | From working notes to a report |
+| 0:15 | Chunk options, captions and cross-references |
+| 0:30 | Numbers written by R |
+| 0:38 | Tables for the report |
+| 0:45 | Project folder and the render-from-scratch test |
+| 0:52 | Presenting your results |
+| 0:55 | Wrap-up; teams work on Part 3 |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- **Before class:** prepare a "messy" `.qmd`: code everywhere, package messages, numbers typed by hand, no captions. Fix it live, step by step, into a clean report. The starter file for today's lab is a good base.
+- Final presentations: confirm the format and time per team (e.g. 8 minutes + 2 for questions) and when teams present.
+- The lab is short; most of the second hour is for Part 3.
+:::
+
+## What "reproducible" means (5 min)
+
+Someone else (or you, in six months) can take your data and code, click **Render**, and get **exactly** the same tables, figures and numbers. No hand-edited spreadsheets, no numbers typed from the Console, no "it works on my laptop".
+
+## From working notes to a report (10 min)
+
+Live demo: open the messy `.qmd` and render it. Point out everything a reader shouldn't see: code, messages, warnings, raw output.
+
+Add to the YAML:
+
+```yaml
+execute:
+  echo: false
+  message: false
+  warning: false
+```
+
+Then give the document report headings: **Introduction, Methods, Results, Discussion**.
+
+## Chunk options, captions and cross-references (15 min)
+
+Now that your reports have several figures, it's time to name chunks. Options go after `#|` at the top of a chunk:
+
+````markdown
+```{{r}}
+#| label: fig-bmi-activity
+#| fig-cap: "BMI by physical activity, NHANES adults"
+ggplot(analysis_data, aes(x = PhysActive, y = BMI)) +
+  geom_boxplot()
+```
+````
+
+In the text, write `@fig-bmi-activity`. It renders as "Figure 1" with a link, and the numbers update if you reorder figures. Tables work the same way with `tbl-` labels and `tbl-cap`.
+
+::: {.callout .challenge}
+## Your turn (3 min)
+In your team's report, give one figure a `fig-` label and caption, and refer to it in a sentence. Render.
+:::
+
+## Numbers written by R (8 min)
+
+Never type a result by hand. Compute it in a chunk:
+
+```r
+n_adults <- nrow(analysis_data)
+pct_diab <- mean(analysis_data$Diabetes == "Yes") * 100
+```
+
+…and write it inline:
+
+```markdown
+We studied `r n_adults` adults; `r round(pct_diab, 1)`% had diabetes.
+```
+
+If the data or the cleaning change, the sentence updates itself.
+
+## Tables for the report (7 min)
+
+```r
+analysis_data |>
+  select(PhysActive, Age, Gender, BMI) |>
+  tbl_summary(by = PhysActive) |>
+  add_p() |>
+  bold_labels()
+```
+
+Give each table a `tbl-` label and `tbl-cap` so you can refer to it. Regression tables: `tbl_regression()` + `tbl_merge()`, crude next to adjusted.
+
+## Project folder and the render-from-scratch test (7 min)
+
+```
+team-project/
+├── README.md
+├── team-project.Rproj
+├── data/
+├── report.qmd
+└── figures/
+```
+
+The test: **Session → Restart R**, then **Render**. If it fails, something depends on what's in your Console's memory. Then a teammate clones the repo and renders it on **their** computer.
+
+## Presenting your results (3 min)
+
+- One slide, one message; the title states the finding.
+- Figures, not code. Estimates and CIs in words.
+- Say one limitation out loud.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Reproducible = render from scratch, same results, on anyone's computer.
+- `execute: echo: false` hides code; `label`, `fig-cap` and `@fig-…` give numbered, linked figures.
+- Inline R (`` `r x` ``) keeps numbers in the text correct.
+- Raw data stays raw; relative paths; one `.qmd` that runs top to bottom.
+:::
+
+**Now:** the [lab](../exercises/reproducible-reports.qmd) is short. Then work on **Project Part 3** with your team.

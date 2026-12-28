@@ -1,0 +1,175 @@
+---
+title: "Cheat sheet: Study design, confounding & Simpson's paradox"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">study<br>design</div>
+  <div>
+    <h1>Study design, confounding &amp; Simpson's paradox<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Before you analyze, ask <b>how the data were collected</b> and <b>what else could explain</b> a difference. This week: study designs, confounders, and a famous example where smoking seems to help you live longer, until you look within age groups. Examples use the Whickham smoking study.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Study designs
+| Design | How it works |
+|---|---|
+| **Randomized trial** | researchers **assign** the exposure at random |
+| **Cohort** | follow exposed and unexposed people over time |
+| **Case-control** | start from people with and without the disease; look back at exposures |
+| **Cross-sectional** | measure exposure and outcome at one point in time (e.g. NHANES) |
+
+Only randomization balances **all** other factors between groups, measured or not. In observational studies, other factors can differ between groups.
+::::
+
+:::: {.cs-sec}
+### Confounding
+A **confounder** is a third variable that is related to **both** the exposure and the outcome, and is not caused by the exposure.
+```{=html}
+<svg viewBox="0 0 260 92" style="width:100%;max-width:300px;display:block;margin:.2rem auto">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0033a0"/></marker></defs>
+<rect x="95" y="4" width="70" height="24" rx="5" fill="#e6ebf6" stroke="#0033a0"/><text x="130" y="20" text-anchor="middle" font-size="11" font-weight="700">Age</text>
+<rect x="4" y="62" width="82" height="24" rx="5" fill="#e6ebf6" stroke="#0033a0"/><text x="45" y="78" text-anchor="middle" font-size="11" font-weight="700">Smoking</text>
+<rect x="174" y="62" width="82" height="24" rx="5" fill="#e6ebf6" stroke="#0033a0"/><text x="215" y="78" text-anchor="middle" font-size="11" font-weight="700">Death</text>
+<path d="M110 28L60 60" stroke="#0033a0" stroke-width="1.6" marker-end="url(#ar)"/><path d="M150 28L200 60" stroke="#0033a0" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M88 74H170" stroke="#f2a900" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ar)"/><text x="130" y="68" text-anchor="middle" font-size="9">?</text></svg>
+```
+Older people smoked less (in this study) **and** older people are more likely to die. Age mixes into the smoking–death comparison.
+::::
+
+:::: {.cs-sec}
+### Risks and risk ratio
+Risk = number who had the outcome ÷ number in the group
+
+Risk ratio (RR) = risk in exposed ÷ risk in unexposed
+
+Risk difference = risk in exposed − risk in unexposed
+
+| RR | Means |
+|---|---|
+| 1 | same risk |
+| > 1 | higher risk in exposed |
+| < 1 | lower risk in exposed |
+::::
+
+:::: {.cs-sec}
+### The data
+```r
+library(tidyverse)
+library(mosaicData)   # install once
+Whickham
+```
+**1,314 women** in Whickham, England, surveyed in 1972–74 and followed up 20 years later.
+
+| Column | Values |
+|---|---|
+| `outcome` | `"Alive"`, `"Dead"` at follow-up |
+| `smoker` | `"No"`, `"Yes"` at the start |
+| `age` | age in years at the start |
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Simpson's paradox in 3 steps
+**1. Crude** (all ages together):
+```r
+Whickham |>
+  group_by(smoker) |>
+  summarize(n = n(),
+    risk_death = mean(outcome == "Dead"))
+```
+**2. Check the confounder** with the exposure:
+```r
+Whickham |>
+  group_by(smoker) |>
+  summarize(mean_age = mean(age))
+```
+**3. Stratify** (compare within age groups):
+```r
+Whickham |>
+  mutate(age_group = cut(age,
+    breaks = c(17, 44, 64, 90),
+    labels = c("18-44", "45-64", "65+"))) |>
+  group_by(age_group, smoker) |>
+  summarize(n = n(),
+    risk_death = mean(outcome == "Dead"),
+    .groups = "drop")
+```
+If the comparison **flips** or shrinks within groups, the crude result was confounded.
+::::
+
+:::: {.cs-sec}
+### Risk ratio by group
+```r
+stratified |>
+  select(age_group, smoker, risk_death) |>
+  pivot_wider(names_from = smoker,
+              values_from = risk_death) |>
+  mutate(rr = Yes / No)
+```
+RR = risk in smokers ÷ risk in non-smokers
+::::
+
+:::: {.cs-sec}
+### Dealing with confounding
+**In the design:**
+- randomize, when it's ethical
+- restrict: study only one age group
+- match: pair similar exposed and unexposed people
+
+**In the analysis:**
+- stratify: compare within groups (this week)
+- adjust with regression (weeks 12–13)
+::::
+
+:::: {.cs-sec}
+### Correlation is not causation
+Before you say "X causes Y", ask:
+- Could a **third variable** cause both?
+- Could Y cause X (**reverse causation**)?
+- Was the sample **selected** in a way that creates the link?
+- Could it be **chance**?
+::::
+
+:::: {.cs-sec}
+### Spotting confounders in your project
+For your research question, list variables that could affect **both** your exposure and your outcome. Common ones in public health: **age, sex, income or poverty, education, race/ethnicity** (as a marker of exposure to racism and structural factors), **health insurance, smoking**.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| risks over 1 | used `sum()` instead of `mean()` |
+| `NA` age groups | an age fell outside the `breaks` |
+| `cut()` labels error | labels must be one fewer than breaks |
+| RR column missing | `pivot_wider()` names didn't match `Yes` / `No` |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 8 lab and **Project Part 1** submitted
+- [ ] Think of one news headline that claims X **causes** Y. Could it be confounded?
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Data Science in a Box: Simpson's paradox](https://datasciencebox.org) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

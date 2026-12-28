@@ -1,0 +1,159 @@
+---
+title: "Cheat sheet: Logistic regression: odds ratios"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">glm()<br>+ broom</div>
+  <div>
+    <h1>Logistic regression<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>When the outcome is <b>yes/no</b> (diabetes, vaccinated, readmitted), use logistic regression. It reports <b>odds ratios</b>. This week: odds in plain language, fitting <code>glm()</code>, crude and adjusted odds ratios, and how prediction models can be unfair. Examples use <code>nhanes_adults</code>: diabetes.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Probability vs. odds
+Probability (risk) = people with the outcome ÷ everyone
+
+Odds = probability ÷ (1 − probability)
+
+| Probability | Odds | Say it as |
+|---|---|---|
+| 0.50 | 0.5 ÷ 0.5 = 1 | "1 to 1" |
+| 0.20 | 0.2 ÷ 0.8 = 0.25 | "1 to 4" |
+| 0.10 | 0.1 ÷ 0.9 = 0.11 | "1 to 9" |
+
+When the outcome is rare (under about 10%), odds ≈ probability.
+::::
+
+:::: {.cs-sec}
+### Odds ratio (OR)
+OR = odds in exposed ÷ odds in unexposed
+
+| OR | Means |
+|---|---|
+| 1 | same odds |
+| > 1 | higher odds in exposed |
+| < 1 | lower odds in exposed |
+
+Example: odds 0.25 in inactive adults, 0.10 in active adults:
+
+OR = 0.10 ÷ 0.25 = **0.40**: active adults have 60% lower odds.
+::::
+
+:::: {.cs-sec}
+### Fitting the model
+```r
+library(tidyverse)
+library(broom)
+
+model_crude <- glm(Diabetes ~ PhysActive,
+                   data = diab_data,
+                   family = binomial)
+
+tidy(model_crude, exponentiate = TRUE,
+     conf.int = TRUE)
+```
+`family = binomial` makes it logistic. The outcome must be yes/no: R models the **second level** (`"Yes"`).
+
+`exponentiate = TRUE` turns the coefficients into **odds ratios**.
+::::
+
+:::: {.cs-sec}
+### Numeric predictors
+For `Age`, the OR is per **1 year**. For 10 years:
+
+OR for 10 years = OR per year ^ 10
+```r
+exp(10 * coef(model)["Age"])
+```
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Adjusted odds ratios
+```r
+model_adj <- glm(
+  Diabetes ~ PhysActive + Age + BMI + Gender,
+  data = diab_data, family = binomial)
+
+tidy(model_adj, exponentiate = TRUE,
+     conf.int = TRUE)
+```
+Each OR is the association **holding the other variables constant**.
+
+Use the **same people** in crude and adjusted models: filter missing values first.
+::::
+
+:::: {.cs-sec}
+### Interpreting an OR in a sentence
+> After adjusting for age, BMI and sex, physically active adults had **0.75 times the odds** of diabetes compared with inactive adults (95% CI 0.60 to 0.93).
+
+or, for OR < 1: "**25% lower odds**" (1 − 0.75 = 0.25).
+
+> Each additional year of age was associated with **6% higher odds** of diabetes (OR 1.06).
+
+(Example numbers.) If the CI includes **1**, the data are compatible with no association.
+::::
+
+:::: {.cs-sec}
+### Crude vs adjusted table
+```r
+library(gtsummary)
+tbl_merge(
+  list(tbl_regression(model_crude, exponentiate = TRUE),
+       tbl_regression(model_adj, exponentiate = TRUE)),
+  tab_spanner = c("Crude", "Adjusted"))
+```
+::::
+
+:::: {.cs-sec}
+### Bias in prediction models
+Models like this are used to **predict** who will get sick, be readmitted, or need care. Ask:
+- **Who is in the training data?** Groups that are missing or few get worse predictions.
+- **What is the outcome really measuring?** Using health care *costs* as a stand-in for health *need* has under-predicted the needs of Black patients, who face barriers to care.
+- **Are errors equal across groups?** Check performance separately by group.
+- **Who is harmed by a wrong prediction?**
+::::
+
+:::: {.cs-sec}
+### Looking ahead (not assessed)
+The **tidymodels** packages fit the same model with a consistent grammar, built for prediction and validation. See *Tidy Modeling with R*.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| estimates like −2.3 | forgot `exponentiate = TRUE` (log odds) |
+| `y values must be 0 <= y <= 1` | outcome isn't yes/no or a factor |
+| OR for "No" instead of "Yes" | outcome levels reversed: check `levels()` |
+| huge or 0 ORs, warnings | a group has no events: combine categories |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 12 lab uploaded
+- [ ] Your team's plan: is your outcome yes/no? Then this is your model.
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Epidemiologist R Handbook: Regression](https://epirhandbook.com/en/new_pages/regression.html) · [Tidy Modeling with R](https://www.tmwr.org)</span>
+:::
+
+::::::::

@@ -1,0 +1,40 @@
+---
+title: "Lab: Reproducible reporting"
+subtitle: "About 45 minutes · RStudio · 10 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+::: {.callout-tip}
+## This week
+This lab is **short** (about 45 minutes). Use the rest of class for **Project Part 3** and your presentation.
+:::
+
+## Before you start
+
+1. Open your **bios544** RStudio Project.
+2. Download [**reproducible-reports-exercises.qmd**](starters/reproducible-reports-exercises.qmd){download="reproducible-reports-exercises.qmd"}, move it into your `bios544` folder, open it, add your name, and render once.
+
+## What's in it
+
+| Part | Questions | Time |
+|---|---|---|
+| Make it a report | Steps 1–4: hide code, inline numbers, captions, cross-references | about 30 min |
+| Check it | Steps 5–6: render from scratch, plan your team report | about 15 min |
+
+Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Grading (10 points)
+
+| | Points |
+|---|---:|
+| Document renders; both files uploaded | 1 |
+| Code and messages hidden | 2 |
+| Numbers from inline R | 2 |
+| Captioned, cross-referenced figure | 2 |
+| Captioned, cross-referenced table | 2 |
+| Render-from-scratch check and team to-do list | 1 |
+| **Total** | **10** |

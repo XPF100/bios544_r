@@ -1,0 +1,231 @@
+---
+title: "Lecture: Writing your own functions"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- When is it worth writing a function?
+- How do I write one, and give it defaults?
+- How do I do the same thing to many columns?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Write a function with arguments and a return value.
+- Give an argument a default value.
+- Use your own functions inside `mutate()`.
+- Summarize several columns at once with `across()`.
+- Debug a function by reading the error message.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | The copy-paste problem |
+| 0:05 | Function anatomy |
+| 0:15 | Defaults and testing |
+| 0:25 | Functions inside `mutate()` |
+| 0:35 | `across()`: many columns at once |
+| 0:50 | Debugging |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- Project Part 1 is due this week, and today's lab is short, so leave the second hour for teams to finish Part 1 with help on hand.
+- `\(x)` is R's short form for `function(x)`. Say both out loud the first time.
+:::
+
+## The copy-paste problem (5 min)
+
+Percent of adults with diabetes, physically active, and current smokers:
+
+```{webr}
+round(mean(nhanes_adults$Diabetes == "Yes", na.rm = TRUE) * 100, 1)
+round(mean(nhanes_adults$PhysActive == "Yes", na.rm = TRUE) * 100, 1)
+round(mean(nhanes_adults$SmokeNow == "Yes", na.rm = TRUE) * 100, 1)
+```
+
+Three copies of the same idea. To change `1` decimal place to `0`, you'd edit three lines, and you'd forget one. **Write it once.**
+
+## Function anatomy (10 min)
+
+```{webr}
+bmi <- function(weight_kg, height_m) {
+  weight_kg / height_m^2
+}
+
+bmi(82, 1.75)
+bmi(100, 2)
+```
+
+BMI = weight (kg) ÷ height (m)²
+
+| Part | Here |
+|---|---|
+| name | `bmi` |
+| arguments | `weight_kg`, `height_m` |
+| body | `weight_kg / height_m^2` |
+| return value | the result of the last line |
+
+::: {.callout .challenge}
+## Your turn (2 min)
+Write `rate_per_100k(cases, population)`. Rate = cases ÷ population × 100,000. Test it: 50 cases in 250,000 people should give 20.
+:::
+
+```{webr}
+rate_per_100k <- function(cases, population) {
+  ______
+}
+rate_per_100k(50, 250000)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`cases / population * 100000`. Emphasize testing with numbers you can check in your head.
+:::
+
+## Defaults and testing (10 min)
+
+```{webr}
+pct <- function(x, digits = 1) {
+  round(mean(x, na.rm = TRUE) * 100, digits)
+}
+
+pct(nhanes_adults$Diabetes == "Yes")
+pct(nhanes_adults$Diabetes == "Yes", digits = 0)
+```
+
+`digits = 1` is a **default**: used unless you give another value. Now the three lines are short and match:
+
+```{webr}
+pct(nhanes_adults$Diabetes == "Yes")
+pct(nhanes_adults$PhysActive == "Yes")
+pct(nhanes_adults$SmokeNow == "Yes")
+```
+
+## Functions inside `mutate()` (10 min)
+
+R works on whole columns, so your function does too. `Height` is in centimetres, so divide by 100:
+
+```{webr}
+nhanes_adults |>
+  mutate(bmi_check = bmi(Weight, Height / 100)) |>
+  select(BMI, bmi_check) |>
+  head()
+```
+
+A function can return categories:
+
+```{webr}
+bmi_category <- function(bmi) {
+  case_when(
+    bmi < 18.5 ~ "underweight",
+    bmi < 25   ~ "healthy",
+    bmi < 30   ~ "overweight",
+    bmi >= 30  ~ "obesity"
+  )
+}
+
+nhanes_adults |>
+  mutate(bmi_cat = bmi_category(BMI)) |>
+  count(bmi_cat)
+```
+
+## `across()`: many columns at once (15 min)
+
+The long way:
+
+```{webr}
+nhanes_adults |>
+  summarize(
+    BMI = mean(BMI, na.rm = TRUE),
+    BPSysAve = mean(BPSysAve, na.rm = TRUE),
+    Age = mean(Age, na.rm = TRUE)
+  )
+```
+
+With `across()`:
+
+```{webr}
+nhanes_adults |>
+  summarize(across(c(BMI, BPSysAve, Age), \(x) mean(x, na.rm = TRUE)))
+```
+
+Read `\(x) mean(x, na.rm = TRUE)` as "take a column x and find its mean". By group, and with two summaries:
+
+```{webr}
+nhanes_adults |>
+  group_by(Gender) |>
+  summarize(across(c(BMI, BPSysAve),
+                   list(mean = \(x) mean(x, na.rm = TRUE),
+                        sd   = \(x) sd(x, na.rm = TRUE))))
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Find the **median** of every numeric column for each `Diabetes` group. Hint: `where(is.numeric)`. Keep only `BMI`, `BPSysAve` and `Age` first with `select()` so the output is short.
+:::
+
+```{webr}
+nhanes_adults |>
+  select(Diabetes, BMI, BPSysAve, Age) |>
+  group_by(Diabetes) |>
+  summarize(across(______, \(x) median(x, na.rm = TRUE)))
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`across(where(is.numeric), ...)`. Point out the NA group: people with missing `Diabetes`.
+:::
+
+## Debugging (5 min)
+
+```{webr}
+bmi_broken <- function(weight_kg, height_m) {
+  weight_kg / hight_m^2
+}
+bmi_broken(82, 1.75)
+```
+
+Read the **last line** of the error: `object 'hight_m' not found`. That's a spelling mistake inside the body. Fix it and rerun **the chunk that defines the function**, then call it again.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Copied the same code 3 times? Write a function.
+- `name <- function(arguments) { body }`; the last line is returned.
+- Defaults (`digits = 1`) make functions flexible without extra typing.
+- Test with numbers you can check by hand.
+- `across()` applies one function to many columns, in `summarize()` or `mutate()`.
+:::
+
+**Now:** the [lab](../exercises/functions.qmd) is short this week. Then use the time to finish **Project Part 1** with your team.

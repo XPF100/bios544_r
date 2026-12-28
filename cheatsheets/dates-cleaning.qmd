@@ -1,0 +1,177 @@
+---
+title: "Cheat sheet: Dates & cleaning a line list"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">lubridate</div>
+  <div>
+    <h1>Dates &amp; cleaning a line list<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>A <b>line list</b> has one row per case of a disease. This week: fix messy values, turn text into real <b>dates</b> with lubridate, count days between events, draw an <b>epidemic curve</b>, look at what's <b>missing</b>, and think about <b>privacy</b>. Examples use the 2013 H7N9 avian influenza outbreak in China.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### This week's data
+```r
+library(tidyverse)   # includes lubridate
+library(skimr)
+library(outbreaks)   # install once
+flu <- fluH7N9_china_2013
+```
+**136 cases**, one row per case.
+
+| Column | Meaning · values |
+|---|---|
+| `case_id` | case number |
+| `date_of_onset` | date symptoms began |
+| `date_of_hospitalisation` | date admitted |
+| `date_of_outcome` | date of death or recovery |
+| `outcome` | `"Death"`, `"Recover"`, `NA` |
+| `gender` | `"f"`, `"m"` |
+| `age` | age in years, **stored as a factor**, some `"?"` |
+| `province` | Chinese province |
+
+Lab: MERS, South Korea 2015: `mers_korea_2015$linelist`
+::::
+
+:::: {.cs-sec}
+### Cleaning messy values
+[`na_if(x, "?")`]{.fn} turn a placeholder into `NA`.
+
+[`as.numeric(as.character(f))`]{.fn} factor → number. **Always** go through `as.character()` first, or you get the factor's internal codes.
+
+[`case_when()`]{.fn} recode several values:
+```r
+flu <- flu |>
+  mutate(
+    age = as.numeric(na_if(as.character(age), "?")),
+    sex = case_when(gender == "f" ~ "female",
+                    gender == "m" ~ "male")
+  )
+```
+[`janitor::clean_names()`]{.fn} makes messy column names like `Date of Onset` into `date_of_onset`.
+::::
+
+:::: {.cs-sec}
+### Parsing dates from text
+Pick the function that matches the **order** of year, month and day:
+
+| Text | Function | Result |
+|---|---|---|
+| `"2013-03-19"` | `ymd()` | 2013-03-19 |
+| `"03/19/2013"` | `mdy()` | 2013-03-19 |
+| `"19/03/2013"` | `dmy()` | 2013-03-19 |
+| `"19 March 2013"` | `dmy()` | 2013-03-19 |
+
+[`class(x)`]{.fn} check: should say `"Date"`, not `"character"`.
+
+Files you read (`read_csv()`) often give dates as text. Packages like `outbreaks` give real dates already.
+::::
+
+:::: {.cs-sec}
+### Date parts
+[`year(d)`]{.fn} 2013 · [`month(d, label = TRUE)`]{.fn} Mar
+
+[`wday(d, label = TRUE)`]{.fn} Tue (weekday)
+
+[`week(d)`]{.fn} week of the year
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Days between two events
+Subtracting dates gives a number of days:
+
+Days from onset to hospital = date_of_hospitalisation − date_of_onset
+```r
+flu <- flu |>
+  mutate(days_to_hosp = as.numeric(
+    date_of_hospitalisation - date_of_onset))
+
+summary(flu$days_to_hosp)
+```
+A **negative** value means the dates are in the wrong order: check it, don't ignore it.
+::::
+
+:::: {.cs-sec}
+### Weekly counts & the epidemic curve
+[`floor_date(d, unit = "week")`]{.fn} rounds each date down to the start of its week.
+```r
+flu |>
+  mutate(week = floor_date(date_of_onset,
+                           unit = "week")) |>
+  count(week) |>
+  ggplot(aes(x = week, y = n)) +
+  geom_col() +
+  labs(x = "Week of symptom onset",
+       y = "New cases")
+```
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><rect class="fl" x="6" y="25" width="4" height="2"/><rect class="fl" x="11" y="21" width="4" height="6"/><rect class="fl" x="16" y="10" width="4" height="17"/><rect class="fl" x="21" y="5" width="4" height="22"/><rect class="fl" x="26" y="13" width="4" height="14"/><rect class="fl" x="31" y="20" width="4" height="7"/><rect class="fl" x="36" y="24" width="4" height="3"/></svg>
+<p>An <b>epicurve</b>: new cases per week, by date of onset. Its shape shows how the outbreak grew and faded.</p></div>
+```
+::::
+
+:::: {.cs-sec}
+### How much is missing?
+[`skim(flu)`]{.fn} the `n_missing` and `complete_rate` columns.
+
+[`sum(is.na(flu$outcome))`]{.fn} one column.
+
+[`filter(!is.na(x))`]{.fn} drop missing, **on purpose**.
+
+::: {.cs-note}
+Before dropping, ask **why** it's missing. An unknown outcome in a fresh outbreak usually means "still in hospital", not "no data".
+:::
+::::
+
+:::: {.cs-sec}
+### Privacy and de-identification
+Removing names isn't enough. Date of onset + age + sex + province can point to **one person**.
+
+Ways to protect people:
+- report **weeks** instead of exact dates
+- report **age groups** instead of exact ages
+- don't publish tables with very small counts
+- share line lists only under a data agreement
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `All formats failed to parse` | wrong function: try `mdy()` vs `dmy()` |
+| ages like 1, 2, 3 … that look wrong | factor converted without `as.character()` |
+| `NAs introduced by coercion` | some text couldn't become a number, e.g. `"?"` |
+| difference shows `Time difference of …` | wrap in `as.numeric()` |
+| epicurve has one bar per day | forgot `floor_date(..., "week")` |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 6 lab uploaded
+- [ ] `install.packages("outbreaks")` in the Console
+- [ ] Work on Project Part 1 with your team
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [lubridate reference](https://lubridate.tidyverse.org/reference/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

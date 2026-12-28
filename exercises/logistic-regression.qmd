@@ -1,0 +1,34 @@
+---
+title: "Lab: Logistic regression: odds ratios"
+subtitle: "About 90 minutes · RStudio · 20 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+## Before you start
+
+1. Open your **bios544** RStudio Project.
+2. Download [**logistic-regression-exercises.qmd**](starters/logistic-regression-exercises.qmd){download="logistic-regression-exercises.qmd"}, move it into your `bios544` folder, open it, add your name, and render once.
+
+## What's in it
+
+| Part | Questions | Time |
+|---|---|---|
+| Data | 1 | about 15 min |
+| Odds by hand | 2–3 | about 15 min |
+| Models | 4–7: crude, adjusted, per 10 years, report table | about 45 min |
+| Bias | 8 | about 10 min |
+
+Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Grading (20 points)
+
+| | Points |
+|---|---:|
+| Document renders; both files uploaded | 2 |
+| Correct code and output | 12 |
+| Written answers in complete sentences | 6 |
+| **Total** | **20** |

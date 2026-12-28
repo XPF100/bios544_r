@@ -1,0 +1,177 @@
+---
+title: "Cheat sheet: Comparing groups"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">gtsummary<br>+ infer</div>
+  <div>
+    <h1>Comparing groups<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Describe your sample with a <b>Table 1</b>, then test whether groups differ: <b>correlation</b> for two numbers, a <b>t-test</b> for a number between two groups, a <b>chi-square test</b> for two categories. Report every result with an <b>estimate</b>, a <b>confidence interval</b> and a <b>p-value</b>. Examples use <code>nhanes_adults</code>.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Packages
+```r
+library(tidyverse)
+library(gtsummary)   # install once
+library(infer)       # install once
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+::::
+
+:::: {.cs-sec}
+### Which test?
+| Outcome | Groups / predictor | Use |
+|---|---|---|
+| numeric | 2 groups | **t-test** |
+| category | category | **chi-square test** |
+| numeric | numeric | **correlation** |
+| numeric | several predictors | linear regression (wk 12) |
+| yes/no | several predictors | logistic regression (wk 13) |
+::::
+
+:::: {.cs-sec}
+### Table 1: describe your sample
+```r
+nhanes_adults |>
+  select(Diabetes, Age, Gender, BMI,
+         PhysActive) |>
+  tbl_summary(by = Diabetes,
+              missing = "no") |>
+  add_overall() |>
+  add_p()
+```
+Numbers show **median (IQR)**; categories show **n (%)**. `add_p()` adds a test for each row.
+
+Change numbers to mean (SD):
+```r
+tbl_summary(by = Diabetes,
+  statistic = all_continuous() ~ "{mean} ({sd})")
+```
+::::
+
+:::: {.cs-sec}
+### Reading a result
+| Piece | Says |
+|---|---|
+| **estimate** | how big the difference or relationship is |
+| **95% CI** | range of values the data are compatible with |
+| **p-value** | how surprising this result would be if there were truly no difference |
+
+A small p-value (often < 0.05) means the data are hard to explain by chance alone. It does **not** say the difference is large or important.
+::::
+
+:::: {.cs-sec}
+### Correlation: two numbers
+Correlation (r) runs from −1 to 1: the strength and direction of a **straight-line** relationship.
+```r
+cor.test(nhanes_adults$BMI,
+         nhanes_adults$BPSysAve)
+```
+| r | Roughly |
+|---|---|
+| 0 | no straight-line relationship |
+| ±0.1–0.3 | weak |
+| ±0.3–0.5 | moderate |
+| over ±0.5 | strong |
+
+Always **plot** first: `geom_point()`.
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### t-test: a number in 2 groups
+Difference = mean in group 1 − mean in group 2
+```r
+nhanes_adults |>
+  t_test(BPSysAve ~ Gender,
+         order = c("male", "female"))
+```
+Formula: `outcome ~ group`. `order` says which group comes first in the difference.
+
+Output columns: `statistic`, `t_df`, `p_value`, `estimate` (the difference), `lower_ci`, `upper_ci`.
+::::
+
+:::: {.cs-sec}
+### Chi-square test: two categories
+Compares the counts you **observed** with the counts **expected** if there were no relationship:
+
+Expected count = row total × column total ÷ grand total
+```r
+nhanes_adults |>
+  filter(!is.na(Diabetes),
+         !is.na(PhysActive)) |>
+  chisq_test(Diabetes ~ PhysActive)
+```
+Look at the percentages too:
+```r
+nhanes_adults |>
+  filter(!is.na(Diabetes), !is.na(PhysActive)) |>
+  group_by(PhysActive) |>
+  summarize(pct_diab =
+    mean(Diabetes == "Yes") * 100)
+```
+::::
+
+:::: {.cs-sec}
+### Writing up a result in one sentence
+Estimate, confidence interval, p-value, in plain words:
+
+> Men had a mean systolic blood pressure **4.6 mmHg higher** than women (95% CI 3.8 to 5.4; p < 0.001).
+
+> Diabetes was less common among physically active adults (**6%** vs **13%**; chi-square p < 0.001).
+
+Numbers here are made-up examples. Round sensibly; write p < 0.001 rather than 0.
+::::
+
+:::: {.cs-sec}
+### Things to watch
+- **Plot first**, then test.
+- A test doesn't fix confounding (week 9). Groups may differ in age.
+- With thousands of people, tiny differences get small p-values. Ask if the **size** matters.
+- Many tests → some "significant" by chance.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `could not find function "t_test"` | `library(infer)` |
+| t-test with 3+ groups errors | a t-test compares exactly 2 groups |
+| `order` warning | values must match exactly: `"male"`, `"female"` |
+| chi-square warning about small counts | expected counts under 5: combine groups |
+| Table 1 shows "Unknown" rows | add `missing = "no"` or filter NAs |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 10 lab uploaded
+- [ ] **Project Part 2 is due this week**
+- [ ] Look at the [analysis guide](../project/analysis-guide.qmd)
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [gtsummary](https://www.danieldsjoberg.com/gtsummary/) · [infer](https://infer.tidymodels.org)</span>
+:::
+
+::::::::

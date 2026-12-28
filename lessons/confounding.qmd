@@ -1,0 +1,213 @@
+---
+title: "Lecture: Study design, confounding & Simpson's paradox"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - tidyr
+    - ggplot2
+    - mosaicData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(mosaicData)
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- How does the way data were collected limit what we can conclude?
+- What is a confounder?
+- How can a comparison reverse when we look within groups?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Classify a study as a trial, cohort, case-control or cross-sectional study.
+- Compute risks and a risk ratio with dplyr.
+- Show Simpson's paradox by stratifying with `group_by()`.
+- Name likely confounders for a public health question, including your project's.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | How were the data collected? |
+| 0:08 | The Whickham study: the crude result |
+| 0:18 | Is age a confounder? |
+| 0:28 | Stratify: the paradox |
+| 0:42 | Correlation, causation and what to do |
+| 0:50 | Your project: list confounders |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- **Project Part 2 (analysis plan) is released this week.** Today's last section has teams list confounders for their own question, which goes straight into Part 2.
+- Return Part 1 feedback before or during this class if you can, so teams plan from an approved question.
+:::
+
+## How were the data collected? (8 min)
+
+| Design | Example |
+|---|---|
+| **Randomized trial** | assign half to a new walking program at random, compare blood pressure |
+| **Cohort** | survey smokers and non-smokers, follow them for 20 years |
+| **Case-control** | find people with lung cancer and people without; ask about past smoking |
+| **Cross-sectional** | one survey at one time, like NHANES |
+
+::: {.callout-note .ask}
+## Ask the room
+NHANES finds that people who exercise have lower blood pressure. Can we say exercise **causes** lower blood pressure? What else could explain it?
+:::
+
+Only randomization balances other factors, measured and unmeasured, between the groups. Otherwise, people who differ in the exposure usually differ in other ways too.
+
+## The Whickham study: the crude result (10 min)
+
+1,314 women in Whickham, England, were surveyed in 1972–74 and checked on 20 years later.
+
+```{webr}
+glimpse(Whickham)
+```
+
+Risk of death = number who died ÷ number in the group
+
+```{webr}
+crude <- Whickham |>
+  group_by(smoker) |>
+  summarize(n = n(), deaths = sum(outcome == "Dead"),
+            risk_death = mean(outcome == "Dead"))
+crude
+```
+
+Risk ratio = risk in smokers ÷ risk in non-smokers
+
+```{webr}
+crude$risk_death[crude$smoker == "Yes"] / crude$risk_death[crude$smoker == "No"]
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Smokers were **less** likely to die. Do you believe smoking protects you? What might be going on?
+:::
+
+## Is age a confounder? (10 min)
+
+A confounder must be related to **both** the exposure (smoking) and the outcome (death).
+
+Age and death:
+
+```{webr}
+ggplot(Whickham, aes(x = outcome, y = age)) +
+  geom_boxplot() +
+  labs(x = "Status after 20 years", y = "Age at start")
+```
+
+Age and smoking:
+
+```{webr}
+Whickham |>
+  group_by(smoker) |>
+  summarize(mean_age = mean(age), median_age = median(age))
+```
+
+The non-smokers were **older**, and older people are more likely to die in 20 years, whatever they smoke. Age is tangled up in the crude comparison.
+
+## Stratify: the paradox (14 min)
+
+Compare smokers and non-smokers **within** age groups:
+
+```{webr}
+stratified <- Whickham |>
+  mutate(age_group = cut(age, breaks = c(17, 44, 64, 90),
+                         labels = c("18-44", "45-64", "65+"))) |>
+  group_by(age_group, smoker) |>
+  summarize(n = n(), risk_death = mean(outcome == "Dead"), .groups = "drop")
+stratified
+```
+
+```{webr}
+ggplot(stratified, aes(x = age_group, y = risk_death, fill = smoker)) +
+  geom_col(position = "dodge") +
+  labs(x = "Age group at start", y = "Risk of death in 20 years", fill = "Smoker")
+```
+
+Risk ratio within each age group:
+
+```{webr}
+stratified |>
+  select(age_group, smoker, risk_death) |>
+  pivot_wider(names_from = smoker, values_from = risk_death) |>
+  mutate(rr = Yes / No)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Within age groups, which group has the higher risk? How can the overall comparison point the other way?
+:::
+
+This reversal is **Simpson's paradox**: the overall comparison mixes groups with very different baseline risks and very different shares of smokers.
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Try finer age groups: `breaks = c(17, 34, 54, 64, 74, 90)`. Write your own labels. Does the pattern hold?
+:::
+
+```{webr}
+Whickham |>
+  mutate(age_group = cut(age, breaks = c(17, 34, 54, 64, 74, 90),
+                         labels = ______)) |>
+  group_by(age_group, smoker) |>
+  summarize(n = n(), risk_death = mean(outcome == "Dead"), .groups = "drop")
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`labels = c("18-34", "35-54", "55-64", "65-74", "75+")`. Point out the small `n` in the oldest smoker group: estimates get shaky when groups are small.
+:::
+
+## Correlation, causation and what to do (8 min)
+
+Before saying "X causes Y", ask: a **third variable**? **Reverse** causation? **Selection**? **Chance**?
+
+Ways to handle confounding:
+
+- **Design:** randomize; restrict (study one age group); match.
+- **Analysis:** stratify (today); adjust with regression (weeks 12–13).
+
+## Your project: list confounders (5 min)
+
+::: {.callout .challenge}
+## Your turn with your team (5 min)
+Write your team's research question as *Is [exposure] associated with [outcome]?* Then list **three** variables in your dataset that could be related to both. These go into Project Part 2.
+:::
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- The study design limits what you can conclude; only randomization balances everything.
+- Risk = events ÷ people; risk ratio = risk in exposed ÷ risk in unexposed.
+- A confounder is related to both exposure and outcome.
+- Stratify with `group_by()`: if the comparison changes within groups, the crude result was confounded.
+- Regression (weeks 12–13) adjusts for several confounders at once.
+:::
+
+**Now:** open the [lab](../exercises/confounding.qmd) and start in RStudio.

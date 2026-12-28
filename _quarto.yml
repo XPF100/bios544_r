@@ -9,6 +9,7 @@ project:
     - "!README.md"
     - "!exercises/starters/"
     - "!instructor/"
+    - "!data-raw/"
 
 website:
   title: "BIOS 544: R Programming"
@@ -24,6 +25,8 @@ website:
         href: schedule.qmd
       - text: "Setup"
         href: setup.qmd
+      - text: "Project"
+        href: project/index.qmd
   sidebar:
     style: docked
     collapse-level: 1
@@ -61,6 +64,144 @@ website:
           - text: "Lab"
             icon: laptop
             href: exercises/dplyr-basics.qmd
+      - section: "Week 4: Numeric & categorical data"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/viz-types.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/viz-types.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/viz-types.qmd
+      - section: "Week 5: Joins, reshaping & de-duplication"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/joins-reshaping.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/joins-reshaping.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/joins-reshaping.qmd
+      - section: "Week 6: Git & GitHub for team projects"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/git-github.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/git-github.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/git-github.qmd
+      - section: "Week 7: Dates & cleaning a line list"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/dates-cleaning.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/dates-cleaning.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/dates-cleaning.qmd
+      - section: "Week 8: Writing your own functions"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/functions.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/functions.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/functions.qmd
+      - section: "Week 9: Study design & confounding"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/confounding.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/confounding.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/confounding.qmd
+      - section: "Week 10: Analyzing text"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/text-analysis.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/text-analysis.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/text-analysis.qmd
+      - section: "Week 11: Comparing groups"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/group-comparisons.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/group-comparisons.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/group-comparisons.qmd
+      - section: "Week 12: Linear regression"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/linear-regression.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/linear-regression.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/linear-regression.qmd
+      - section: "Week 13: Logistic regression"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/logistic-regression.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/logistic-regression.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/logistic-regression.qmd
+      - section: "Week 14: Reproducible reporting"
+        contents:
+          - text: "Cheat sheet"
+            icon: file-earmark-text
+            href: cheatsheets/reproducible-reports.qmd
+          - text: "Lecture"
+            icon: play-btn
+            href: lessons/reproducible-reports.qmd
+          - text: "Lab"
+            icon: laptop
+            href: exercises/reproducible-reports.qmd
+      - section: "Team project"
+        contents:
+          - text: "Overview & timeline"
+            icon: people
+            href: project/index.qmd
+          - text: "Part 1: Explore"
+            icon: 1-circle
+            href: project/part1.qmd
+          - text: "Part 2: Plan"
+            icon: 2-circle
+            href: project/part2.qmd
+          - text: "Part 3: Analyze & report"
+            icon: 3-circle
+            href: project/part3.qmd
+          - text: "Analysis guide"
+            icon: signpost-split
+            href: project/analysis-guide.qmd
   page-footer:
     left: "Lesson design inspired by The Carpentries teaching model. Adapted in part from [Data Science in a Box](https://datasciencebox.org) (CC BY-SA 4.0)."
     right: "Rollins School of Public Health, Emory University"

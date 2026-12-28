@@ -1,0 +1,79 @@
+---
+title: "Project Part 2: Analysis plan"
+subtitle: "Team · 30 points · due week 11"
+toc: true
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+One rendered **.html** and its **.qmd** (`part2.qmd` in your team's repository), uploaded to Canvas by one team member. Released week 9; due week 11. Exact date on Canvas.
+:::
+
+## The goal
+
+Decide **exactly** what you'll do in Part 3, **before** you see the results. Writing the plan first keeps you from trying analyses until one "works". Your instructor approves the plan (or asks for changes) in week 12.
+
+Use the [analysis guide](analysis-guide.qmd) to choose your test or model.
+
+## What to include
+
+### 1. Research question (3 pts)
+
+Your question from Part 1, revised using the feedback. Say what you changed, if anything.
+
+### 2. Variables (6 pts)
+
+A table with one row per variable you'll use:
+
+| Variable | Role | Type | How it's coded |
+|---|---|---|---|
+| `BMI` | outcome | numeric | kg/m² as recorded |
+| `PhysActive` | exposure | yes/no | "No" (reference), "Yes" |
+| `Age` | confounder | numeric | years |
+
+(Example rows: use your own.)
+
+### 3. Sample (4 pts)
+
+- Who is included and excluded (e.g. adults 18+, one row per person), and why.
+- How you'll handle missing values (e.g. complete cases for the variables in the model), and how many rows that leaves. **Show the code and the number.**
+
+### 4. Descriptive analysis (3 pts)
+
+The Table 1 you'll present: which variables, split by what. Include it, built with `tbl_summary()`.
+
+### 5. Main analysis (8 pts)
+
+- The test or model you'll use, and **why** it fits your outcome and exposure (see the guide).
+- The **crude** analysis, then the **adjusted** analysis: which confounders you'll adjust for, and for each, one sentence on why it could be related to **both** your exposure and your outcome (week 9).
+- What estimate you'll report: a difference in means, a slope, an odds ratio, with its 95% CI.
+
+### 6. How you'll present results (3 pts)
+
+- A **table shell** with the rows and columns but no numbers yet, e.g. crude vs adjusted estimates.
+- A description or rough sketch of the **figure** you'll make.
+
+### 7. Limitations you expect (2 pts)
+
+Two or three: study design (can it show cause?), missing data, how variables were measured, who isn't in the data.
+
+### 8. Contribution statement (1 pt)
+
+## Requirements
+
+- Renders from scratch; in your team repository.
+- You **may** run descriptive statistics and Table 1. **Don't** run the main model yet; that's Part 3.
+
+## Grading (30 points)
+
+| Section | Points |
+|---|---:|
+| Research question (revised) | 3 |
+| Variables table | 6 |
+| Sample and missing data | 4 |
+| Descriptive analysis | 3 |
+| Main analysis, with justification and confounders | 8 |
+| Table shell and figure plan | 3 |
+| Limitations | 2 |
+| Contribution statement | 1 |
+| **Total** | **30** |

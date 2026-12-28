@@ -1,0 +1,183 @@
+---
+title: "Cheat sheet: Git & GitHub for team projects"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">Git +<br>GitHub</div>
+  <div>
+    <h1>Git &amp; GitHub for team projects<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p><b>Git</b> keeps a history of every saved version of your project. <b>GitHub</b> stores that history online so your team can share one copy. This week you'll set both up, connect them to RStudio, and make your first commits to your team's project repository.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Why bother?
+- **No more** `final_v2_REAL_final.qmd`: every saved version is kept, with a note.
+- **One shared copy** for the team instead of emailing files.
+- **See who changed what**, and undo mistakes.
+- **Reproducible research:** anyone can get the exact code behind a result.
+::::
+
+:::: {.cs-sec}
+### Vocabulary
+| Word | Means |
+|---|---|
+| **repository** (repo) | a project folder tracked by Git |
+| **commit** | a saved snapshot, with a message |
+| **push** | send your commits up to GitHub |
+| **pull** | bring teammates' commits down to you |
+| **clone** | copy a GitHub repo to your computer |
+| **stage** | tick a file to include it in the next commit |
+| **conflict** | two people changed the same lines |
+| **.gitignore** | files Git should never track |
+::::
+
+:::: {.cs-sec}
+### One-time setup
+1. **Install Git:** <https://git-scm.com/downloads> (Mac: run `git --version` in RStudio's Terminal and accept the install).
+2. **Make a GitHub account** at <https://github.com>. Use a name you'd show an employer.
+3. **Tell Git who you are**, in the R **Console**:
+```r
+install.packages("usethis")
+usethis::use_git_config(
+  user.name  = "Your Name",
+  user.email = "you@emory.edu")
+```
+4. **Make a token** (GitHub's password for RStudio):
+```r
+usethis::create_github_token()
+gitcreds::gitcreds_set()   # paste token
+```
+5. **Check it all:**
+```r
+usethis::git_sitrep()
+```
+::::
+
+:::: {.cs-sec}
+### Clone your team's repo
+1. On GitHub, open the team repo → green **Code** button → copy the HTTPS link.
+2. In RStudio: **File → New Project → Version Control → Git**.
+3. Paste the link, choose where to save it, **Create Project**.
+
+A **Git** tab now appears in the top-right pane.
+::::
+
+:::: {.cs-sec}
+### The Git pane
+```{=html}
+<div class="panes">
+  <div><b>Diff</b>see exactly what changed</div>
+  <div><b>Commit</b>save a snapshot with a message</div>
+  <div><b>Pull ↓</b>get teammates' work</div>
+  <div><b>Push ↑</b>send your work up</div>
+</div>
+```
+File status letters: **M** modified · **?** new, not tracked yet · **A** added · **D** deleted
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### The everyday loop
+1. **Pull** before you start working.
+2. Edit, run, save your files.
+3. In the Git pane, **tick** (stage) the files you changed.
+4. **Commit** with a short message that says what you did: `Add histogram of age by sex`.
+5. **Push.**
+
+::: {.cs-note}
+Pull first, commit small, push often. Tell your team what you're working on, so two people don't edit the same lines at once.
+:::
+::::
+
+:::: {.cs-sec}
+### Good commit messages
+| ✗ | ✓ |
+|---|---|
+| `stuff` | `Clean age variable, drop impossible values` |
+| `update` | `Add Table 1 by sex` |
+| `asdf` | `Fix typo in research question` |
+::::
+
+:::: {.cs-sec}
+### When push is rejected
+`! [rejected] … (fetch first)` means a teammate pushed first.
+
+1. **Pull**.
+2. If Git merges cleanly, **push** again.
+3. If there's a **conflict**, open the file and look for:
+```
+<<<<<<< HEAD
+your version
+=======
+their version
+>>>>>>> 3f2a1c
+```
+Keep what's right, delete the marker lines, save, commit, push.
+::::
+
+:::: {.cs-sec}
+### What not to put on GitHub
+- **Private or identifiable data**, ever. If your team's data isn't public, keep the repo **private** and follow your instructor's data rules.
+- Passwords and tokens.
+- Huge files (over about 50 MB).
+
+Add them to `.gitignore`:
+```
+data/raw/
+*.Rhistory
+.Rproj.user/
+```
+::::
+
+:::: {.cs-sec}
+### A tidy project repo
+```
+team-project/
+├── README.md       what, who, how to run
+├── team-project.Rproj
+├── data/           (or .gitignore'd)
+├── analysis.qmd
+└── figures/
+```
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| no Git tab in RStudio | not opened as a Project, or Git not installed: restart RStudio |
+| `Authentication failed` | token missing or expired: `gitcreds::gitcreds_set()` |
+| `Please tell me who you are` | run `use_git_config()` |
+| push rejected | pull first |
+| a file is greyed out in the Git pane | it's in `.gitignore` |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 5 lab uploaded
+- [ ] **Install Git and make a GitHub account** before class. It saves 20 minutes.
+- [ ] Know your team and your team's dataset
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Happy Git and GitHub for the useR](https://happygitwithr.com) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

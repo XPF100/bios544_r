@@ -1,0 +1,288 @@
+---
+title: "Lecture: Qualitative data in R: analyzing text"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - stringr
+    - tidytext
+  resources:
+    - ../data/sg_advisories.csv
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(stringr)
+library(tidytext)
+sg <- read.csv("data/sg_advisories.csv") |> as_tibble()
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What can R do with text, and what can't it do?
+- Which words does each advisory use most?
+- How do I code text into themes reproducibly?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Explain how counting words differs from interpretive qualitative analysis.
+- Tokenize text and count words without stop words.
+- Compare word use between documents using proportions.
+- Score sentiment with a dictionary, and name its limits.
+- Apply a simple codebook with `str_detect()` and `case_when()`.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | What R can and can't do with text |
+| 0:05 | Meet the data |
+| 0:10 | Words: tokenize and remove stop words |
+| 0:20 | Comparing advisories |
+| 0:30 | Dictionary sentiment and its limits |
+| 0:38 | A codebook with `str_detect()` and `case_when()` |
+| 0:50 | Ethics: consent and quoting |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- Data: the "What … can do" recommendations from six Surgeon General's Advisories, collected from NCBI Bookshelf (public domain). Source details are in `data-raw/README.md`.
+- Some recommendations mention suicide and crisis lines (988). Say so briefly at the start.
+- Teams are drafting **Project Part 2** this week. Remind them before they leave.
+:::
+
+## What R can and can't do with text (5 min)
+
+R can count words in thousands of documents in a second, compare groups, and apply the same coding rules every time. It **can't** understand meaning, irony, or what's left unsaid, and it doesn't develop themes from the data. Interpretive qualitative analysis is a different method (often done in NVivo, ATLAS.ti or Taguette). Today's tools **support** it; they don't replace it.
+
+## Meet the data (5 min)
+
+```{webr}
+sg
+```
+
+```{webr}
+sg |> count(advisory, year)
+```
+
+One row is one **recommendation**: who it's for (`audience`) and what it says (`text`).
+
+```{webr}
+sg$text[200]
+```
+
+## Words: tokenize and remove stop words (10 min)
+
+`unnest_tokens()` makes one row per word: lowercase, no punctuation.
+
+```{webr}
+words <- sg |> unnest_tokens(word, text)
+words |> select(advisory, word)
+```
+
+The most common words are filler:
+
+```{webr}
+words |> count(word, sort = TRUE)
+```
+
+**Stop words** carry little meaning. Remove them with `anti_join()`:
+
+```{webr}
+words <- words |> anti_join(stop_words, by = "word")
+words |> count(word, sort = TRUE)
+```
+
+```{webr}
+words |>
+  count(word, sort = TRUE) |>
+  slice_head(n = 15) |>
+  ggplot(aes(x = n, y = reorder(word, n))) +
+  geom_col(fill = "#0033a0") +
+  labs(x = "Times used", y = NULL, title = "Most common words in the recommendations")
+```
+
+## Comparing advisories (10 min)
+
+```{webr}
+words |>
+  count(advisory, word) |>
+  group_by(advisory) |>
+  slice_max(n, n = 4, with_ties = FALSE) |>
+  ungroup()
+```
+
+The advisories are different lengths:
+
+```{webr}
+words |> count(advisory)
+```
+
+To compare fairly, use the **proportion** of each document's words:
+
+Proportion = count of the word ÷ all words in that advisory
+
+```{webr}
+words |>
+  count(advisory, word) |>
+  group_by(advisory) |>
+  mutate(prop = n / sum(n)) |>
+  filter(word %in% c("privacy", "parents", "research")) |>
+  arrange(word, desc(prop))
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Which advisory uses the word `"school"` the most, as a proportion?
+:::
+
+```{webr}
+words |>
+  count(advisory, word) |>
+  group_by(advisory) |>
+  mutate(prop = n / sum(n)) |>
+  filter(word == ______) |>
+  arrange(desc(prop))
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`filter(word == "school")`. Then try `"schools"`: tokenizing doesn't merge singular and plural. This is a good moment to say that text needs choices, and those choices should be written down.
+:::
+
+## Dictionary sentiment and its limits (8 min)
+
+A **sentiment dictionary** labels words positive or negative:
+
+```{webr}
+get_sentiments("bing")
+```
+
+```{webr}
+sentiment <- words |>
+  inner_join(get_sentiments("bing"), by = "word")
+
+sentiment |>
+  count(sentiment, word, sort = TRUE) |>
+  group_by(sentiment) |>
+  slice_max(n, n = 6, with_ties = FALSE)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Is "risk" a negative word in a public health recommendation? Is "suicide" negative in a sentence that tells people how to get help?
+:::
+
+Percent positive = positive ÷ (positive + negative) × 100
+
+```{webr}
+sentiment |>
+  count(advisory, sentiment) |>
+  group_by(advisory) |>
+  summarize(pct_positive = sum(n[sentiment == "positive"]) / sum(n) * 100) |>
+  arrange(pct_positive)
+```
+
+Dictionaries are fast and consistent, but they count words, not meaning. Treat the result as a rough description, and read the text.
+
+## A codebook with `str_detect()` and `case_when()` (12 min)
+
+A **codebook** defines each theme and the words that signal it. Ours:
+
+| Theme | Signal words |
+|---|---|
+| privacy | privacy, personal information |
+| research | research, evidence, data, study |
+| schools | school, educat… |
+
+```{webr}
+sg_coded <- sg |>
+  mutate(
+    text_lower = str_to_lower(text),
+    privacy  = str_detect(text_lower, "privacy|personal information"),
+    research = str_detect(text_lower, "research|evidence|data|study|studies"),
+    schools  = str_detect(text_lower, "school|educat")
+  )
+
+sg_coded |>
+  group_by(advisory) |>
+  summarize(across(c(privacy, research, schools), \(x) round(mean(x) * 100)))
+```
+
+**Check your codes by reading.** Do these really talk about privacy?
+
+```{webr}
+sg_coded |>
+  filter(privacy) |>
+  slice_sample(n = 3) |>
+  pull(text) |>
+  str_sub(1, 200)
+```
+
+The `audience` labels are messy: 31 different wordings. Group them with a codebook:
+
+```{webr}
+sg |> count(audience, sort = TRUE)
+```
+
+```{webr}
+sg <- sg |>
+  mutate(aud_group = case_when(
+    str_detect(audience, "Famil|Parent|Caregiver") ~ "Families",
+    str_detect(audience, "Young|Youth|Children") ~ "Young people",
+    str_detect(audience, "School|Educat") ~ "Schools and educators",
+    str_detect(audience, "Research|Funder") ~ "Researchers and funders",
+    .default = "Other"
+  ))
+sg |> count(aud_group, sort = TRUE)
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Add a line so that audiences mentioning `"Technology"`, `"Media"` or `"Platform"` become `"Technology and media"`. Put it **before** the `.default` line.
+:::
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`str_detect(audience, "Technology|Media|Platform") ~ "Technology and media",`. **Order matters**: `case_when()` stops at the first match. "Communities, Community Organizations, and Schools" becomes "Schools and educators" because that line comes first. Is that right? This is exactly the kind of decision a codebook must write down.
+:::
+
+## Ethics: consent and quoting (5 min)
+
+These are public government documents. Text from **people** is different: interviews, open-ended survey answers, social media posts.
+
+- Use it only as consent allows.
+- Remove names and identifying details first.
+- Quote short excerpts, and check a quote can't identify someone.
+- A word count isn't the whole story: report what people meant, with care.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- `unnest_tokens()` → `anti_join(stop_words)` → `count()` is the core text pipeline.
+- Compare documents with **proportions**, not raw counts.
+- Dictionary sentiment counts words, not meaning: read the text too.
+- A codebook (`str_detect()` + `case_when()`) applies the same rules every time; check codes by reading examples.
+- R supports qualitative analysis; it doesn't replace interpretation.
+:::
+
+**Now:** open the [lab](../exercises/text-analysis.qmd) and start in RStudio.

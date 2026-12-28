@@ -1,0 +1,195 @@
+---
+title: "Cheat sheet: Writing your own functions"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">function<br>()</div>
+  <div>
+    <h1>Writing your own functions<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>If you've copied and pasted the same code three times, write a <b>function</b>. This week: function anatomy, arguments and defaults, using your functions inside <code>mutate()</code>, and doing the same thing to many columns with <b><code>across()</code></b>. Examples use <code>nhanes_adults</code>.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### When to write a function
+- You've copied the same code **3 or more times**.
+- You change one number and have to remember to change it everywhere.
+- The code has a clear job you can name: `bmi()`, `pct()`, `rate_per_100k()`.
+::::
+
+:::: {.cs-sec}
+### Anatomy
+```r
+bmi <- function(weight_kg, height_m) {
+  weight_kg / height_m^2
+}
+```
+| Part | Here |
+|---|---|
+| **name** | `bmi` |
+| **arguments** (inputs) | `weight_kg`, `height_m` |
+| **body** (the work) | `weight_kg / height_m^2` |
+| **return value** | the last line's result |
+
+```r
+bmi(82, 1.75)
+#> [1] 26.8
+```
+BMI = weight (kg) ÷ height (m)²
+::::
+
+:::: {.cs-sec}
+### Default arguments
+Give an argument a value that's used **unless** you say otherwise:
+```r
+pct <- function(x, digits = 1) {
+  round(mean(x, na.rm = TRUE) * 100, digits)
+}
+
+pct(c(TRUE, FALSE, TRUE))          # 66.7
+pct(c(TRUE, FALSE, TRUE), digits = 0)  # 67
+```
+Percent = mean of a TRUE/FALSE vector × 100
+::::
+
+:::: {.cs-sec}
+### Functions work on whole columns
+R does arithmetic on every value at once, so your function does too:
+```r
+nhanes_adults |>
+  mutate(bmi_check = bmi(Weight, Height / 100))
+```
+`Height` is in cm, so divide by 100 for metres.
+
+```r
+rate_per_100k <- function(cases, population) {
+  cases / population * 100000
+}
+```
+Rate per 100,000 = cases ÷ population × 100,000
+::::
+
+:::: {.cs-sec}
+### Functions that return text categories
+```r
+bmi_category <- function(bmi) {
+  case_when(
+    bmi < 18.5 ~ "underweight",
+    bmi < 25   ~ "healthy",
+    bmi < 30   ~ "overweight",
+    bmi >= 30  ~ "obesity"
+  )
+}
+```
+`case_when()` checks conditions in order and stops at the first `TRUE`.
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### across(): one job, many columns
+```{=html}
+<div class="ill"><span class="mt" style="--c:4"><b></b><b class="h"></b><b class="h"></b><b class="h"></b><b></b><b class="h"></b><b class="h"></b><b class="h"></b><b></b><b class="h"></b><b class="h"></b><b class="h"></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="n"></b><b class="n"></b><b class="n"></b></span></div>
+```
+Instead of:
+```r
+summarize(mean_bmi = mean(BMI, na.rm = TRUE),
+          mean_bp  = mean(BPSysAve, na.rm = TRUE),
+          mean_age = mean(Age, na.rm = TRUE))
+```
+write:
+```r
+nhanes_adults |>
+  summarize(across(c(BMI, BPSysAve, Age),
+                   \(x) mean(x, na.rm = TRUE)))
+```
+`\(x)` is a short way to write a quick function: "take x and …".
+::::
+
+:::: {.cs-sec}
+### across() patterns
+[`across(c(a, b, c), fn)`]{.fn} the columns you name
+
+[`across(where(is.numeric), fn)`]{.fn} every numeric column
+
+[`across(starts_with("BP"), fn)`]{.fn} by name
+
+#### Several summaries at once
+```r
+summarize(across(c(BMI, BPSysAve),
+  list(mean = \(x) mean(x, na.rm = TRUE),
+       sd   = \(x) sd(x, na.rm = TRUE))))
+```
+Columns come out as `BMI_mean`, `BMI_sd`, …
+
+#### By group
+```r
+nhanes_adults |>
+  group_by(Gender) |>
+  summarize(across(c(BMI, BPSysAve),
+                   \(x) mean(x, na.rm = TRUE)))
+```
+
+#### Inside mutate()
+```r
+mutate(across(c(BMI, BPSysAve), \(x) round(x, 0)))
+```
+::::
+
+:::: {.cs-sec}
+### Naming and style
+- Name functions with **verbs** or clear nouns: `bmi()`, `pct()`, `clean_age()`.
+- Put your functions **at the top** of your `.qmd`, after `library()`.
+- One function, one job.
+- Test with numbers you can check by hand: `bmi(100, 2)` should be 25.
+::::
+
+:::: {.cs-sec}
+### Debugging: reading error messages
+1. Read the **last line** of the error first: it names the problem.
+2. `Error in bmi(...) : object 'hight' not found` → a spelling mistake inside the function.
+3. Run the body by hand with test values:
+```r
+weight_kg <- 82; height_m <- 1.75
+weight_kg / height_m^2
+```
+4. Restart R (**Session → Restart R**) and run from the top.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `could not find function "bmi"` | you didn't run the chunk that defines it |
+| `argument "height_m" is missing, with no default` | you gave it too few inputs |
+| all `NA` results | missing values: add `na.rm = TRUE` inside |
+| `unexpected '}'` | brackets don't match |
+| across names look odd | use `.names = "{.col}_mean"` |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 7 lab uploaded
+- [ ] **Project Part 1 is due this week**: check your team's progress
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [R for Data Science: Functions](https://r4ds.hadley.nz/functions.html) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

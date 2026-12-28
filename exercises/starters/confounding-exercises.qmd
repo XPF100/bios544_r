@@ -1,0 +1,107 @@
+---
+title: "Lab: Study design, confounding & Simpson's paradox"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(mosaicData)
+```
+
+## Part 1: Study designs
+
+### 1. Name the design
+
+*For each study, name the design (randomized trial, cohort, case-control or cross-sectional) in one or two words, and say whether it could show cause and effect.*
+
+a. 2,000 adults are randomly assigned to a text-message reminder to take blood pressure medicine or to no reminder; blood pressure is measured after 6 months.
+
+b. A survey asks 5,000 people this year about their sleep and their mood.
+
+c. Researchers find 300 people with a rare cancer and 600 people without it, and ask both groups about past pesticide exposure.
+
+d. 10,000 nurses report their diet in 1990 and are followed until 2020 to see who develops heart disease.
+
+**Your answer:**
+
+## Part 2: The Whickham study
+
+### 2. First look
+
+Use `skim()` on `Whickham`.
+
+```{r}
+
+```
+
+*What is the age range? How many women smoked at the start?*
+
+**Your answer:**
+
+### 3. The crude risk
+
+Risk of death = mean(outcome == "Dead")
+
+Risk ratio = risk in smokers ÷ risk in non-smokers
+
+For each value of `smoker`, compute `n` and the risk of death. Then compute the risk ratio.
+
+```{r}
+
+```
+
+### 4. Is age related to smoking and to death?
+
+a. Compute the mean `age` for smokers and non-smokers.
+
+b. Make a boxplot of `age` by `outcome`.
+
+```{r}
+
+```
+
+*Is age related to both smoking and death? Explain in one or two sentences.*
+
+**Your answer:**
+
+### 5. Stratify by age
+
+Make `age_group` with `cut(age, breaks = c(17, 44, 64, 90), labels = c("18-44", "45-64", "65+"))`. For each `age_group` and `smoker`, compute `n` and the risk of death. Save it as `stratified`.
+
+```{r}
+
+```
+
+### 6. Risk ratio in each age group
+
+Use `pivot_wider()` on `stratified` (keep only `age_group`, `smoker` and `risk_death` first) so smokers and non-smokers are in separate columns, then add `rr = Yes / No`.
+
+```{r}
+
+```
+
+### 7. Plot it
+
+Make a bar chart of the risk of death by `age_group`, with `fill = smoker` and `position = "dodge"`. Add labels.
+
+```{r}
+
+```
+
+*In two or three sentences, explain to someone who hasn't taken this class why smokers looked healthier overall but not within age groups.*
+
+**Your answer:**
+
+## Part 3: Your project
+
+### 8. Confounders for your team's question
+
+*Write your team's research question. Then name three variables in your dataset that could confound it, and for each one say how it could be related to both your exposure and your outcome.*
+
+**Your answer:**

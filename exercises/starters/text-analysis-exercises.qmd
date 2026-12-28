@@ -1,0 +1,133 @@
+---
+title: "Lab: Qualitative data in R: analyzing text"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(tidytext)
+
+# Recommendations from six U.S. Surgeon General's Advisories (public domain)
+sg <- read_csv("https://xpf100.github.io/bios544_r/data/sg_advisories.csv")
+```
+
+If reading from the web doesn't work, download `sg_advisories.csv` from the lab page into your project's `data` folder and use `read_csv("data/sg_advisories.csv")`.
+
+## Part 1: Words
+
+### 1. Meet the data
+
+Use `count()` to show how many recommendations each `advisory` has, and the `year` of each.
+
+```{r}
+
+```
+
+### 2. Tokenize and remove stop words
+
+Make `words`: use `unnest_tokens(word, text)` on `sg`, then `anti_join(stop_words, by = "word")`. How many rows does `words` have?
+
+```{r}
+
+```
+
+### 3. Top words
+
+Make a bar chart of the 15 most common words, with the words on the y-axis ordered by count (`reorder(word, n)`). Add a title.
+
+```{r}
+
+```
+
+## Part 2: Comparing advisories
+
+### 4. Top words per advisory
+
+Show the top 5 words in each advisory (`count(advisory, word)`, `group_by(advisory)`, `slice_max(n, n = 5, with_ties = FALSE)`).
+
+```{r}
+
+```
+
+*Pick two advisories. What do their top words tell you about how they differ?*
+
+**Your answer:**
+
+### 5. Proportions
+
+Proportion = count of the word ÷ all words in that advisory
+
+Compute the proportion of each advisory's words that are `"privacy"`. Which advisory uses it most?
+
+```{r}
+
+```
+
+## Part 3: Sentiment
+
+### 6. Percent positive
+
+Join `words` to `get_sentiments("bing")`, count `advisory` and `sentiment`, and compute the percent positive for each advisory.
+
+Percent positive = positive ÷ (positive + negative) × 100
+
+```{r}
+
+```
+
+*Which advisory scores most negative? Read two of its recommendations (`filter(sg, advisory == "...")`). Is the text really "negative" in tone, or is it about a harmful topic? What does that tell you about dictionary sentiment?*
+
+**Your answer:**
+
+## Part 4: A codebook
+
+### 7. Code two themes
+
+Create two TRUE/FALSE theme columns from the lowercased text with `str_detect()`:
+
+- `technology`: "technology|platform|online|digital|screen|social media"
+- `connection`: "connect|relationship|friend|social support|isolation|loneliness"
+
+Then compute the percent of recommendations with each theme in each advisory.
+
+```{r}
+
+```
+
+### 8. Check your coding
+
+Show the text of 3 recommendations coded as `connection` (use `filter()`, `slice_sample(n = 3)` and `pull(text)`).
+
+```{r}
+
+```
+
+*Were all three really about social connection? Suggest one change to the signal words.*
+
+**Your answer:**
+
+### 9. Group the audiences
+
+Use `case_when()` with `str_detect(audience, ...)` to make `aud_group` with at least **five** groups (for example: Families, Young people, Schools and educators, Health care, Government and policymakers, Technology and media, Researchers and funders, Other). Then count recommendations by `aud_group`.
+
+```{r}
+
+```
+
+*Which audience gets the most recommendations across all advisories?*
+
+**Your answer:**
+
+## Reflection
+
+### 10.
+
+*Name one thing a qualitative researcher reading these advisories would notice that your R code could not.*
+
+**Your answer:**

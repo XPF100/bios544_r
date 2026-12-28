@@ -1,0 +1,169 @@
+---
+title: "Cheat sheet: Linear regression: crude and adjusted"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">lm()<br>+ broom</div>
+  <div>
+    <h1>Linear regression<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Linear regression fits a straight line to describe how a <b>numeric outcome</b> changes with a predictor. This week: fit a <b>crude</b> model, interpret the slope in words, check the fit, then <b>adjust</b> for confounders and compare. Examples use <code>nhanes_adults</code>: systolic blood pressure and age.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### The language of models
+| Word | Here |
+|---|---|
+| **outcome** (y) | `BPSysAve`: what we want to explain |
+| **predictor** (x) | `Age`: what might explain it |
+| **intercept** | predicted y when x = 0 |
+| **slope** | change in y for each 1-unit increase in x |
+| **crude** model | one predictor |
+| **adjusted** model | predictor + confounders |
+::::
+
+:::: {.cs-sec}
+### The equation
+predicted BP = intercept + slope × Age
+
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><circle class="pt" cx="8" cy="22" r="1.6"/><circle class="pt" cx="13" cy="23" r="1.6"/><circle class="pt" cx="17" cy="17" r="1.6"/><circle class="pt" cx="22" cy="18" r="1.6"/><circle class="pt" cx="27" cy="12" r="1.6"/><circle class="pt" cx="32" cy="13" r="1.6"/><circle class="pt" cx="38" cy="7" r="1.6"/><path class="st" d="M5 24L42 6"/></svg>
+<p>The line minimizes the squared vertical distances from the points (<b>least squares</b>).</p></div>
+```
+Example: if intercept = 100 and slope = 0.5, a 60-year-old's predicted BP is
+
+100 + 0.5 × 60 = **130 mmHg**
+::::
+
+:::: {.cs-sec}
+### Fit and read a model
+```r
+library(tidyverse)
+library(broom)   # tidy model output
+
+model_crude <- lm(BPSysAve ~ Age,
+                  data = nhanes_adults)
+tidy(model_crude, conf.int = TRUE)
+```
+| term | estimate | conf.low | conf.high | p.value |
+|---|---|---|---|---|
+| (Intercept) | … | … | … | … |
+| Age | slope | … | … | … |
+
+[`glance(model)`]{.fn} R² and fit statistics.
+::::
+
+:::: {.cs-sec}
+### Interpreting the slope in words
+> Each additional **year** of age is associated with a **0.5 mmHg** higher mean systolic BP (95% CI 0.4 to 0.6).
+
+(Example numbers.) Say **"associated with"**, not "causes". Give the **unit** of x and of y.
+
+For 10 years: 10 × slope.
+::::
+
+:::: {.cs-sec}
+### Plot the fitted line
+```r
+ggplot(nhanes_adults,
+       aes(x = Age, y = BPSysAve)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm")
+```
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Check the fit: residuals
+Residual = observed y − predicted y
+```r
+augment(model_crude) |>
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.1) +
+  geom_hline(yintercept = 0)
+```
+Good: a shapeless cloud around 0. Watch for: a **curve** (relationship not straight) or a **funnel** (spread grows).
+::::
+
+:::: {.cs-sec}
+### Categorical predictors
+```r
+lm(BPSysAve ~ Gender, data = nhanes_adults)
+```
+R picks a **reference level** (first alphabetically: `female`). The estimate for `Gendermale` is the difference: male − female.
+
+Change the reference:
+```r
+nhanes_adults |>
+  mutate(Gender = relevel(Gender, ref = "male"))
+```
+::::
+
+:::: {.cs-sec}
+### Adjusting for confounders
+Add predictors with `+`:
+```r
+model_adj <- lm(BPSysAve ~ Age + BMI + Gender,
+                data = nhanes_adults)
+tidy(model_adj, conf.int = TRUE)
+```
+The `Age` slope is now the association **holding BMI and sex constant**.
+
+Change in estimate = (crude − adjusted) ÷ crude × 100
+
+A big change (often > 10%) suggests confounding.
+::::
+
+:::: {.cs-sec}
+### Crude vs adjusted table
+```r
+library(gtsummary)
+t1 <- tbl_regression(model_crude)
+t2 <- tbl_regression(model_adj)
+tbl_merge(list(t1, t2),
+  tab_spanner = c("Crude", "Adjusted"))
+```
+::::
+
+:::: {.cs-sec}
+### R² (R-squared)
+The share of variation in y explained by the model, 0 to 1. A low R² is common in health data and doesn't make the slope wrong: many things affect blood pressure.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `object 'Age' not found` | forgot `data = nhanes_adults` |
+| a slope for every value | a number stored as text or factor |
+| rows dropped silently | `lm()` drops rows with any `NA` in the model's variables |
+| crude and adjusted use different people | filter to complete cases first so both use the same rows |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 11 lab uploaded and Project Part 2 submitted
+- [ ] Your team's plan: is your outcome numeric? Then this is your model.
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [broom](https://broom.tidymodels.org) · [Epidemiologist R Handbook: Regression](https://epirhandbook.com/en/new_pages/regression.html)</span>
+:::
+
+::::::::

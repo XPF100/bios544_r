@@ -1,0 +1,111 @@
+---
+title: "Lab: Linear regression: crude and adjusted"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(broom)
+library(gtsummary)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+
+This lab asks: **is BMI associated with total cholesterol?** (`TotChol`, mmol/L)
+
+### 1. The analysis data
+
+Make `chol_data`: keep only rows where `TotChol`, `BMI`, `Age` and `Gender` are all not missing. How many rows?
+
+```{r}
+
+```
+
+### 2. Plot it
+
+Plot `BMI` (x) against `TotChol` (y) with `geom_point(alpha = 0.1)` and `geom_smooth(method = "lm")`. Add labels with units.
+
+```{r}
+
+```
+
+### 3. Crude model
+
+Fit `model_crude <- lm(TotChol ~ BMI, data = chol_data)` and show `tidy(model_crude, conf.int = TRUE)`.
+
+```{r}
+
+```
+
+*Interpret the BMI slope in one sentence, with units and the 95% CI.*
+
+**Your answer:**
+
+### 4. Predict
+
+predicted cholesterol = intercept + slope × BMI
+
+Use `coef(model_crude)` to compute the predicted cholesterol for BMI = 25 and BMI = 35. What's the difference, and how does it relate to the slope?
+
+```{r}
+
+```
+
+### 5. Residuals
+
+Make a residual plot with `augment()` (`.fitted` on x, `.resid` on y, and a horizontal line at 0).
+
+```{r}
+
+```
+
+*Does the plot look like a shapeless cloud? Describe anything you notice.*
+
+**Your answer:**
+
+### 6. Adjusted model
+
+Fit `model_adj` with `BMI + Age + Gender` and show its tidy output.
+
+```{r}
+
+```
+
+### 7. Change in estimate
+
+Change in estimate = (crude BMI slope − adjusted BMI slope) ÷ crude BMI slope × 100
+
+```{r}
+
+```
+
+*Did adjusting for age and sex change the BMI estimate much? What does that suggest about confounding?*
+
+**Your answer:**
+
+### 8. Report table
+
+Make a crude vs adjusted table with `tbl_regression()` and `tbl_merge()`.
+
+```{r}
+
+```
+
+### 9. One more predictor
+
+Add `PhysActive` to the adjusted model. Interpret its estimate in one sentence. What is the reference group?
+
+```{r}
+
+```
+
+**Your answer:**

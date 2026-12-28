@@ -1,0 +1,212 @@
+---
+title: "Cheat sheet: Visualizing numeric & categorical data"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">ggplot2<br>+ dplyr</div>
+  <div>
+    <h1>Choosing &amp; polishing plots<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Pick the plot that fits your variables, count and convert to percentages with dplyr before plotting, build an age-sex pyramid, and learn to spot a misleading graph. Examples use <code>nhanes_adults</code> (NHANES adults, one row per person).</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Which plot for which variables?
+| You have | Plot | Geom |
+|---|---|---|
+| 1 numeric | histogram | `geom_histogram()` |
+| 1 numeric | density | `geom_density()` |
+| 1 category | bar chart | `geom_bar()` |
+| numeric by category | boxplot | `geom_boxplot()` |
+| numeric by category | violin | `geom_violin()` |
+| 2 categories | stacked / filled bars | `geom_bar(position = "fill")` |
+| 2 numeric | scatterplot | `geom_point()` |
+| counts you already made | bars | `geom_col()` |
+::::
+
+:::: {.cs-sec}
+### Get the data
+```r
+library(tidyverse)
+library(NHANES)
+
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+```
+| Column | Values |
+|---|---|
+| `Gender` | `"female"`, `"male"` |
+| `Age` | 18–80 |
+| `BMI`, `BPSysAve` | numbers |
+| `Diabetes`, `PhysActive` | `"No"`, `"Yes"` |
+| `HealthGen` | `"Excellent"`, `"Vgood"`, `"Good"`, `"Fair"`, `"Poor"` |
+| `Race1` | 5 groups |
+::::
+
+:::: {.cs-sec}
+### One numeric variable
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><path class="st" d="M5 26C10 25 13 8 18 6S27 20 33 23 41 26 44 26"/></svg>
+<p><code class="fn"><b>geom_density()</b></code> A smoothed histogram. Good for comparing a few groups with <code>fill</code> and <code>alpha</code>.</p></div>
+```
+```r
+ggplot(nhanes_adults, aes(x = BMI, fill = Gender)) +
+  geom_density(alpha = 0.4)
+```
+[`geom_histogram(binwidth = 2)`]{.fn} counts in bins: always try a few bin widths.
+::::
+
+:::: {.cs-sec}
+### Numeric by category
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M3 2V27H44"/><path class="fl2" d="M14 4C19 10 19 12 16 15S19 22 14 26C9 22 12 18 12 15S9 10 14 4Z"/><path class="fl2" d="M32 6C36 12 36 16 33 18S36 23 32 26C28 23 31 20 31 18S28 12 32 6Z"/></svg>
+<p><code class="fn"><b>geom_violin()</b></code> The shape of each group's distribution.</p></div>
+```
+```r
+ggplot(nhanes_adults,
+       aes(x = PhysActive, y = BMI)) +
+  geom_boxplot() +
+  geom_jitter(alpha = 0.05, width = 0.2)
+```
+`geom_jitter()` adds the raw points, spread sideways so they don't stack.
+::::
+
+:::: {.cs-sec}
+### Bar charts: count first, then plot
+[`geom_bar()`]{.fn} counts rows for you.
+
+[`geom_col()`]{.fn} draws bars from numbers **you** made.
+```r
+nhanes_adults |>
+  count(HealthGen) |>
+  ggplot(aes(x = HealthGen, y = n)) +
+  geom_col()
+```
+
+#### Percentages
+Percent = count in group ÷ total × 100
+```r
+nhanes_adults |>
+  filter(!is.na(HealthGen)) |>
+  count(HealthGen) |>
+  mutate(pct = n / sum(n) * 100)
+```
+::::
+
+:::: {.cs-sec}
+### Comparing proportions across groups
+Percent with diabetes in each group = Yes ÷ (Yes + No) × 100
+```r
+nhanes_adults |>
+  filter(!is.na(Diabetes)) |>
+  group_by(Race1) |>
+  summarize(pct_diab =
+    mean(Diabetes == "Yes") * 100) |>
+  ggplot(aes(x = Race1, y = pct_diab)) +
+  geom_col()
+```
+[`geom_bar(position = "fill")`]{.fn} same idea, straight from the rows, as proportions (0–1).
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Ordering and flipping bars
+[`fct_infreq(x)`]{.fn} order categories by count.
+
+[`reorder(x, y)`]{.fn} order categories by a number.
+```r
+ggplot(df, aes(x = reorder(Race1, pct_diab),
+               y = pct_diab)) +
+  geom_col() +
+  coord_flip()   # horizontal bars
+```
+Horizontal bars are easier to read when labels are long.
+::::
+
+:::: {.cs-sec}
+### Age-sex pyramid recipe
+```{=html}
+<div class="geo-row"><svg class="geo" viewBox="0 0 46 30"><path class="ax" d="M23 2V28"/><rect class="fl" x="9" y="3" width="14" height="4"/><rect class="fl2" x="23" y="3" width="12" height="4"/><rect class="fl" x="5" y="9" width="18" height="4"/><rect class="fl2" x="23" y="9" width="17" height="4"/><rect class="fl" x="7" y="15" width="16" height="4"/><rect class="fl2" x="23" y="15" width="18" height="4"/><rect class="fl" x="12" y="21" width="11" height="4"/><rect class="fl2" x="23" y="21" width="14" height="4"/></svg>
+<p>Males to the left, females to the right, one bar per age group.</p></div>
+```
+```r
+nhanes_adults |>
+  mutate(age_group = cut(Age,
+    breaks = c(17, 29, 39, 49, 59, 69, 80),
+    labels = c("18-29", "30-39", "40-49",
+               "50-59", "60-69", "70-80"))) |>
+  count(age_group, Gender) |>
+  mutate(n = if_else(Gender == "male", -n, n)) |>
+  ggplot(aes(x = n, y = age_group,
+             fill = Gender)) +
+  geom_col() +
+  scale_x_continuous(labels = abs)
+```
+1. Make age groups with `cut()`.
+2. Count each age group × sex.
+3. Make one sex negative so its bars go left.
+4. `labels = abs` shows the axis without minus signs.
+::::
+
+:::: {.cs-sec}
+### Scales and labels
+[`scale_y_continuous(labels = scales::percent)`]{.fn} 0.25 shows as 25%.
+
+[`scale_fill_viridis_d()`]{.fn} colour-blind-friendly colours for categories.
+
+[`labs(title, x, y, fill, caption)`]{.fn} every plot for others needs words.
+
+[`theme_minimal()`]{.fn} [`theme_bw()`]{.fn} cleaner looks.
+
+[`coord_cartesian(ylim = c(0, 40))`]{.fn} zoom without dropping data.
+::::
+
+:::: {.cs-sec}
+### Red flags of a misleading graph
+- **Bar axis that doesn't start at 0:** small differences look huge. Bars must start at zero.
+- **Counts where rates are needed:** bigger groups always "have more". Compare percentages or rates.
+- **Cherry-picked range:** only the years or groups that tell the story.
+- **3-D, pie and area effects:** hard to judge sizes.
+- **Two y-axes:** you can make any two lines look related.
+- **No source, no n:** you can't check it.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| bars all the same height | used `geom_bar()` with a `y`: use `geom_col()` |
+| `stat_count() must only have an x or y` | same: `geom_col()` for made-up numbers |
+| an `NA` bar | `filter(!is.na(x))` first |
+| categories in alphabetical order | reorder with `fct_infreq()` or `reorder()` |
+| pyramid bars all on one side | forgot to make one sex negative |
+::::
+
+:::: {.cs-sec}
+### Before class
+- [ ] Week 3 lab uploaded
+- [ ] Find one public health chart in the news. Does it have any red flag above?
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [ggplot2 reference](https://ggplot2.tidyverse.org/reference/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

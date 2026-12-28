@@ -1,0 +1,205 @@
+---
+title: "Lecture: Comparing groups"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - gtsummary
+    - infer
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(gtsummary)
+library(infer)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- How do I describe my sample?
+- Which test fits my variables?
+- How do I report a result so others can understand it?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Build a Table 1 stratified by a group with gtsummary.
+- Choose correlation, a t-test or a chi-square test from the variable types.
+- Run `cor.test()`, `t_test()` and `chisq_test()`.
+- Report an estimate, 95% CI and p-value in one sentence.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Which test? |
+| 0:05 | Table 1 |
+| 0:15 | Estimates, CIs and p-values |
+| 0:22 | Correlation |
+| 0:30 | t-test |
+| 0:40 | Chi-square test |
+| 0:50 | Writing it up |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- gtsummary is large; it can take 20–30 seconds to load in the browser. Run the setup before class.
+- **Project Part 2 is due this week.** Today's lab is short, so teams get the second hour to finish their plans. The [analysis guide](../project/analysis-guide.qmd) helps here.
+:::
+
+## Which test? (5 min)
+
+| Outcome | Predictor | Use |
+|---|---|---|
+| numeric | 2 groups | t-test |
+| category | category | chi-square test |
+| numeric | numeric | correlation |
+
+## Table 1 (10 min)
+
+Almost every public health paper starts with a **Table 1**: who is in the sample, often split by the main exposure or outcome.
+
+```{webr}
+nhanes_adults |>
+  select(Diabetes, Age, Gender, BMI, PhysActive) |>
+  tbl_summary(by = Diabetes, missing = "no") |>
+  add_overall() |>
+  add_p()
+```
+
+::: {.callout-note .ask}
+## Ask the room
+How do adults with diabetes differ from those without? Which of these differences could confound a comparison of physical activity and diabetes?
+:::
+
+## Estimates, CIs and p-values (7 min)
+
+Every result needs three things:
+
+| Piece | Answers |
+|---|---|
+| **estimate** | How big is the difference? |
+| **95% confidence interval** | What range of values are the data compatible with? |
+| **p-value** | If there were truly no difference, how surprising would a result this big be? |
+
+A small p-value doesn't mean a big or important difference. With thousands of people, tiny differences get tiny p-values.
+
+## Correlation (8 min)
+
+Plot first:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = BMI, y = BPSysAve)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(method = "lm")
+```
+
+Correlation (r) runs from −1 to 1:
+
+```{webr}
+cor.test(nhanes_adults$BMI, nhanes_adults$BPSysAve)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Is this a strong relationship? The p-value is tiny. Why, if the relationship is weak?
+:::
+
+## t-test (10 min)
+
+Difference in means = mean in men − mean in women
+
+```{webr}
+nhanes_adults |>
+  group_by(Gender) |>
+  summarize(mean_bp = mean(BPSysAve, na.rm = TRUE))
+```
+
+```{webr}
+nhanes_adults |>
+  t_test(BPSysAve ~ Gender, order = c("male", "female"))
+```
+
+`estimate` is the difference; `lower_ci` and `upper_ci` are its 95% CI.
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Is mean BMI different between physically active and inactive adults? Put `"Yes"` first.
+:::
+
+```{webr}
+nhanes_adults |>
+  t_test(______ ~ ______, order = c("Yes", "No"))
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`t_test(BMI ~ PhysActive, order = c("Yes", "No"))`. A negative estimate means active adults have lower mean BMI. Ask: does this prove activity lowers BMI? (No: confounding, reverse causation.)
+:::
+
+## Chi-square test (10 min)
+
+Two categories: is diabetes related to physical activity?
+
+```{webr}
+nhanes_adults |>
+  filter(!is.na(Diabetes), !is.na(PhysActive)) |>
+  group_by(PhysActive) |>
+  summarize(n = n(), pct_diabetes = mean(Diabetes == "Yes") * 100)
+```
+
+The test compares the **observed** counts with the counts **expected** if there were no relationship:
+
+Expected count = row total × column total ÷ grand total
+
+```{webr}
+nhanes_adults |>
+  filter(!is.na(Diabetes), !is.na(PhysActive)) |>
+  chisq_test(Diabetes ~ PhysActive)
+```
+
+## Writing it up (5 min)
+
+One sentence: estimate, 95% CI, p-value, in plain words.
+
+> Men had a mean systolic blood pressure *X* mmHg higher than women (95% CI *a* to *b*; p < 0.001).
+
+::: {.callout .challenge}
+## Your turn (2 min)
+Write the sentence for the t-test above, with the real numbers. Round to one decimal place.
+:::
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Start with a Table 1: `tbl_summary(by = ...)`.
+- Choose the test from the variable types: correlation, t-test or chi-square.
+- `t_test()` and `chisq_test()` take a formula: `outcome ~ group`.
+- Report the estimate, 95% CI and p-value, in plain words.
+- Tests don't remove confounding; regression (next week) helps with that.
+:::
+
+**Now:** the [lab](../exercises/group-comparisons.qmd) is short this week. Then finish **Project Part 2** with your team.

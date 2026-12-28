@@ -1,0 +1,195 @@
+---
+title: "Lecture: Linear regression: crude and adjusted"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - broom
+    - gtsummary
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(broom)
+library(gtsummary)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+# same people in every model: complete cases for the variables we use
+bp_data <- nhanes_adults |>
+  filter(!is.na(BPSysAve), !is.na(Age), !is.na(BMI), !is.na(Gender))
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- How does a numeric outcome change with a predictor?
+- How do I put a slope into words?
+- What changes when I adjust for confounders?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Fit a model with `lm()` and read it with `tidy()`.
+- Interpret a slope and its 95% CI in a sentence.
+- Check a residual plot.
+- Add a categorical predictor and a confounder.
+- Present crude and adjusted estimates side by side.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Outcome, predictor, line |
+| 0:08 | Fitting `lm()` and reading the slope |
+| 0:20 | Checking the fit |
+| 0:27 | A categorical predictor |
+| 0:35 | Adjusting for confounders |
+| 0:47 | Crude vs adjusted table |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- `bp_data` keeps only people with all four variables, so crude and adjusted models use the **same people**. Point this out; teams need to do it in Part 3.
+- **Project Part 3 is released this week**, after teams have their approved plans.
+:::
+
+## Outcome, predictor, line (8 min)
+
+```{webr}
+ggplot(bp_data, aes(x = Age, y = BPSysAve)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm")
+```
+
+predicted BP = intercept + slope × Age
+
+The **slope** is how much the predicted outcome changes for each 1-unit increase in the predictor.
+
+## Fitting `lm()` and reading the slope (12 min)
+
+```{webr}
+model_crude <- lm(BPSysAve ~ Age, data = bp_data)
+tidy(model_crude, conf.int = TRUE)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+What is the slope for `Age`, in words? What does the intercept mean, and is it useful here? (Hint: who is age 0 in this data?)
+:::
+
+Use the equation to predict a 60-year-old's blood pressure:
+
+```{webr}
+b <- coef(model_crude)
+b
+b["(Intercept)"] + b["Age"] * 60
+```
+
+predicted BP = intercept + slope × 60
+
+> Each additional year of age is associated with a mean systolic BP about **[slope] mmHg** higher (95% CI [low] to [high]).
+
+## Checking the fit (7 min)
+
+Residual = observed BP − predicted BP
+
+```{webr}
+augment(model_crude) |>
+  ggplot(aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.1) +
+  geom_hline(yintercept = 0, colour = "#0033a0")
+```
+
+Good: a shapeless cloud around zero. Watch for a **curve** or a **funnel**.
+
+```{webr}
+glance(model_crude) |> select(r.squared, nobs)
+```
+
+R² is the share of variation in BP explained by age. It's low, which is common in health data: many things affect blood pressure.
+
+## A categorical predictor (8 min)
+
+```{webr}
+tidy(lm(BPSysAve ~ Gender, data = bp_data), conf.int = TRUE)
+```
+
+R uses `female` as the **reference** (first alphabetically). `Gendermale` is the difference, male − female: the same as a t-test.
+
+## Adjusting for confounders (12 min)
+
+Is the age–BP association explained by BMI or sex? Add them with `+`:
+
+```{webr}
+model_adj <- lm(BPSysAve ~ Age + BMI + Gender, data = bp_data)
+tidy(model_adj, conf.int = TRUE)
+```
+
+The `Age` slope is now the association **holding BMI and sex constant**.
+
+Change in estimate = (crude − adjusted) ÷ crude × 100
+
+```{webr}
+crude <- coef(model_crude)["Age"]
+adj <- coef(model_adj)["Age"]
+(crude - adj) / crude * 100
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Fit the crude model of `BPSysAve ~ BMI`, then adjust for `Age` and `Gender`. Does the BMI slope change much?
+:::
+
+```{webr}
+m1 <- lm(BPSysAve ~ ______, data = bp_data)
+m2 <- lm(BPSysAve ~ ______, data = bp_data)
+tidy(m1, conf.int = TRUE)
+tidy(m2, conf.int = TRUE)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`BMI` and `BMI + Age + Gender`. Compare the BMI estimate between the two. A change of more than about 10% is a common rule of thumb for meaningful confounding.
+:::
+
+## Crude vs adjusted table (8 min)
+
+```{webr}
+t_crude <- tbl_regression(model_crude)
+t_adj <- tbl_regression(model_adj)
+tbl_merge(list(t_crude, t_adj), tab_spanner = c("**Crude**", "**Adjusted**"))
+```
+
+This is the table teams should put in their final report.
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- `lm(outcome ~ predictor, data = ...)`; read it with `tidy(conf.int = TRUE)`.
+- Slope = change in the outcome per 1-unit increase in the predictor, "associated with", with units.
+- Check residuals: a shapeless cloud around 0.
+- Add confounders with `+`; compare crude and adjusted estimates on the same people.
+- `tbl_regression()` + `tbl_merge()` make the report table.
+:::
+
+**Now:** open the [lab](../exercises/linear-regression.qmd) and start in RStudio.

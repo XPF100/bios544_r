@@ -1,0 +1,265 @@
+---
+title: "Lecture: Joins, reshaping & de-duplication"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - tidyr
+    - ggplot2
+  resources:
+    - ../data/covid_testing.csv
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+covid <- read.csv("data/covid_testing.csv") |> as_tibble()
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- What do I do when a variable is hidden in column names?
+- How do I combine two tables?
+- How do I compare places of different sizes?
+- How do I get one row per person?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Reshape wide data with `pivot_longer()` and `pivot_wider()`.
+- Combine tables with `left_join()` and check them with `anti_join()`.
+- Compute a rate per 100,000.
+- Keep one row per person with `distinct()` or `group_by()` + `summarize()`.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Meet the WHO TB data |
+| 0:05 | Wide to long with `pivot_longer()` |
+| 0:17 | Joining population |
+| 0:30 | Rates per 100,000 |
+| 0:40 | Long to wide for a readable table |
+| 0:45 | One row per person |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- `who2` and `population` come with tidyr, so there is nothing to download.
+- The `anti_join()` moment, when two countries don't match because of accents, lands better if you let students guess why first.
+- Project teams and datasets are assigned this week. If you're announcing them in class, do it at the end, so the lesson gets full attention.
+:::
+
+## Meet the WHO TB data (5 min)
+
+```{webr}
+who2
+```
+
+::: {.callout-note .ask}
+## Ask the room
+What is one row? What do you think `sp_m_014` means? Is this tidy?
+:::
+
+Each column name holds **three** variables: how TB was diagnosed (`sp`, `sn`, `ep`, `rel`), sex (`m`, `f`) and age group (`014` = 0–14 … `65` = 65+). Tidy data needs each of those in its own column.
+
+## Wide to long with `pivot_longer()` (12 min)
+
+```{webr}
+who_long <- who2 |>
+  pivot_longer(
+    cols = -c(country, year),
+    names_to = c("diagnosis", "sex", "age"),
+    names_sep = "_",
+    values_to = "count"
+  )
+who_long
+```
+
+```{webr}
+nrow(who2)
+nrow(who_long)
+```
+
+Same information, different shape: 7,240 rows × 56 count columns became 405,440 rows. Now dplyr and ggplot2 can use sex and age directly:
+
+```{webr}
+who_long |>
+  filter(year == 2013, !is.na(count)) |>
+  group_by(sex, age) |>
+  summarize(cases = sum(count), .groups = "drop") |>
+  ggplot(aes(x = age, y = cases, fill = sex)) +
+  geom_col(position = "dodge") +
+  labs(x = "Age group", y = "TB cases reported, 2013")
+```
+
+## Joining population (13 min)
+
+Total cases per country per year:
+
+```{webr}
+tb <- who_long |>
+  filter(!is.na(count)) |>
+  group_by(country, year) |>
+  summarize(cases = sum(count), .groups = "drop")
+tb
+```
+
+The population is in a separate table:
+
+```{webr}
+population
+```
+
+The **key** is `country` **and** `year`. `left_join()` keeps every row of `tb` and adds the population where the key matches:
+
+```{webr}
+tb_pop <- tb |>
+  left_join(population, by = c("country", "year"))
+nrow(tb)
+nrow(tb_pop)
+sum(is.na(tb_pop$population))
+```
+
+Same number of rows, good. But 52 rows have no population. Which ones?
+
+```{webr}
+tb |>
+  anti_join(population, by = c("country", "year")) |>
+  count(country, sort = TRUE)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Canada and the Cook Islands: why might those years not match? And Côte d'Ivoire?
+:::
+
+```{webr}
+population |>
+  filter(grepl("Ivoire|Cura", country)) |>
+  distinct(country)
+```
+
+The population table spells the names with accents (`Côte d'Ivoire`, `Curaçao`), so to R they are different countries. The others are years before 1995, when the population table starts. **Always check what didn't match.**
+
+## Rates per 100,000 (10 min)
+
+Rate per 100,000 = cases ÷ population × 100,000
+
+```{webr}
+tb_rates <- tb_pop |>
+  filter(!is.na(population)) |>
+  mutate(rate = cases / population * 100000)
+
+tb_rates |>
+  filter(year == 2013) |>
+  arrange(desc(cases)) |>
+  select(country, cases, population, rate) |>
+  head(5)
+```
+
+```{webr}
+tb_rates |>
+  filter(year == 2013) |>
+  arrange(desc(rate)) |>
+  select(country, cases, population, rate) |>
+  head(5)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+The two top-5 lists are different. Which list should a health ministry use to decide where TB is most **common**? Which to plan how many **treatment courses** to buy?
+:::
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Show the TB rate in 2013 for `"United States of America"`, `"Brazil"` and `"South Africa"`.
+:::
+
+```{webr}
+tb_rates |>
+  filter(year == 2013, country %in% c(______)) |>
+  select(country, rate)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`c("United States of America", "Brazil", "South Africa")`. These are counts of **reported** cases. Reporting quality differs between countries, so say so whenever you compare rates.
+:::
+
+## Long to wide for a readable table (5 min)
+
+Long is best for R; wide is often best for a table people read:
+
+```{webr}
+tb_rates |>
+  filter(country %in% c("Brazil", "India", "South Africa", "United States of America"),
+         year >= 2009) |>
+  select(country, year, rate) |>
+  mutate(rate = round(rate, 1)) |>
+  pivot_wider(names_from = year, values_from = rate)
+```
+
+## One row per person (10 min)
+
+Back to COVID testing. One row is one **test**:
+
+```{webr}
+nrow(covid)
+n_distinct(covid$subject_id)
+```
+
+Keep each person's **first** test: sort, then keep the first row per person:
+
+```{webr}
+first_tests <- covid |>
+  arrange(subject_id, pan_day) |>
+  distinct(subject_id, .keep_all = TRUE)
+nrow(first_tests)
+```
+
+Or summarize each person's tests into one row:
+
+```{webr}
+people <- covid |>
+  group_by(subject_id) |>
+  summarize(
+    n_tests = n(),
+    ever_positive = any(result == "positive")
+  )
+people |> count(n_tests)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+"What percent of **tests** were positive?" and "What percent of **people** ever tested positive?" Which data frame answers each?
+:::
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- `pivot_longer()` pulls variables out of column names; `pivot_wider()` spreads them for display.
+- A join matches rows on a **key**; `left_join()` keeps every row of the first table.
+- Check every join: `nrow()` before and after, and `anti_join()` to see what didn't match.
+- Rate per 100,000 = cases ÷ population × 100,000. Use rates to compare places.
+- Decide what one row should be, then `distinct()` or `group_by()` + `summarize()`.
+:::
+
+**Now:** open the [lab](../exercises/joins-reshaping.qmd) and start in RStudio.

@@ -1,0 +1,126 @@
+---
+title: "Lab: Joins, reshaping & de-duplication"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+```{r}
+library(tidyverse)
+library(skimr)
+library(medicaldata)
+covid <- covid_testing
+# who2 and population come with tidyr (part of the tidyverse)
+```
+
+## Part 1: Reshaping
+
+### 1. Make the WHO data long
+
+Use `pivot_longer()` on `who2` to make `who_long`, with:
+
+- `cols = -c(country, year)`
+- `names_to = c("diagnosis", "sex", "age")`
+- `names_sep = "_"`
+- `values_to = "count"`
+
+Then show the number of rows in `who2` and in `who_long`.
+
+```{r}
+
+```
+
+### 2. Cases by sex
+
+Using `who_long`, keep `year == 2010` and rows where `count` is not missing, then add up `count` by `sex`.
+
+```{r}
+
+```
+
+*About how many times more TB cases were reported among males than females in 2010? Give one possible reason, other than more men having TB.*
+
+**Your answer:**
+
+## Part 2: Joining and rates
+
+### 3. Total cases, joined to population
+
+a. Make `tb`: from `who_long`, drop missing `count`, then total `cases = sum(count)` by `country` and `year` (add `.groups = "drop"`).
+
+b. Make `tb_pop` by joining `population` to `tb` with `left_join()`, `by = c("country", "year")`.
+
+c. Show `nrow()` of `tb` and `tb_pop`, and the number of missing `population` values.
+
+```{r}
+
+```
+
+### 4. What didn't match?
+
+Use `anti_join()` to list the countries in `tb` with no match in `population`, and how many years each.
+
+```{r}
+
+```
+
+*Explain the two different reasons rows didn't match.*
+
+**Your answer:**
+
+### 5. Rates per 100,000
+
+Rate per 100,000 = cases ÷ population × 100,000
+
+Drop rows with missing `population`, add `rate`, and save as `tb_rates`. Then show the **top 5 countries in 2012** sorted by `cases`, and again sorted by `rate`.
+
+```{r}
+
+```
+
+*Why are the two lists different? Which one tells you where TB is most common?*
+
+**Your answer:**
+
+### 6. Rates over time
+
+Choose **three** countries. Plot `rate` by `year` from `tb_rates` with `geom_line()` and `color = country`. Add axis labels and a title.
+
+```{r}
+
+```
+
+### 7. A readable table
+
+For the same three countries and the years 2010–2013, make a wide table with one row per country and one column per year (`pivot_wider()`), with rates rounded to 1 decimal place.
+
+```{r}
+
+```
+
+## Part 3: One row per person
+
+### 8. First tests
+
+a. Make `first_tests`: sort `covid` by `subject_id` and `pan_day`, then keep one row per `subject_id` with `distinct(..., .keep_all = TRUE)`. How many rows?
+
+b. Excluding invalid results, compare the percent positive among **all tests** and among **first tests**.
+
+```{r}
+
+```
+
+*Are they different? Why might the percent positive among all tests differ from the percent among people's first tests?*
+
+**Your answer:**
+
+## Reflection
+
+### 9.
+
+*These are **reported** TB cases. Name one reason a country's reported rate might be lower than its true rate.*
+
+**Your answer:**

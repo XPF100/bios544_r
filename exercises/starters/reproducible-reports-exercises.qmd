@@ -1,0 +1,82 @@
+---
+title: "Lab: Reproducible reporting"
+author: "YOUR NAME HERE"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+This document **works**, but it isn't a report yet. Turn it into one by following the numbered steps. Leave the step headings in place so your work can be graded, and render after each step.
+
+## Step 1: Hide code and messages
+
+Add this to the YAML at the top (inside the `---` lines), then render:
+
+```yaml
+execute:
+  echo: false
+  message: false
+  warning: false
+```
+
+```{r}
+library(tidyverse)
+library(gtsummary)
+library(NHANES)
+
+analysis_data <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE) |>
+  filter(!is.na(Diabetes), !is.na(PhysActive), !is.na(BMI), !is.na(Age), !is.na(Gender))
+```
+
+## Step 2: Numbers written by R
+
+The sentence below has numbers typed by hand. Compute them in the chunk, then replace the typed numbers with inline R: `` `r "\x60r n_adults\x60"` `` and `` `r "\x60r round(pct_diab, 1)\x60"` ``.
+
+```{r}
+n_adults <- nrow(analysis_data)
+pct_diab <- mean(analysis_data$Diabetes == "Yes") * 100
+```
+
+We studied 4000 adults, of whom 10% had diabetes.
+
+## Step 3: A captioned, cross-referenced figure
+
+Add `#| label: fig-bmi` and `#| fig-cap: "..."` (write a caption) to the top of this chunk. Then finish the sentence after the chunk using `@fig-bmi`.
+
+```{r}
+ggplot(analysis_data, aes(x = PhysActive, y = BMI)) +
+  geom_boxplot() +
+  labs(x = "Physically active", y = "BMI (kg/m²)")
+```
+
+As shown in ...
+
+## Step 4: A captioned Table 1
+
+Add `#| label: tbl-one` and `#| tbl-cap: "..."` to this chunk, and refer to it in a sentence using `@tbl-one`.
+
+```{r}
+analysis_data |>
+  select(PhysActive, Age, Gender, BMI, Diabetes) |>
+  tbl_summary(by = PhysActive) |>
+  add_p() |>
+  bold_labels()
+```
+
+## Step 5: Render from scratch
+
+Do **Session → Restart R**, then **Render**.
+
+*Did it render? If not, what did you fix?*
+
+**Your answer:**
+
+## Step 6: Your team's report
+
+*List the three things your team's Part 3 report still needs, from the render-from-scratch checklist on the cheat sheet.*
+
+**Your answer:**

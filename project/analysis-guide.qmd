@@ -1,0 +1,94 @@
+---
+title: "Analysis guide: which test or model fits my question?"
+subtitle: "For Project Part 2: pick your analysis before you run it"
+toc: true
+---
+
+Start with your **outcome**: the variable you want to explain. Its type decides the analysis. Then look at your **exposure** (main predictor).
+
+## The decision table
+
+| Outcome | Exposure | Crude analysis | Adjusted analysis | You report | Week |
+|---|---|---|---|---|---:|
+| **numeric** (BMI, blood pressure) | 2 groups | t-test | linear regression | difference in means | 11, 12 |
+| **numeric** | 3+ groups | linear regression | linear regression | difference from the reference group | 12 |
+| **numeric** | numeric | correlation / linear regression | linear regression | slope per unit | 11, 12 |
+| **yes/no** (diabetes, vaccinated) | groups | chi-square test, percentages | logistic regression | odds ratio | 11, 13 |
+| **yes/no** | numeric | logistic regression | logistic regression | odds ratio per unit | 13 |
+| **category with 3+ levels** | groups | chi-square test, percentages | combine into yes/no, or ask your instructor | percentages | 11 |
+
+::: {.callout-tip}
+## Not sure what type your outcome is?
+Run `skim()` on it. Numbers with many different values → numeric. Two values (`"Yes"`/`"No"`, `0`/`1`) → yes/no. A few labels → categorical.
+:::
+
+## Templates
+
+Replace `outcome`, `exposure`, `conf1`, `conf2` with your column names, and `my_data` with your analysis data (one row per person, missing values removed for these variables).
+
+### Numeric outcome, two groups
+
+Difference = mean in group 1 − mean in group 2
+
+```r
+# crude
+my_data |> t_test(outcome ~ exposure, order = c("Yes", "No"))
+
+# adjusted
+model <- lm(outcome ~ exposure + conf1 + conf2, data = my_data)
+tidy(model, conf.int = TRUE)
+```
+
+### Numeric outcome, numeric exposure
+
+predicted outcome = intercept + slope × exposure
+
+```r
+cor.test(my_data$exposure, my_data$outcome)
+model_crude <- lm(outcome ~ exposure, data = my_data)
+model_adj   <- lm(outcome ~ exposure + conf1 + conf2, data = my_data)
+tidy(model_adj, conf.int = TRUE)
+```
+
+### Yes/no outcome
+
+Odds = p ÷ (1 − p) · OR = odds in exposed ÷ odds in unexposed
+
+```r
+# crude
+my_data |> group_by(exposure) |> summarize(pct = mean(outcome == "Yes") * 100)
+my_data |> chisq_test(outcome ~ exposure)
+
+# odds ratios
+model_crude <- glm(outcome ~ exposure, data = my_data, family = binomial)
+model_adj   <- glm(outcome ~ exposure + conf1 + conf2, data = my_data, family = binomial)
+tidy(model_adj, exponentiate = TRUE, conf.int = TRUE)
+```
+
+### Crude vs adjusted table (any model)
+
+```r
+tbl_merge(
+  list(tbl_regression(model_crude), tbl_regression(model_adj)),
+  tab_spanner = c("**Crude**", "**Adjusted**")
+)
+```
+
+For logistic models, add `exponentiate = TRUE` inside each `tbl_regression()`.
+
+## Choosing confounders
+
+A variable is a likely confounder if it is related to **both** your exposure and your outcome, and isn't caused by the exposure (week 9). Good habits:
+
+- Choose confounders **before** you run the model, and say why for each.
+- Common choices: age, sex, income or poverty, education, insurance, smoking.
+- Don't adjust for something on the path from exposure to outcome (e.g. don't adjust for blood pressure when studying exercise and heart disease).
+- Keep the model small: a few well-chosen confounders, not every variable.
+
+## Checklist before you submit Part 2
+
+- [ ] Outcome type → analysis, from the table above
+- [ ] Crude **and** adjusted analysis planned
+- [ ] Each confounder justified in a sentence
+- [ ] Same people in crude and adjusted models (complete cases for all model variables)
+- [ ] You know which estimate you'll report, and its units

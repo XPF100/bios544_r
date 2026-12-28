@@ -1,0 +1,259 @@
+---
+title: "Lecture: Visualizing numeric & categorical data"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - forcats
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(forcats)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+options(width = 70)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- How do I choose a plot for my variables?
+- Why count and convert to percentages before plotting?
+- How can a graph mislead, even with correct numbers?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Match a plot type to one or two variables.
+- Use `count()` + `mutate()` to make percentages, then plot them with `geom_col()`.
+- Build an age-sex pyramid.
+- Spot a truncated axis and other red flags.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Choosing a plot |
+| 0:05 | One numeric variable |
+| 0:15 | Numeric by group |
+| 0:25 | Categories: counts and percentages |
+| 0:37 | The age-sex pyramid |
+| 0:47 | Misleading graphs |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- The hidden setup made `nhanes_adults` and loaded dplyr, ggplot2 and forcats. Students learned dplyr last week, so you can now say what `filter()` and `distinct()` do.
+- The theme today: **wrangle first, then plot**. Say it every time you pipe into `ggplot()`.
+:::
+
+## Choosing a plot (5 min)
+
+Ask two questions: **how many variables**, and **what type** is each (numeric or category)?
+
+| You have | Plot |
+|---|---|
+| 1 numeric | histogram, density |
+| 1 category | bar chart |
+| numeric by category | boxplot, violin |
+| 2 categories | filled bars |
+| 2 numeric | scatterplot |
+
+## One numeric variable (10 min)
+
+A histogram and a density plot show the same thing: where values pile up.
+
+```{webr}
+ggplot(nhanes_adults, aes(x = BPSysAve)) +
+  geom_histogram(binwidth = 5)
+```
+
+A density curve is easier to overlay for groups:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = BPSysAve, fill = Gender)) +
+  geom_density(alpha = 0.4)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Which group has higher blood pressure? Where do the two curves differ most?
+:::
+
+## Numeric by group (10 min)
+
+Boxplots summarize; violins show shape; jittered points show the raw data.
+
+```{webr}
+ggplot(nhanes_adults, aes(x = HealthGen, y = BMI)) +
+  geom_boxplot()
+```
+
+```{webr}
+ggplot(nhanes_adults, aes(x = HealthGen, y = BMI)) +
+  geom_violin(fill = "lightblue") +
+  geom_jitter(alpha = 0.03, width = 0.2)
+```
+
+::: {.callout .challenge}
+## Your turn (2 min)
+Drop the people with missing `HealthGen` before plotting. Hint: `filter()` and `is.na()`.
+:::
+
+```{webr}
+nhanes_adults |>
+  filter(______) |>
+  ggplot(aes(x = HealthGen, y = BMI)) +
+  geom_boxplot()
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`filter(!is.na(HealthGen))`. Point out that the pipe goes **into** `ggplot()`, and after that the layers join with `+`.
+:::
+
+## Categories: counts and percentages (12 min)
+
+`geom_bar()` counts rows for you:
+
+```{webr}
+ggplot(nhanes_adults, aes(x = Race1)) +
+  geom_bar()
+```
+
+Counts mostly tell you **how many people are in each group**, not how common something is. To compare groups, use a percentage:
+
+Percent with diabetes = people with diabetes ÷ everyone in the group × 100
+
+```{webr}
+diab_by_race <- nhanes_adults |>
+  filter(!is.na(Diabetes)) |>
+  group_by(Race1) |>
+  summarize(
+    n = n(),
+    pct_diab = mean(Diabetes == "Yes") * 100
+  )
+diab_by_race
+```
+
+You made the numbers, so use `geom_col()`, which draws bars from a `y` you give it:
+
+```{webr}
+ggplot(diab_by_race, aes(x = reorder(Race1, pct_diab), y = pct_diab)) +
+  geom_col(fill = "#0033a0") +
+  coord_flip() +
+  labs(x = NULL, y = "Adults with diabetes (%)")
+```
+
+The same comparison straight from the rows, as proportions:
+
+```{webr}
+nhanes_adults |>
+  filter(!is.na(Diabetes)) |>
+  ggplot(aes(x = Race1, fill = Diabetes)) +
+  geom_bar(position = "fill") +
+  labs(y = "Proportion")
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Make a table of the **percent of adults in each `HealthGen` category** (drop the NAs). Percent = n ÷ sum(n) × 100.
+:::
+
+```{webr}
+nhanes_adults |>
+  filter(!is.na(HealthGen)) |>
+  count(HealthGen) |>
+  mutate(pct = ______)
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note: answer
+`mutate(pct = n / sum(n) * 100)`. The percentages should add to 100; check with `sum(pct)`.
+:::
+
+## The age-sex pyramid (10 min)
+
+A pyramid shows the age make-up of a population, males on one side and females on the other. Four steps:
+
+```{webr}
+pyramid_data <- nhanes_adults |>
+  mutate(age_group = cut(Age,
+    breaks = c(17, 29, 39, 49, 59, 69, 80),
+    labels = c("18-29", "30-39", "40-49", "50-59", "60-69", "70-80"))) |>
+  count(age_group, Gender) |>
+  mutate(n = if_else(Gender == "male", -n, n))
+pyramid_data
+```
+
+```{webr}
+ggplot(pyramid_data, aes(x = n, y = age_group, fill = Gender)) +
+  geom_col() +
+  scale_x_continuous(labels = abs) +
+  labs(x = "Number of adults", y = "Age group", fill = "Sex")
+```
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Walk through each step: `cut()` makes groups, `count()` gives one row per age group × sex, the negative sign sends males left, and `labels = abs` removes the minus signs from the axis. Ask why the top bar is shorter (fewer people in their 70s, and age is capped at 80).
+:::
+
+## Misleading graphs (8 min)
+
+Same numbers, two charts. Which looks like a bigger difference?
+
+```{webr}
+bmi_by_sex <- nhanes_adults |>
+  group_by(Gender) |>
+  summarize(mean_bmi = mean(BMI, na.rm = TRUE))
+
+ggplot(bmi_by_sex, aes(x = Gender, y = mean_bmi)) +
+  geom_col() +
+  coord_cartesian(ylim = range(bmi_by_sex$mean_bmi) + c(-0.1, 0.1)) +
+  labs(title = "Truncated axis")
+```
+
+```{webr}
+ggplot(bmi_by_sex, aes(x = Gender, y = mean_bmi)) +
+  geom_col() +
+  labs(title = "Axis starts at zero")
+```
+
+**Bars must start at zero**, because the eye reads the bar's length. Other red flags: counts where rates are needed, cherry-picked ranges, 3-D effects, two y-axes, no source or sample size.
+
+::: {.callout-note .ask}
+## Ask the room
+Did anyone find a chart in the news with one of these problems?
+:::
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Choose the plot from the number and type of variables.
+- Compare groups with **percentages**, not counts.
+- Wrangle first (`count()`, `mutate()`, `summarize()`), then plot with `geom_col()`.
+- A pyramid is a bar chart with one sex made negative.
+- Bars start at zero. Show the source and the n.
+:::
+
+**Now:** open the [lab](../exercises/viz-types.qmd) and start in RStudio.

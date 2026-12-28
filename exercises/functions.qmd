@@ -1,0 +1,38 @@
+---
+title: "Lab: Writing your own functions"
+subtitle: "About 45 minutes · RStudio · 10 points · upload to Canvas"
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in class; finish before the next session. The due date is on Canvas.
+:::
+
+::: {.callout-tip}
+## This week
+This lab is **short** (about 45 minutes) because **Project Part 1** is due this week. Use the rest of class to work with your team.
+:::
+
+## Before you start
+
+1. Open your **bios544** RStudio Project.
+2. Download [**functions-exercises.qmd**](starters/functions-exercises.qmd){download="functions-exercises.qmd"}, move it into your `bios544` folder, open it, add your name, and render once.
+
+## What's in it
+
+| Part | Questions | Time |
+|---|---|---|
+| Functions | 1–3: mean arterial pressure, defaults | about 20 min |
+| across() | 4 | about 10 min |
+| Debugging | 5 | about 10 min |
+
+Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
+
+## Grading (10 points)
+
+| | Points |
+|---|---:|
+| Document renders; both files uploaded | 1 |
+| Correct code and output | 6 |
+| Written answers in complete sentences | 3 |
+| **Total** | **10** |

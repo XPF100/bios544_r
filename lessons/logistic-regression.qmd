@@ -1,0 +1,196 @@
+---
+title: "Lecture: Logistic regression: odds ratios"
+subtitle: "60 minutes · instructor-led, run in the browser"
+format: live-html
+engine: knitr
+webr:
+  packages:
+    - dplyr
+    - ggplot2
+    - broom
+    - gtsummary
+    - NHANES
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
+```{webr}
+#| include: false
+#| autorun: true
+library(dplyr)
+library(ggplot2)
+library(broom)
+library(gtsummary)
+library(NHANES)
+nhanes_adults <- NHANES |>
+  filter(Age >= 18) |>
+  distinct(ID, .keep_all = TRUE)
+diab_data <- nhanes_adults |>
+  filter(!is.na(Diabetes), !is.na(PhysActive), !is.na(Age), !is.na(BMI), !is.na(Gender))
+options(width = 72)
+```
+
+::: {.callout-note .overview icon=false}
+## Overview
+
+:::: {.overview-grid}
+::: {.overview-col}
+#### Questions
+
+- How do I model a yes/no outcome?
+- What are odds, and what is an odds ratio?
+- How can prediction models treat groups unfairly?
+:::
+::: {.overview-col}
+#### Objectives
+
+- Compute odds and an odds ratio by hand from a table.
+- Fit `glm(family = binomial)` and get ORs with `tidy(exponentiate = TRUE)`.
+- Interpret crude and adjusted ORs in sentences.
+- Describe two ways a health prediction model can be biased.
+:::
+::::
+:::
+
+| Time | Section |
+|---|---|
+| 0:00 | Yes/no outcomes and odds |
+| 0:10 | An odds ratio by hand |
+| 0:18 | Fitting `glm()` |
+| 0:30 | Adjusted odds ratios |
+| 0:42 | Crude vs adjusted table |
+| 0:47 | Bias in prediction models |
+| 0:53 | Looking ahead: tidymodels |
+| 0:55 | Wrap-up and start the lab |
+
+: Run of show {.runshow}
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor notes
+- Do the by-hand OR slowly; it makes the model output make sense.
+- Teams are running their Part 3 analyses now. Encourage them to bring their own models to the lab hour.
+:::
+
+## Yes/no outcomes and odds (10 min)
+
+Probability (risk) = people with the outcome ÷ everyone
+
+Odds = probability ÷ (1 − probability)
+
+```{webr}
+p <- 0.20
+p / (1 - p)
+```
+
+A probability of 0.20 is odds of 0.25: "1 to 4". For rare outcomes, odds and probability are close.
+
+## An odds ratio by hand (8 min)
+
+```{webr}
+by_activity <- diab_data |>
+  group_by(PhysActive) |>
+  summarize(n = n(), p_diab = mean(Diabetes == "Yes")) |>
+  mutate(odds = p_diab / (1 - p_diab))
+by_activity
+```
+
+OR = odds in active ÷ odds in inactive
+
+```{webr}
+by_activity$odds[by_activity$PhysActive == "Yes"] /
+  by_activity$odds[by_activity$PhysActive == "No"]
+```
+
+## Fitting `glm()` (12 min)
+
+```{webr}
+levels(diab_data$Diabetes)
+```
+
+R models the **second** level, `"Yes"`.
+
+```{webr}
+model_crude <- glm(Diabetes ~ PhysActive, data = diab_data, family = binomial)
+tidy(model_crude)
+```
+
+Those estimates are **log odds**. `exponentiate = TRUE` turns them into odds ratios:
+
+```{webr}
+tidy(model_crude, exponentiate = TRUE, conf.int = TRUE)
+```
+
+::: {.callout-note .ask}
+## Ask the room
+Does the OR for `PhysActiveYes` match the one we computed by hand? Put it in a sentence.
+:::
+
+A numeric predictor gives an OR **per unit**:
+
+```{webr}
+model_age <- glm(Diabetes ~ Age, data = diab_data, family = binomial)
+tidy(model_age, exponentiate = TRUE, conf.int = TRUE)
+```
+
+OR for 10 years = OR per year ^ 10
+
+```{webr}
+exp(10 * coef(model_age)["Age"])
+```
+
+## Adjusted odds ratios (12 min)
+
+Active adults are younger and have lower BMI. Adjust:
+
+```{webr}
+model_adj <- glm(Diabetes ~ PhysActive + Age + BMI + Gender,
+                 data = diab_data, family = binomial)
+tidy(model_adj, exponentiate = TRUE, conf.int = TRUE)
+```
+
+::: {.callout .challenge}
+## Your turn (3 min)
+Write a sentence for the **adjusted** OR of physical activity. Does its CI include 1?
+:::
+
+::: {.callout-note .instructor collapse="true"}
+## Instructor note
+Template: "After adjusting for age, BMI and sex, physically active adults had [OR] times the odds of diabetes compared with inactive adults (95% CI …)." If OR < 1, also say "[1 − OR] × 100 % lower odds". Compare it with the crude OR: how much of the crude association was age and BMI?
+:::
+
+## Crude vs adjusted table (5 min)
+
+```{webr}
+tbl_merge(
+  list(tbl_regression(model_crude, exponentiate = TRUE),
+       tbl_regression(model_adj, exponentiate = TRUE)),
+  tab_spanner = c("**Crude**", "**Adjusted**"))
+```
+
+## Bias in prediction models (6 min)
+
+Logistic regression is also used to **predict** who will get sick or need care. A widely used commercial algorithm predicted health care *needs* from past health care *costs*. Because Black patients face barriers to care, they had lower costs at the same level of illness, so the model under-predicted their needs.
+
+Questions to ask of any prediction model:
+
+- Who is in the training data, and who is missing?
+- What does the outcome really measure?
+- Are the errors equal across groups?
+- Who is harmed by a wrong prediction?
+
+## Looking ahead: tidymodels (2 min, not assessed)
+
+The **tidymodels** packages fit the same model with a consistent grammar, built for prediction and testing on new data. If you go on to prediction work, start with *Tidy Modeling with R* (tmwr.org).
+
+## Wrap-up (5 min)
+
+::: {.callout-note .keypoints icon=false}
+## Key points
+- Odds = p ÷ (1 − p); OR = odds in exposed ÷ odds in unexposed.
+- `glm(outcome ~ predictors, family = binomial)`; `tidy(exponentiate = TRUE, conf.int = TRUE)`.
+- OR = 1: no association; a CI that includes 1 is compatible with none.
+- Adjusted ORs hold the other variables constant; use the same people as the crude model.
+- Prediction models can be unfair: ask who is in the data and what the outcome measures.
+:::
+
+**Now:** open the [lab](../exercises/logistic-regression.qmd) and start in RStudio.

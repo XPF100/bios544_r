@@ -1,0 +1,165 @@
+---
+title: "Cheat sheet: Reproducible reporting & final projects"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 15 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">Quarto<br>report</div>
+  <div>
+    <h1>Reproducible reports<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Your final report should read like a short paper, and anyone should be able to <b>render it from scratch</b> and get the same results. This week: report structure, hiding code, figure captions and cross-references, numbers written by R, publication-ready tables, and a tidy project folder.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### Report structure
+1. **Title, authors, date**
+2. **Introduction:** the problem and your research question
+3. **Methods:** data source, sample, variables, analysis
+4. **Results:** Table 1, figures, model results
+5. **Discussion:** what it means, limitations
+6. **References**
+::::
+
+:::: {.cs-sec}
+### YAML for a report
+```yaml
+---
+title: "Physical activity and diabetes"
+author:
+  - Team member 1
+  - Team member 2
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+```
+`echo: false` under `execute` hides **all** code; readers see only results.
+::::
+
+:::: {.cs-sec}
+### Chunk options
+Options go at the top of a chunk, after `#|`:
+````markdown
+```{{r}}
+#| label: fig-bmi
+#| fig-cap: "BMI by physical activity"
+#| echo: false
+ggplot(...)
+```
+````
+| Option | Does |
+|---|---|
+| `label` | names the chunk; `fig-` / `tbl-` for cross-refs |
+| `echo: false` | hide the code |
+| `message: false` | hide package messages |
+| `fig-cap` | figure caption |
+| `fig-width`, `fig-height` | size in inches |
+::::
+
+:::: {.cs-sec}
+### Cross-references
+Label a figure chunk `fig-…`, then write `@fig-bmi` in your text:
+
+> As @fig-bmi shows, …
+
+renders as "As **Figure 1** shows, …". Tables: label `tbl-…` and `tbl-cap`, refer with `@tbl-…`.
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Numbers written by R (inline code)
+Never type a result by hand: it goes stale when the data change.
+```r
+n_adults <- nrow(analysis_data)
+pct_diab <- mean(analysis_data$Diabetes == "Yes") * 100
+```
+In the text:
+```markdown
+We studied `r n_adults` adults, of whom
+`r round(pct_diab, 1)`% had diabetes.
+```
+::::
+
+:::: {.cs-sec}
+### Publication-ready tables
+```r
+library(gtsummary)
+analysis_data |>
+  select(PhysActive, Age, Gender, BMI) |>
+  tbl_summary(by = PhysActive) |>
+  add_p() |>
+  bold_labels()
+```
+Regression tables: `tbl_regression()` + `tbl_merge()` (weeks 12–13). Give every table a caption.
+::::
+
+:::: {.cs-sec}
+### A tidy project folder
+```
+team-project/
+├── README.md        what, who, how to run
+├── team-project.Rproj
+├── data/            raw data (never edited)
+├── report.qmd       the final report
+└── figures/         saved plots, if any
+```
+- **Raw data stays raw:** all cleaning happens in code.
+- Use **relative paths**: `read_csv("data/my_data.csv")`, never `C:/Users/...`.
+- One `.qmd` that runs top to bottom.
+::::
+
+:::: {.cs-sec}
+### Render-from-scratch checklist
+- [ ] **Session → Restart R**, then **Render**
+- [ ] No `install.packages()` in the `.qmd`
+- [ ] No `setwd()` or full file paths
+- [ ] Every number in the text comes from inline R
+- [ ] Every figure and table has a caption and is referred to in the text
+- [ ] A teammate can clone the repo and render it
+::::
+
+:::: {.cs-sec}
+### Presenting results
+- **One slide, one message.** Title states the finding.
+- Show the **figure**, not the code.
+- Give the estimate and CI in words, not a wall of output.
+- Say a limitation out loud.
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `@fig-bmi` shows as text | label must start with `fig-`, and the chunk needs `fig-cap` |
+| works in RStudio, fails on render | object made in the Console, not in the `.qmd` |
+| `cannot open file 'data.csv'` | wrong path: use paths relative to the project |
+| inline `r` shows as code | needs single backticks: `` `r x` `` |
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Quarto guide](https://quarto.org/docs/guide/) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

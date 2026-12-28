@@ -1,0 +1,202 @@
+---
+title: "Cheat sheet: Qualitative data in R: analyzing text"
+---
+
+:::::::: {.cs}
+
+::: {.print-note}
+Read this before the live lesson (about 20 minutes). To print: Ctrl/Cmd + P, landscape, two pages.
+:::
+
+```{=html}
+<div class="cs-head">
+  <div class="hex">tidytext<br>+ stringr</div>
+  <div>
+    <h1>Analyzing text<span class="cs-label">:: CHEAT SHEET</span></h1>
+    <p>Text is data too. This week: split text into words, drop filler words, count and compare words across documents, score sentiment, and code text into themes with a <b>codebook</b>. And learn what R <b>can't</b> do that a qualitative researcher can. Examples use recommendations from U.S. Surgeon General's Advisories.</p>
+  </div>
+</div>
+```
+
+::::::: {.cs-page}
+
+:::: {.cs-sec}
+### This week's data
+`sg_advisories.csv`: **262 recommendations** from six U.S. Surgeon General's Advisories (2021–2026), one row per recommendation.
+
+| Column | Values |
+|---|---|
+| `rec_id` | 1–262 |
+| `advisory` | e.g. `"Social Media and Youth Mental Health"` |
+| `year` | 2021–2026 |
+| `audience` | who it's for, e.g. `"Parents and Caregivers"` |
+| `text` | the recommendation |
+
+```r
+library(tidyverse)   # includes stringr
+library(tidytext)    # install once
+sg <- read_csv("data/sg_advisories.csv")
+```
+::::
+
+:::: {.cs-sec}
+### What R can and can't do
+| R is good at | People are needed for |
+|---|---|
+| counting words fast, in thousands of documents | understanding meaning and context |
+| comparing word use between groups | sarcasm, irony, what's left unsaid |
+| applying the **same** codebook rules every time | developing themes from the data |
+| making the process reproducible | judging what a quote means to the speaker |
+
+Interpretive qualitative analysis (e.g. in NVivo, ATLAS.ti, Taguette) is a different method. R **supports** it; it doesn't replace it.
+::::
+
+:::: {.cs-sec}
+### Tokenize: one word per row
+```{=html}
+<div class="ill"><span class="mt" style="--c:3"><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b></span><span class="to">→</span><span class="mt" style="--c:3"><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g1"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b><b class="h"></b><b class="g2"></b><b class="n"></b></span></div>
+```
+[`unnest_tokens(output, input)`]{.fn} splits text into words, makes them lowercase and removes punctuation.
+```r
+words <- sg |>
+  unnest_tokens(word, text)
+```
+::::
+
+:::: {.cs-sec}
+### Remove stop words
+**Stop words** are common words with little meaning: *the, and, of, to*.
+```r
+words <- words |>
+  anti_join(stop_words, by = "word")
+```
+`stop_words` comes with tidytext. Add your own:
+```r
+my_stops <- tibble(word = c("including", "e.g"))
+words |> anti_join(my_stops, by = "word")
+```
+::::
+
+:::: {.cs-sec}
+### Count words
+```r
+words |> count(word, sort = TRUE)
+
+words |>
+  count(word, sort = TRUE) |>
+  slice_head(n = 15) |>
+  ggplot(aes(x = n,
+             y = reorder(word, n))) +
+  geom_col() +
+  labs(y = NULL)
+```
+::::
+
+:::::::
+
+::::::: {.cs-page .cs-break}
+
+:::: {.cs-sec}
+### Compare documents
+Top words in each advisory:
+```r
+words |>
+  count(advisory, word) |>
+  group_by(advisory) |>
+  slice_max(n, n = 5) |>
+  ungroup()
+```
+Longer documents have more words, so compare **proportions**:
+
+Proportion = count of the word ÷ all words in that document
+```r
+words |>
+  count(advisory, word) |>
+  group_by(advisory) |>
+  mutate(prop = n / sum(n))
+```
+::::
+
+:::: {.cs-sec}
+### Dictionary sentiment
+A **sentiment dictionary** lists words as positive or negative. "bing" comes with tidytext.
+```r
+words |>
+  inner_join(get_sentiments("bing"),
+             by = "word") |>
+  count(advisory, sentiment)
+```
+Percent positive = positive ÷ (positive + negative) × 100
+
+::: {.cs-note}
+Dictionaries don't read context: in a health document, "**risk**" and "**suicide**" count as negative and "**support**" as positive, even in a sentence about getting help.
+:::
+::::
+
+:::: {.cs-sec}
+### Coding text with a codebook
+A **codebook** defines each theme and the words that signal it. `str_detect()` finds words; `case_when()` assigns categories.
+```r
+sg_coded <- sg |>
+  mutate(
+    text_lower = str_to_lower(text),
+    privacy  = str_detect(text_lower,
+                 "privacy|personal information"),
+    research = str_detect(text_lower,
+                 "research|evidence|data"))
+
+sg_coded |>
+  group_by(advisory) |>
+  summarize(pct_privacy = mean(privacy) * 100)
+```
+`|` inside the pattern means "or".
+
+#### Grouping messy labels
+```r
+mutate(aud_group = case_when(
+  str_detect(audience, "Famil|Parent") ~ "Families",
+  str_detect(audience, "School|Educat") ~ "Schools",
+  str_detect(audience, "Research") ~ "Researchers",
+  .default = "Other"))
+```
+Check by reading a sample: `slice_sample(sg_coded, n = 5)`.
+::::
+
+:::: {.cs-sec}
+### Useful stringr functions
+[`str_to_lower(x)`]{.fn} lowercase · [`str_length(x)`]{.fn} number of characters
+
+[`str_detect(x, "pattern")`]{.fn} `TRUE` if found
+
+[`str_count(x, "\\w+")`]{.fn} number of words
+
+[`str_sub(x, 1, 60)`]{.fn} first 60 characters
+::::
+
+:::: {.cs-sec}
+### Ethics: consent and quoting
+These advisories are public documents. Text from **people** (interviews, open-ended survey answers, posts) is different:
+- use it only as the consent allows
+- remove names and identifying details before analysis
+- quote short excerpts, and check a quote can't identify someone
+- report themes with care: a count isn't the whole story
+::::
+
+:::: {.cs-sec}
+### Common errors
+| You see | Usually means |
+|---|---|
+| `could not find function "unnest_tokens"` | `library(tidytext)` |
+| "the", "and" at the top | forgot `anti_join(stop_words)` |
+| `str_detect` misses "Privacy" | lowercase the text first |
+| many-to-many join warning | a word is in the dictionary twice: OK |
+::::
+
+:::::::
+
+::: {.cs-foot}
+<span>BIOS 544 · Rollins School of Public Health · Read before the live lesson</span>
+<span>More: [Text Mining with R](https://www.tidytextmining.com) · [Posit cheat sheets](https://posit.co/resources/cheatsheets/)</span>
+:::
+
+::::::::

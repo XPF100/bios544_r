@@ -1,0 +1,78 @@
+---
+title: "Project Part 1: Explore your data"
+subtitle: "Midterm · team · 50 points · due week 8"
+toc: true
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+One rendered **.html** report and its **.qmd** (`part1.qmd` in your team's repository), uploaded to Canvas by one team member. Released week 5; due week 8. Exact date on Canvas.
+:::
+
+## The goal
+
+Get to know your dataset well enough to ask a good question of it. By the end of Part 1 your team should be able to say: **what one row is, who is in the data, what the main variables look like, what's missing, and what question you want to answer.**
+
+## What to include
+
+Use these headings in `part1.qmd`.
+
+### 1. The data (5 pts)
+
+- Where the data come from: who collected them, when, how, and for what purpose.
+- **What one row represents** (a person? a test? a county-year?), and how many rows and columns.
+- Any cleaning you did: renamed columns, fixed values, removed impossible values, de-duplicated. Show the code and **say why**.
+
+### 2. Descriptive statistics (10 pts)
+
+- `skim()` output, or a summary table of the variables you'll use.
+- For your key **numeric** variables: mean or median, and spread (SD or IQR).
+- For your key **categorical** variables: counts and percentages.
+- **Missing data:** how much is missing in your key variables, and a sentence on why it might be missing.
+
+### 3. Graphs (15 pts)
+
+At least **four** graphs, each with clear labels, a title that states what it shows, and one or two sentences of interpretation:
+
+1. the distribution of one **numeric** variable (histogram or density)
+2. one **categorical** variable as counts or percentages (bar chart)
+3. a **numeric variable by group** (boxplot or violin)
+4. a **relationship between two variables** (scatterplot, filled bars or percentages by group)
+
+### 4. Research question (15 pts)
+
+Write one question your data can answer, in this form:
+
+> Is **[exposure or predictor]** associated with **[outcome]** among **[population]**?
+
+Then state:
+
+- the **outcome** variable, and its type (numeric or yes/no)
+- the **exposure or main predictor**, and its type
+- **why it matters** for public health (two or three sentences)
+- **other variables** in your data that might also affect the outcome (you'll use these in week 9)
+
+### 5. Contribution statement (5 pts)
+
+Two or three sentences: who did what.
+
+## Requirements
+
+- The report **renders from scratch**: restart R, then Render.
+- Code is shown (you'll hide it in the final report).
+- Everything is in your team's GitHub repository, with commits from every member.
+
+## Grading (50 points)
+
+| Section | Points |
+|---|---:|
+| The data | 5 |
+| Descriptive statistics and missing data | 10 |
+| Four graphs, labelled and interpreted | 15 |
+| Research question, variables and rationale | 15 |
+| Contribution statement; renders; repository | 5 |
+| **Total** | **50** |
+
+## What comes next
+
+Your instructor returns feedback on your research question in week 9. Use it in **Part 2**.

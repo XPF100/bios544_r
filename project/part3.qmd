@@ -1,0 +1,78 @@
+---
+title: "Project Part 3: Analysis & report"
+subtitle: "Team · report 70 points + presentation 30 points"
+toc: true
+---
+
+::: {.callout-note .overview icon=false}
+## What you'll hand in
+- A **presentation** in week 14.
+- A **final report**: rendered **.html** and its **.qmd** (`report.qmd` in your team's repository), uploaded to Canvas by one team member in finals week. Exact dates on Canvas.
+:::
+
+## The goal
+
+Carry out your approved plan and report what you found, clearly and reproducibly. Results that show **no association** are just as acceptable as ones that do: you're graded on doing the analysis well and reporting it honestly.
+
+## The report (70 points)
+
+A short paper, about 1,500–2,500 words plus tables and figures. Code **hidden** (`execute: echo: false`). Use these sections.
+
+### Introduction (8 pts)
+The public health problem, why it matters, and your research question.
+
+### Methods (14 pts)
+- **Data:** source, who is included, sample size after exclusions (with inline R).
+- **Variables:** outcome, exposure and confounders, and how each is coded.
+- **Analysis:** your descriptive analysis and your crude and adjusted test or model. Name the R functions or packages used.
+- Any **changes** from your Part 2 plan, and why.
+
+### Results (24 pts)
+- **Table 1** with a caption, referred to in the text.
+- At least **one figure** that shows your main relationship, captioned and referred to.
+- A **crude vs adjusted** table (`tbl_regression()` + `tbl_merge()`, or a table of your test results).
+- Each main result in a sentence: estimate, 95% CI, p-value, in plain words. **Numbers come from inline R**, not typed by hand.
+
+### Discussion (14 pts)
+- What you found, in plain language.
+- How it compares to what you expected.
+- **Limitations:** design (association, not causation), missing data, measurement, generalizability.
+- One next step or recommendation.
+
+### Reproducibility and writing (10 pts)
+- Renders from scratch after restarting R, on a teammate's computer.
+- Tidy repository with a `README.md` saying what the project is and how to render it.
+- Clear writing; every table and figure has a caption and is referred to.
+
+### Contribution statement
+Required. Who did what.
+
+## The presentation (30 points)
+
+About 8 minutes plus 2 for questions (your instructor will confirm the time). Suggested slides:
+
+1. Question and why it matters
+2. Data and sample
+3. Table 1 or a key descriptive figure
+4. Main result: figure plus crude and adjusted estimates in words
+5. Limitations and what it means
+
+| Presentation | Points |
+|---|---:|
+| Clear question and motivation | 6 |
+| Data and methods explained simply | 6 |
+| Results: figure and estimates in words | 10 |
+| Limitations and take-home message | 4 |
+| Timing; everyone takes part | 4 |
+| **Total** | **30** |
+
+## Report grading summary (70 points)
+
+| Section | Points |
+|---|---:|
+| Introduction | 8 |
+| Methods | 14 |
+| Results | 24 |
+| Discussion | 14 |
+| Reproducibility and writing | 10 |
+| **Total** | **70** |

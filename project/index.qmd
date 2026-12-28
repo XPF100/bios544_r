@@ -1,0 +1,92 @@
+---
+title: "Team project"
+subtitle: "From a dataset to a research question to an answer, in three parts"
+toc: true
+---
+
+You'll work in a team on one public health dataset for most of the semester. The project has three parts, and each builds on the last:
+
+::: {.rhythm}
+::: {}
+<span class="when">Due week 8 · midterm</span>
+
+#### Part 1: Explore
+
+Describe your dataset with descriptive statistics and graphs, and write a **research question**.
+
+[Part 1 instructions →](part1.qmd)
+:::
+
+::: {}
+<span class="when">Due week 11</span>
+
+#### Part 2: Plan
+
+Write an **analysis plan**: variables, sample, the test or model you'll use, confounders, and how you'll present results.
+
+[Part 2 instructions →](part2.qmd)
+:::
+
+::: {}
+<span class="when">Report due finals week</span>
+
+#### Part 3: Analyze & report
+
+Run the analysis you planned, write a reproducible **report**, and **present** your results in class.
+
+[Part 3 instructions →](part3.qmd)
+:::
+:::
+
+## Timeline
+
+| Week | In class | Project |
+|---:|---|---|
+| 5 | Joins, reshaping & de-duplication | **Teams and datasets assigned; Part 1 released** |
+| 6 | Git & GitHub | Set up your team repository and load your data |
+| 7 | Dates & cleaning a line list | Clean your data; work on Part 1 |
+| 8 | Writing functions (short lab) | **Part 1 due** (midterm) |
+| 9 | Study design & confounding | Part 1 feedback returned; **Part 2 released** |
+| 10 | Analyzing text | Draft your analysis plan |
+| 11 | Comparing groups (short lab) | **Part 2 due** |
+| 12 | Linear regression | Plans approved; **Part 3 released** |
+| 13 | Logistic regression | Run your analysis |
+| 14 | Reproducible reporting (short lab) | **Presentations** |
+| Finals | | **Part 3 report due** |
+
+: {tbl-colwidths="[10,45,45]"}
+
+Exact due dates are on Canvas.
+
+## How each part builds on the last
+
+- Your **Part 1 research question** gets feedback before you plan. Revise it in Part 2 if needed.
+- Your **Part 2 plan** must be approved before you run the analysis. Part 3 is graded on whether you carried out the plan well, or explained why you changed it.
+- In weeks 8, 11 and 14 the labs are short, so your team has class time to work together with help on hand.
+
+## Your team and your data
+
+Your instructor assigns your team and your dataset in week 5. Everything lives in your team's **GitHub repository** (set up in week 6). Each part is a rendered `.html` report plus its `.qmd`, built from that repository.
+
+::: {.callout-caution .callout}
+## Data rules
+If your dataset isn't public, keep your repository **private**, don't upload the data anywhere else, and follow any data-use rules your instructor gives you. Never include names or other identifying details in a report.
+:::
+
+## Points
+
+| Part | Points |
+|---|---:|
+| Part 1: Explore (midterm) | 50 |
+| Part 2: Plan | 30 |
+| Part 3: Report | 70 |
+| Part 3: Presentation | 30 |
+| **Total** | **180** |
+
+Every team member must contribute. Each part ends with a short **contribution statement** saying who did what; your instructor may also look at the commit history.
+
+## Help
+
+- The [analysis guide](analysis-guide.qmd): which test or model fits your question.
+- Your week's **Q&A discussion board** on Canvas.
+- Office hours, with your repository link.
