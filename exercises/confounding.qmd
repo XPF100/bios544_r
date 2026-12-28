@@ -10,7 +10,7 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 ::: {.callout-tip}
 ## This week
-Question 8 feeds straight into **Project Part 2**, which is released this week.
+This week's project step lists confounders for your own question; they go straight into **Project Part 2**, due next week.
 :::
 
 ## Before you start
@@ -28,16 +28,8 @@ Question 8 feeds straight into **Project Part 2**, which is released this week.
 |---|---|---|
 | Study designs | 1 | about 10 min |
 | The Whickham study | 2–7: crude risk, age, stratify, risk ratios, plot | about 55 min |
-| Your project | 8: confounders for your project question | about 15 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
-
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-Question 8 is your project step: list confounders for **your** research question. They go straight into Part 2, due next week.
-:::
 
 ## Grading (20 points)
 
@@ -47,3 +39,12 @@ Question 8 is your project step: list confounders for **your** research question
 | Correct code and output | 12 |
 | Written answers in complete sentences | 6 |
 | **Total** | **20** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+In `project-log.qmd`, write your research question as *Is [exposure] associated with [outcome]?* Then name **three** variables in your dataset that could confound it, and for each say how it could be related to both your exposure and your outcome. These go straight into **Part 2**, due next week.
+
+When you're done: **commit and push** your repository.
+:::

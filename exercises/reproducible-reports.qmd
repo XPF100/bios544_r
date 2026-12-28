@@ -23,16 +23,9 @@ This lab is **short** (about 45 minutes). Use the rest of class for your **poste
 | Part | Questions | Time |
 |---|---|---|
 | Make it a report | Steps 1–4: hide code, inline numbers, captions, cross-references | about 30 min |
-| Check it | Steps 5–6: render from scratch, plan your report | about 15 min |
+| Check it | Step 5: render from scratch | about 10 min |
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
-
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-**Your poster is due this week**: see the [poster guide](../project/poster.qmd). Your final report is due in finals week.
-:::
 
 ## Grading (10 points)
 
@@ -43,5 +36,14 @@ Each question names the exact columns and values to use. Written answers go **be
 | Numbers from inline R | 2 |
 | Captioned, cross-referenced figure | 2 |
 | Captioned, cross-referenced table | 2 |
-| Render-from-scratch check and report to-do list | 1 |
+| Render-from-scratch check | 1 |
 | **Total** | **10** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+**Your poster is due this week**: see the [poster guide](../project/poster.qmd). In your repository, list in `project-log.qmd` the three things your Part 3 report still needs, using the render-from-scratch checklist on the cheat sheet. The report is due in finals week.
+
+When you're done: **commit and push** your repository.
+:::

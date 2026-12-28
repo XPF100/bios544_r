@@ -13095,5 +13095,20 @@ table.runshow td:first-child { white-space: nowrap; font-variant-numeric: tabula
 }
 .print-note { font-size: .9rem; color: #6b6b6b; }
 
+/* Project step: visibly separate from the lab (gold, folder icon, own box) */
+.project-step {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.1rem 1.3rem 0.6rem;
+  background: #fdf6e1;
+  border: 2px solid $emory-yellow;
+  border-radius: 10px;
+  h4 {
+    margin-top: 0;
+    color: $emory-dark;
+    font-weight: 700;
+    i { color: $emory-gold; margin-right: 0.35rem; }
+  }
+}
+
 
 // quarto-scss-analysis-annotation { "origin": null }

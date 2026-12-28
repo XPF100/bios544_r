@@ -1,0 +1,44 @@
+---
+title: "Project log"
+author: "Your Name"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+Each week's **project step** goes under that week's heading: your code, its output, and a sentence on what you found. Commit and push after each one.
+
+## Week 2: Load the data
+
+```{r}
+library(tidyverse)
+library(skimr)
+# my_data <- read_csv("data/YOUR-FILE.csv")
+# skim(my_data)
+```
+
+## Week 3: First graphs
+
+## Week 4: Summary table and problem list
+
+### Problem list
+
+- 
+
+## Week 5: Graphs of each type (Checkpoint 2)
+
+## Week 6: Join, reshape or rates
+
+## Week 7: Cleaning
+
+## Week 9: Confounders for my question
+
+## Week 11: Table 1
+
+## Week 12: First model (Checkpoint 3)
+
+## Week 13: Final analysis
+
+## Week 14: Report to-do list

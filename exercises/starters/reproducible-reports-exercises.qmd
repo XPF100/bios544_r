@@ -74,9 +74,3 @@ Do **Session → Restart R**, then **Render**.
 *Did it render? If not, what did you fix?*
 
 **Your answer:**
-
-## Step 6: Your project report
-
-*List the three things your Part 3 report still needs, from the render-from-scratch checklist on the cheat sheet.*
-
-**Your answer:**

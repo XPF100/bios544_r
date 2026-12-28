@@ -27,15 +27,6 @@ The rendered **.html** file and your **.qmd**, uploaded to Canvas. Start in clas
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-**Checkpoint 3.** Run your **crude** model (or test) on your data, then the adjusted one if your plan is approved. Commit and push, and submit the link to the commit on Canvas. Not graded on the result: graded on it running.
-
-Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
-:::
-
 ## Grading (20 points)
 
 | | Points |
@@ -44,3 +35,12 @@ Record it in `project-log.qmd`, then commit and push. It isn't part of this lab'
 | Correct code and output | 12 |
 | Written answers in complete sentences | 6 |
 | **Total** | **20** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+**Checkpoint 3.** Run your **crude** model (or test) on your data, then the adjusted one if your plan is approved. Commit and push, and submit the link to the commit on Canvas. Not graded on the result: graded on it running.
+
+When you're done: **commit and push** your repository.
+:::

@@ -32,13 +32,6 @@ Install **Git** and make a **GitHub account** before class (see [Setup](../setup
 
 Written answers go **below each question, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-This week's lab **is** the project step: questions 3–5 choose your dataset and set up your repository with your data and project log. Submitting this lab completes **Checkpoint 1**.
-:::
-
 ## Grading (20 points)
 
 | | Points |
@@ -48,3 +41,8 @@ This week's lab **is** the project step: questions 3–5 choose your dataset and
 | Repository, commits, pull and rejected push | 10 |
 | Reflection | 5 |
 | **Total** | **20** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step: this week, the lab *is* the project step
+Questions 3–5 choose your dataset and set up your `bios544-project` repository with your data and project log. Submitting this lab completes **Checkpoint 1**. From next week on, project work never goes in a lab file: it goes in your repository.
+:::

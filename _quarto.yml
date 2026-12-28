@@ -11,6 +11,7 @@ project:
     - "!exercises/starters/"
     - "!instructor/"
     - "!data-raw/"
+    - "!project-template/"
 
 website:
   title: "BIOS 544: R Programming"

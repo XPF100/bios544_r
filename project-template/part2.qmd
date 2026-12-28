@@ -1,0 +1,28 @@
+---
+title: "Part 2: Analysis plan"
+author: "Your Name"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+## Research question
+
+## Variables
+
+| Variable | Role | Type | How it's coded |
+|---|---|---|---|
+|  | outcome |  |  |
+|  | exposure |  |  |
+
+## Sample
+
+## Descriptive analysis
+
+## Main analysis
+
+## How I'll present results
+
+## Limitations I expect

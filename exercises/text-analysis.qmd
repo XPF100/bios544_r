@@ -34,13 +34,6 @@ The data, **sg_advisories.csv**, is read straight from the course site. If that 
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-**Part 2 (analysis plan) is due this week.** If your dataset has free text (breed names, injury narratives, violation descriptions), try `unnest_tokens()` and `count()` on it: you may find a variable worth adding.
-:::
-
 ## Grading (20 points)
 
 | | Points |
@@ -49,3 +42,12 @@ Each question names the exact columns and values to use. Written answers go **be
 | Correct code and output | 12 |
 | Written answers in complete sentences | 6 |
 | **Total** | **20** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+**Part 2 (analysis plan) is due this week.** If your dataset has free text (breed names, injury narratives, violation descriptions), try `unnest_tokens()` and `count()` on it: you may find a variable worth adding.
+
+When you're done: **commit and push** your repository.
+:::

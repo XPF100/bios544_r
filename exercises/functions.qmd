@@ -28,13 +28,6 @@ This lab is **short** (about 45 minutes) because **Project Part 1** is due this 
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-**Part 1 is due this week.** Use the rest of class to finish it. Restart R and render from scratch before you upload.
-:::
-
 ## Grading (10 points)
 
 | | Points |
@@ -43,3 +36,12 @@ Each question names the exact columns and values to use. Written answers go **be
 | Correct code and output | 6 |
 | Written answers in complete sentences | 3 |
 | **Total** | **10** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+**Part 1 is due this week.** Use the rest of class to finish it. Restart R and render from scratch before you upload.
+
+When you're done: **commit and push** your repository.
+:::

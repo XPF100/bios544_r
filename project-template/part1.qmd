@@ -1,0 +1,17 @@
+---
+title: "Part 1: Exploring my data"
+author: "Your Name"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+## The data and how I cleaned it
+
+## Descriptive statistics
+
+## Graphs
+
+## Research question

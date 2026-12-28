@@ -32,7 +32,7 @@ usethis::git_sitrep()
 
 ### 3. Choose your dataset, then create and clone your repository
 
-Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then, on GitHub, create a new repository named `bios544-project`. Tick **Add a README file**. All the course datasets are public, so it can be public too.
+Pick your project dataset from the [project datasets](https://xpf100.github.io/bios544_r/project/datasets.html) page. Then open the **course project template** (link on Canvas), click **Use this template → Create a new repository**, and name it `bios544-project`. It comes with the files and folders your project needs.
 
 Then clone it as an RStudio Project (**File → New Project → Version Control → Git**).
 
@@ -42,7 +42,7 @@ Then clone it as an RStudio Project (**File → New Project → Version Control 
 
 ### 4. Your first commit
 
-1. Open `README.md` and add a heading `## My project` with one sentence on which dataset you chose and one question you're curious about.
+1. Open `README.md`: fill in your name and your dataset, and add one question you're curious about.
 2. **Commit** with a clear message, and **push**.
 
 *Paste the link to your commit. On GitHub: click "commits", then your commit, and copy the address from the browser.*
@@ -51,13 +51,13 @@ Then clone it as an RStudio Project (**File → New Project → Version Control 
 
 ### 5. Add your data and start your project log
 
-Add these to the repository, then commit and push. This is **Checkpoint 1**.
+This is **Checkpoint 1**.
 
-- your dataset's file(s), downloaded from the datasets page, in a `data/` folder
-- a file `project-log.qmd` with a title, you as author, and one chunk that loads your data with `read_csv()` (or `read_excel()`) and runs `skim()` on it. Render it.
-- a `.gitignore` that includes `.Rproj.user/` and `.Rhistory`
+1. Download your dataset's file(s) from the datasets page into the repository's `data/` folder.
+2. In `project-log.qmd`, under *Week 2*, put your name in the author line, then finish the chunk so it loads your data (`read_csv()`, or `read_excel()` from `library(readxl)`) and runs `skim()`. Render it.
+3. Commit and push.
 
-From now on, every lab's **project step** goes in `project-log.qmd`, and you commit and push it each week.
+From now on, every lab's **project step** goes in `project-log.qmd` in this repository, never in a lab file.
 
 *Paste the link to the commit.*
 

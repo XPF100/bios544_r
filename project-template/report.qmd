@@ -1,0 +1,23 @@
+---
+title: "Your title: say what you found"
+author: "Your Name"
+date: today
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+## Introduction
+
+## Methods
+
+## Results
+
+## Discussion
+
+## References

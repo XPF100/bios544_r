@@ -97,11 +97,3 @@ Make a bar chart of the risk of death by `age_group`, with `fill = smoker` and `
 *In two or three sentences, explain to someone who hasn't taken this class why smokers looked healthier overall but not within age groups.*
 
 **Your answer:**
-
-## Part 3: Your project
-
-### 8. Confounders for your project question
-
-*Write your project's research question. Then name three variables in your dataset that could confound it, and for each one say how it could be related to both your exposure and your outcome.*
-
-**Your answer:**

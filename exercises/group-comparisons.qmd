@@ -31,15 +31,6 @@ This lab is **short** (about 45 minutes) because **Project Part 2** is due this 
 
 Each question names the exact columns and values to use. Written answers go **below each chunk, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-Build the **Table 1** from your plan with `tbl_summary()`, and run one test from today on your own outcome and exposure. Save both in your repository.
-
-Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
-:::
-
 ## Grading (10 points)
 
 | | Points |
@@ -48,3 +39,12 @@ Record it in `project-log.qmd`, then commit and push. It isn't part of this lab'
 | Correct code and output | 6 |
 | Written answers in complete sentences | 3 |
 | **Total** | **10** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+Build the **Table 1** from your plan with `tbl_summary()`, and run one test from today on your own outcome and exposure. Save both in your repository.
+
+When you're done: **commit and push** your repository.
+:::

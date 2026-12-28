@@ -31,15 +31,6 @@ The same COVID-19 testing data as the lesson: `covid_testing` from the medicalda
 
 Written answers go **below each chunk, in full sentences**.
 
-## Project step (about 15 minutes)
-
-::: {.callout-note .callout-box}
-## Your own dataset
-In your project log: use `select()`, `filter()` and `mutate()` on your data, and make **one summary table** with `group_by()` and `summarize()`. Add to your **problem list**: every value, code or format that will need fixing.
-
-Record it in `project-log.qmd`, then commit and push. It isn't part of this lab's grade; it feeds your project.
-:::
-
 ## Grading (20 points)
 
 | | Points |
@@ -48,3 +39,12 @@ Record it in `project-log.qmd`, then commit and push. It isn't part of this lab'
 | Correct code and output, questions 1–8 | 12 |
 | Written answers in complete sentences | 6 |
 | **Total** | **20** |
+
+::: {.project-step}
+#### <i class="bi bi-folder2-open"></i> Project step · about 15 minutes
+**This goes in your `bios544-project` repository, not in this lab.** Nothing from it goes in your lab upload, and it isn't part of the lab's grade.
+
+In your project log: use `select()`, `filter()` and `mutate()` on your data, and make **one summary table** with `group_by()` and `summarize()`. Add to your **problem list**: every value, code or format that will need fixing.
+
+When you're done: **commit and push** your repository.
+:::
